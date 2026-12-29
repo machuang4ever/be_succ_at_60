@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMDOCS // LIFE GOVERNANCE OS — 2027–2035 人生治理與財富藍圖平台</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#0A0D18',
+            deepnavy: '#111627',
+            cardnavy: '#171E36',
+            amdocsOrange: '#FF6B35',
+            amdocsMagenta: '#E6007E',
+            amdocsViolet: '#6E2CF2'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Amdocs Signature Visual Identity Tokens */
+    :root {
+      --amdocs-grad: linear-gradient(135deg, #FF6B35 0%, #E6007E 52%, #6E2CF2 100%);
+      --amdocs-grad-soft: linear-gradient(135deg, rgba(255,107,53,0.16) 0%, rgba(230,0,126,0.16) 52%, rgba(110,44,242,0.16) 100%);
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #0A0D18;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .amdocs-gradient-bg {
+      background: var(--amdocs-grad);
+    }
+    .amdocs-gradient-text {
+      background: var(--amdocs-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .amdocs-border-glow {
+      position: relative;
+      background: #171E36;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.25s ease;
+    }
+    .amdocs-border-glow:hover {
+      border-color: rgba(230, 0, 126, 0.55);
+      box-shadow: 0 12px 32px -10px rgba(230, 0, 126, 0.25);
+      transform: translateY(-2px);
+    }
+    .light-card-elevated {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+      transition: all 0.25s ease;
+    }
+    .light-card-elevated:hover {
+      border-color: rgba(230, 0, 126, 0.35);
+      box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.12);
+      transform: translateY(-2px);
+    }
+    .glass-nav {
+      background: rgba(10, 13, 24, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-mesh {
+      background-color: #0A0D18;
+      background-image:
+        radial-gradient(circle at 14% 20%, rgba(255, 107, 53, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 84% 18%, rgba(110, 44, 242, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 52% 85%, rgba(230, 0, 126, 0.14) 0%, transparent 50%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0D18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #273154;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E6007E;
+    }
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.12);
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--amdocs-grad);
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(230, 0, 126, 0.6);
+    }
+    .fade-in-panel {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-600 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#171E36] border border-pink-500/50 shadow-2xl text-white text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full amdocs-gradient-bg animate-pulse"></span>
+      <span id="toast-message">操作已完成</span>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <!-- Geometric Amdocs-Inspired Brand Mark -->
+        <a href="#top" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl amdocs-gradient-bg p-0.5 shadow-lg shadow-pink-600/20">
+            <div class="w-full h-full bg-[#0A0D18] rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M4 18L10.5 5L14.5 13L18 6L21 18" stroke="url(#amdocsLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="amdocsLogoGrad" x1="4" y1="5" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6B35"/>
+                    <stop offset="0.52" stop-color="#E6007E"/>
+                    <stop offset="1" stop-color="#6E2CF2"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold tracking-wider text-sm sm:text-base text-white">AMDOCS <span class="text-pink-500">//</span> LIFE GOVERNANCE OS</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 mt-0.5">
+              <span class="text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                SERVICE LEAD 60+ BLUEPRINT • 2027–2035
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1 bg-[#111627] p-1.5 rounded-2xl border border-white/10">
+          <a href="#module-1" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">1. 總覽與六大目標</a>
+          <a href="#module-2" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">2. 財務現金流與模擬</a>
+          <a href="#module-3" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">3. 雙房購車與零保單</a>
+          <a href="#module-4" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">4. AI商機與獲利模式</a>
+          <a href="#module-5" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold text-white amdocs-gradient-bg shadow-md shadow-pink-600/20 transition">5. 2027月度行動中心</a>
+        </nav>
+
+        <!-- Mobile Quick Jump Button -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="#module-5" class="px-3 py-2 rounded-xl text-xs font-bold text-white amdocs-gradient-bg shadow-md">
+            2027行動中心
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Scrollable Sub-Nav -->
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2.5 text-xs">
+        <a href="#module-1" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">1. 六大目標</a>
+        <a href="#module-2" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">2. 現金流模擬</a>
+        <a href="#module-3" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">3. 雙房購車保單</a>
+        <a href="#module-4" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">4. AI商機與獲利</a>
+        <a href="#module-5" class="shrink-0 px-3 py-1.5 rounded-lg bg-pink-600/30 text-pink-200 border border-pink-500/40">5. 2027月度追蹤</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section id="top" class="hero-mesh relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Status Pill -->
+      <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171E36]/90 border border-white/15 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-xs font-semibold text-emerald-300">2026年底藍圖定版完成</span>
+        <span class="text-slate-500">|</span>
+        <span class="text-xs text-slate-300">2027年1月正式啟動執行與每月治理追蹤</span>
+      </div>
+
+      <!-- Bold Enterprise Headline -->
+      <div class="max-w-4xl">
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+          Make Your 60s Amazing
+          <span class="block mt-2 text-2xl sm:text-4xl lg:text-[42px] amdocs-gradient-text">
+            2027–2035 人生治理與財富藍圖平台
+          </span>
+        </h1>
+        <p class="mt-6 text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed">
+          以跨國服務交付治理（Service Lead Governance）架構打造家庭財務與人生第二曲線：<strong class="text-white">本人</strong>（1971年生，2026年55歲，Amdocs Service Lead，2031年60歲退休）與 <strong class="text-white">伴侶珮珮</strong>（1975年生，2026年51歲，2031年56歲同步退休），<strong class="text-white">兒子康康</strong>（2003年生，成家／購屋一次性贊助上限 <span class="text-pink-400 font-semibold">500萬</span>），父母雙亡無長照孝親負擔；核心熱愛為 <strong class="text-amber-300">公路車騎行</strong> 與 <strong class="text-amber-300">攝影創作</strong>（每年至少 <span class="underline decoration-pink-500 underline-offset-4">3次出國＋6次國旅</span>）。
+        </p>
+      </div>
+
+      <!-- Family Profile Chips -->
+      <div class="mt-6 flex flex-wrap gap-2.5 text-xs">
+        <span class="px-3 py-1.5 rounded-xl bg-[#171E36] border border-white/10 text-slate-200">👤 本人 1971 (2031滿60歲退休 • 一次請領300萬)</span>
+        <span class="px-3 py-1.5 rounded-xl bg-[#171E36] border border-white/10 text-slate-200">👩 珮珮 1975 (2031滿56歲同步退休 • 一次請領200萬)</span>
+        <span class="px-3 py-1.5 rounded-xl bg-[#171E36] border border-white/10 text-slate-200">🧑 康康 2003 (2031滿28歲 • 贊助上限500萬對沖)</span>
+        <span class="px-3 py-1.5 rounded-xl bg-[#171E36] border border-white/10 text-slate-200">🚴‍♂️📷 每年3次出國＋6次國旅 (專款92–95萬/年)</span>
+      </div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- KPI 1 -->
+        <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">2026年底完整總淨資產</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PR 95–97</span>
+            </div>
+            <div class="mt-3 text-3xl font-black text-white tracking-tight">約 6,510 萬元</div>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-3">
+            即時淨資產 <span class="text-slate-200 font-semibold">5,710萬</span> ＋ 未分割遺產房產預估淨額 <span class="text-slate-200 font-semibold">800萬</span>（扣除 2.4% 貸款 240萬）。
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">2031退休金融生息資產</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/30">總淨值 &gt;8,575萬</span>
+            </div>
+            <div class="mt-3 text-3xl font-black amdocs-gradient-text tracking-tight">5,250萬 ~ 5,900萬</div>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-3">
+            中位數 <span class="text-slate-200 font-semibold">5,575萬</span>（含本人60歲一次請領退休金 300萬全額免稅投入；珮珮200萬於2031–2035到位）。
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">全面無負債達成時點</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">全程零賣台股</span>
+            </div>
+            <div class="mt-3 text-3xl font-black text-white tracking-tight">2030 年 Q1–Q2</div>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-3">
+            股票質押峰值僅 <span class="text-slate-200 font-semibold">328萬 (9.4%)</span> 於 2030 上半年清零；2.4% 原貸款可於 2028 結清或續留至 2031/08 自然到期。
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">60–70歲 AI 公司彈性補位</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-violet-500/15 text-violet-300 border border-violet-500/30">情境 A 90坪定案</span>
+            </div>
+            <div class="mt-3 text-3xl font-black text-white tracking-tight">80萬 ~ 100萬 / 年</div>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-3">
+            每週投入 <span class="text-slate-200 font-semibold">8–12 小時</span> 指揮 Claude Code 數位團隊，支撐 90坪寬敞自建後的每年 3次出國與雙興趣生活。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 1: 總覽與六大核心量化目標 -->
+  <section id="module-1" class="py-16 sm:py-24 bg-slate-50 text-slate-900 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest uppercase text-pink-600">MODULE 01 // NORTH STAR METRICS</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            2031 年（滿 60 歲）六大核心量化目標與 PR 定位
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
+            結合亞洲退休研究報告與台灣主計總處財富分布：家庭淨資產已穩居全台家戶 <strong>PR 95–97（前 3%–5%）</strong>，2031 年將推進至 <strong>PR 97–98+</strong>。以下為六大人生支柱的具體量化驗收標準。
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shrink-0">
+          <span class="w-2 h-2 rounded-full amdocs-gradient-bg"></span>
+          <span>6 大支柱全數校準定版</span>
+        </div>
+      </div>
+
+      <!-- 6 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">01</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">2030 Q1–Q2 無負債</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">財富與被動現金流</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            2031 金融資產 5,250–5,900萬 • 2035 保有 2,965–3,280萬
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            2030 Q1–Q2 還清質押、2031 達成全資產無負債；2035（65歲起）扣完 90坪自建淨額 1,970萬與康康 500萬贊助後仍保有 2,965–3,280萬生息資產（對沖夫妻一次請領退休金 500萬）。
+          </p>
+        </div>
+
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">02</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">情境 A：90坪定案</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">居住場域與交通配置</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            金陵路翻修 250萬 ＋ A16購地 1,800萬 ＋ 新車 200萬 ＋ 自建 3,320萬
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            2027 金陵路 75坪一年期翻修（250萬）舒適過渡；2027–2028 A16 45坪建地無負債持有（1,800萬）；2028–2029 購入新車（200萬）；2031–2034 啟動情境 A 90坪寬敞電梯透天自建（3,320萬）。
+          </p>
+        </div>
+
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">03</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">2027 1–2月首購核保</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">健康資本與零保單首購</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            保健專款 24萬/年（保費 10–13萬）＋ 健身教練 12萬/年
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            2027年1–2月（5月高階健檢前）完成零保單首購配置，剩餘 11–14萬/年累積為自留醫療準備金；每月 1萬元健身教練費落實每週 2次阻力訓練＋公路車有氧；長照規劃留待 2032年後評估。
+          </p>
+        </div>
+
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">04</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">2031 夫妻同步退休</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">伴侶與親子邊界</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            每年 3次出國＋6次國旅 • 康康一次性贊助上限 500萬
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            2031年本人 60歲與珮珮 56歲同步退休，穩定落實每年 3次出國＋6次國旅；康康（屆時28歲）一次性成家／購屋贊助上限 500萬元（善用夫妻每年 546萬免稅贈與額度，並與一次請領退休金 500萬等額對沖）。
+          </p>
+        </div>
+
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">05</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">3-2-5 黃金時間配置</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">退而不休與 AI 一人公司</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            2029 開業 • 60–70歲彈性淨收入 80–100萬/年
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            2027 Claude Code 課程實戰 → 2028 MVP → 2029 創立一人公司 → 2031–2040（60–70歲）每週投入 8–12 小時落實 3-2-5 時間配置，創造 80–100萬/年彈性淨收入補位旅遊預算。
+          </p>
+        </div>
+
+        <div class="light-card-elevated rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl amdocs-gradient-bg text-white font-black flex items-center justify-center text-sm">06</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">59歲前完成 ACP/AD</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">社交與晚年守護</h3>
+          <div class="mt-2 text-sm font-bold text-pink-600">
+            去職銜同好社群 ＋ 預立醫療決定（ACP / AD）
+          </div>
+          <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+            在雙北與桃園生活圈各自建立非職場同好社群（公路車隊、攝影同好會、AI 創業者社群與公益志工）；59歲前（2030年）夫妻共同簽署預立醫療決定（ACP）與醫療委任。
+          </p>
+        </div>
+      </div>
+
+      <!-- Nadal Happiness North Star & Customized Action Matrix -->
+      <div class="mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-wider uppercase mb-2">
+                <span>HAPPINESS NORTH STAR // 納達爾「健康野心」心法實踐</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-white">
+                「真正的榮耀是快樂，而非贏得冠軍」— 你的四大客製化快樂行動護欄
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-3xl">
+                專為 55→60 歲高資產 Service Lead 設計：把重心從職場 KPI 與數字焦慮，平順切換為<strong>可控的節奏、純粹的過程與深度陪伴</strong>。可勾選已落地執行的快樂護欄：
+              </p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-[#171E36] border border-white/10 text-xs shrink-0">
+              <span class="text-slate-400">快樂護欄啟動進度：</span>
+              <strong id="nadal-progress-text" class="ml-1 text-amber-300 font-mono text-sm">0 / 4</strong>
+            </div>
+          </div>
+
+          <div id="nadal-habits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+            <!-- Populated dynamically by renderNadalHabits() -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 2: 資產負債、五年現金流與退休保障模擬器 -->
+  <section id="module-2" class="py-16 sm:py-24 bg-[#0A0D18] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-amber-400">MODULE 02 // FINANCIAL ARCHITECTURE &amp; SIMULATORS</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white tracking-tight">
+          資產負債基準線、五年現金流與退休保障模擬器
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-3xl">
+          納入台灣綜所稅分開計稅精算、2.4% 低利貸款雙路徑切換，以及 2031–2081 年退休長壽保障動態試算。
+        </p>
+      </div>
+
+      <!-- Part A: 2026 Balance Sheet & Tax-Adjusted Cash Flow Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+        <!-- Balance Sheet Table (7 Cols) -->
+        <div class="lg:col-span-7 bg-[#111627] rounded-2xl p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white">2026 年底資產負債完整基準表</h3>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 font-semibold">單位：新台幣萬元</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-400">
+                  <th class="py-2.5 pr-3">資產／負債項目</th>
+                  <th class="py-2.5 px-3 text-right">定版金額</th>
+                  <th class="py-2.5 pl-3">現行規劃與執行策略</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 text-slate-200">
+                <tr>
+                  <td class="py-3 pr-3 font-semibold">自住不動產（金陵路透天）</td>
+                  <td class="py-3 px-3 text-right font-mono font-bold text-white">約 1,300 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">75坪、屋齡30年、無房貸；2027翻修(250萬)，2034自建完工後售出約 1,350萬。</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="py-3 pr-3 font-semibold text-emerald-300">流動金融資產合計</td>
+                  <td class="py-3 px-3 text-right font-mono font-bold text-emerald-300">約 4,650 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">本人股票 <strong class="text-slate-200">2,300萬</strong> ＋ 太太股票 <strong class="text-slate-200">1,200萬</strong> ＋ 債券 <strong class="text-slate-200">350萬</strong>（股債年配息 <strong class="text-amber-300">約 130萬</strong>：國內股息115萬＋海外債息15萬）。</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 pl-4 text-slate-300">└ 美股 Accenture (ACN)</td>
+                  <td class="py-3 px-3 text-right font-mono text-slate-200">約 300 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">規劃 2027–2028 分兩批各賣約 150 萬變現（海外所得低稅負）。</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 pl-4 text-slate-300">└ 2026 年底既有現金</td>
+                  <td class="py-3 px-3 text-right font-mono text-slate-200">500 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">本人 <strong class="text-slate-200">450萬</strong> ＋ 太太 <strong class="text-slate-200">50萬</strong>；2027/01 拆分為翻修專戶 250萬＋購地基底 250萬。</td>
+                </tr>
+                <tr class="bg-white/[0.02]">
+                  <td class="py-3 pr-3 font-semibold text-amber-300">未分割遺產不動產</td>
+                  <td class="py-3 px-3 text-right font-mono font-bold text-amber-300">預估淨額 800 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">已為本人實領預估淨額，2027–2028 完成分割出售變現挹注購地。</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-semibold text-rose-400">現有銀行貸款負債</td>
+                  <td class="py-3 px-3 text-right font-mono font-bold text-rose-400">-240 萬</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400"><strong class="text-slate-200">實際年利率 2.4%</strong>（月付 45,462元 / 年還 54.6萬，剩餘 56期至 2031/08，總利息僅 13.9萬；2027底餘 190.7萬、2028底餘 140.1萬）。</td>
+                </tr>
+                <tr class="bg-gradient-to-r from-pink-500/10 to-violet-500/10">
+                  <td class="py-3.5 pr-3 font-extrabold text-white">2026 年底完整總淨資產</td>
+                  <td class="py-3.5 px-3 text-right font-mono font-black text-base text-white">約 6,510 萬</td>
+                  <td class="py-3.5 pl-3 text-xs text-pink-200">即時淨資產 <strong>5,710 萬</strong>（另有 2031–2035 勞保勞退一次請領 <strong>約 500 萬</strong> 期權）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tax-Adjusted Annual Cash Flow (5 Cols) -->
+        <div class="lg:col-span-5 bg-[#171E36] rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-white">在職期稅後常態收支精算</h3>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-semibold">2027–2030</span>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#111627]">
+                <span class="text-slate-300">夫妻稅前主動收入（本人400＋太太150）</span>
+                <span class="font-mono font-bold text-emerald-400">+550.0 萬/年</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#111627]">
+                <span class="text-slate-300">股債實際年配息（股息115＋海外債息15）</span>
+                <span class="font-mono font-bold text-emerald-400">+130.0 萬/年</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#111627]">
+                <span class="text-slate-300">台灣綜所稅（配偶分開計稅＋股利抵減8萬）</span>
+                <span class="font-mono font-bold text-rose-400">-95.3 萬/年</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-[#111627]">
+                <span class="text-slate-300">二代健保補充保費(2.11%)與在職勞健保</span>
+                <span class="font-mono font-bold text-rose-400">-6.6 萬/年</span>
+              </div>
+              <div class="flex justify-between items-center p-3 rounded-xl amdocs-gradient-bg text-white font-bold">
+                <span>稅後可支配常態現金流入</span>
+                <span class="font-mono text-base">+578.1 萬/年</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 space-y-2 text-xs">
+            <div class="flex justify-between text-slate-300">
+              <span>• 2027–2028 常態支出（含還貸 54.6萬）：</span>
+              <span class="font-mono font-semibold text-white">-347.0 萬 → 自由儲蓄 <span class="text-emerald-400">+231.1 萬/年</span></span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>• 2029–2030 常態支出（原貸款已清償）：</span>
+              <span class="font-mono font-semibold text-white">-292.0 萬 → 自由儲蓄 <span class="text-emerald-400">+286.1 萬/年</span></span>
+            </div>
+            <div class="flex justify-between text-slate-400 pt-1">
+              <span>• 退休後（2031起）年度高品質支出中位數：</span>
+              <span class="font-mono text-amber-300">274.5 萬/年（所得稅負趨近於 0）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Interactive Path A vs Path B Switcher & 2027–2031 Visual SVG Chart -->
+      <div class="bg-[#111627] rounded-3xl p-6 sm:p-8 border border-white/10 mb-12">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider amdocs-gradient-bg text-white">Interactive 5-Year Trajectory</span>
+              <h3 class="text-xl sm:text-2xl font-black text-white">2027–2031 未來五年現金流、總資產與負債清零圖</h3>
+            </div>
+            <p class="mt-1 text-xs sm:text-sm text-slate-400">
+              切換比較 2028 年遺產淨額 800 萬入帳後的兩種債務調度路徑（全程零賣台股，2031 年含本人一次請領 300 萬）。
+            </p>
+          </div>
+
+          <!-- Path Switcher Toggle -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-[#0A0D18] border border-white/15 shrink-0">
+            <button id="btn-path-a" onclick="setDebtPath('A')" class="px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg">
+              路徑 A：基準方案（2028結清貸款）
+            </button>
+            <button id="btn-path-b" onclick="setDebtPath('B')" class="px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white">
+              路徑 B：利差優化（續留2.4%貸款）
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Path Summary Banner -->
+        <div id="path-summary-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6"></div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-300 mb-4">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span>常態與變現流入</div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-rose-500"></span>生活支出與資本投入</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-indigo-400"></span>總資產走勢（6,750萬 → 8,575萬）</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-sky-400"></span>現金池水位</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-amber-400"></span>總負債／質押餘額</div>
+        </div>
+
+        <!-- Responsive SVG Chart Container -->
+        <div class="w-full overflow-x-auto bg-[#0A0D18] rounded-2xl p-4 border border-white/10">
+          <svg id="cashflow-svg" viewBox="0 0 960 390" class="w-full min-w-[680px] h-auto select-none"></svg>
+        </div>
+      </div>
+
+      <!-- Part C: Interactive Retirement Longevity Calculator (2031–2081) -->
+      <div class="bg-[#171E36] rounded-3xl p-6 sm:p-8 border border-pink-500/30 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-extrabold tracking-widest uppercase text-pink-400">INTERACTIVE LONGEVITY ENGINE</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-1">
+              2031–2081 退休保障年限動態試算器（情境 A：90坪寬敞自建定版）
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              已計入：2034 完工 90坪自建淨撥付 <strong class="text-white">1,970萬</strong>（扣售金陵路 1,350萬）、康康贊助 <strong class="text-white">500萬</strong>，以及夫妻一次請領退休金 <strong class="text-white">500萬</strong> 全額再投入股債市領息。
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-slate-200 shrink-0">
+            內政部 60歲平均餘命：84.9 歲
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Controls (7 Cols) -->
+          <div class="lg:col-span-7 space-y-6 bg-[#111627] p-6 rounded-2xl border border-white/10">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs sm:text-sm font-bold text-slate-200">1. 60–70歲（2031–2040）AI 一人公司年彈性淨收入</label>
+                <span id="calc-ai-label" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-300">80 萬 / 年</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" onclick="setAiIncome(0)" class="ai-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-pink-500 transition" data-val="0">0 萬 (無補位)</button>
+                <button type="button" onclick="setAiIncome(60)" class="ai-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-pink-500 transition" data-val="60">60 萬 / 年</button>
+                <button type="button" onclick="setAiIncome(80)" class="ai-btn py-2.5 rounded-xl text-xs font-bold border border-pink-500 amdocs-gradient-bg text-white shadow" data-val="80">80 萬 / 年</button>
+                <button type="button" onclick="setAiIncome(100)" class="ai-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-pink-500 transition" data-val="100">100 萬 / 年</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs sm:text-sm font-bold text-slate-200">2. 通膨後年化實質報酬率假設</label>
+                <span id="calc-rate-label" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">3.5% 基準</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setRealRate(0.025)" class="rate-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-emerald-500 transition" data-val="0.025">2.5% 保守</button>
+                <button type="button" onclick="setRealRate(0.035)" class="rate-btn py-2.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-600/30 text-emerald-200" data-val="0.035">3.5% 基準</button>
+                <button type="button" onclick="setRealRate(0.045)" class="rate-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-emerald-500 transition" data-val="0.045">4.5% 樂觀</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-xs sm:text-sm font-bold text-slate-200">3. 退休生活消費曲線模式（2026 實質購買力）</label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" onclick="setSpendMode('luxury')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition" data-val="luxury">
+                  <div>全額豪華不縮減</div>
+                  <div class="text-[11px] font-normal opacity-80 mt-0.5">每年 274.5 萬（3出國+6國旅）</div>
+                </button>
+                <button type="button" onclick="setSpendMode('smile')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-200 text-left transition" data-val="smile">
+                  <div>退休微笑曲線（推薦）</div>
+                  <div class="text-[11px] font-normal opacity-80 mt-0.5">75歲後235萬 → 85歲後205萬</div>
+                </button>
+                <button type="button" onclick="setSpendMode('basic')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition" data-val="basic">
+                  <div>穩健生存底線模式</div>
+                  <div class="text-[11px] font-normal opacity-80 mt-0.5">每年 180 萬（含完整保健）</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Output Panel (5 Cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
+                <div class="text-xs text-slate-400">2035（65歲）剩餘生息資產</div>
+                <div id="res-asset-2035" class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">約 3,180 萬元</div>
+                <div class="text-[11px] text-slate-400 mt-1">已扣 90坪自建與 500萬贊助</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
+                <div class="text-xs text-slate-400">2035 總淨值（含90坪新居）</div>
+                <div id="res-networth-2035" class="text-xl sm:text-2xl font-black text-white font-mono mt-1">逾 8,300 萬元</div>
+                <div class="text-[11px] text-slate-400 mt-1">零房貸透天約 5,120 萬+</div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-pink-500/20 via-purple-500/15 to-[#111627] border border-pink-500/40">
+              <div class="text-xs font-bold uppercase tracking-wider text-pink-300">流動生息資產可支撐年限</div>
+              <div class="mt-2 flex items-baseline flex-wrap gap-2">
+                <span id="res-years" class="text-3xl sm:text-4xl font-black amdocs-gradient-text font-mono">32 年</span>
+                <span id="res-age" class="text-sm sm:text-base font-bold text-amber-300">（保障至 92 歲）</span>
+              </div>
+              <p id="res-note" class="mt-3 text-xs text-slate-300 leading-relaxed">
+                在 60–70 歲 AI 一人公司每年補位 80 萬元與 3.5% 實質報酬下，流動生息資產可支撐至 92 歲；且屆時仍持有零房貸 A16 90坪電梯透天（市價逾 5,100 萬）作為終身資產後盾。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 3: 雙房空間演進、購車策略與零保單健康防線 (REDESIGNED EXECUTIVE LIGHT SECTION) -->
+  <section id="module-3" class="py-16 sm:py-24 bg-slate-50 text-slate-900 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest uppercase text-pink-600">MODULE 03 // REAL ESTATE, MOBILITY &amp; HEALTH DEFENSE</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            雙房空間演進、購車配置與零保單防線
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl">
+            將家庭三大實體資本——<strong>不動產場域升級</strong>、<strong>雙興趣載運座駕</strong>、<strong>醫療風險轉嫁與肌力資本</strong>——整合為清晰的分期治理藍圖，讓每筆資本支出都在現金流安全邊界內精準落地。
+          </p>
+        </div>
+
+        <!-- Executive Pill Summary Strip -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs">
+            <span class="text-slate-500">A16 90坪總值</span>
+            <strong class="ml-1.5 text-slate-900 font-mono">5,120萬+</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs">
+            <span class="text-slate-500">新車預算</span>
+            <strong class="ml-1.5 text-slate-900 font-mono">200萬</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 shadow-sm text-xs">
+            <span class="text-rose-600 font-bold">首購核保窗口</span>
+            <strong class="ml-1.5 text-rose-700 font-mono">2027/1–2月</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segmented Executive Tab Control -->
+      <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm mb-8 grid grid-cols-1 md:grid-cols-3 gap-2">
+        <button id="m3-btn-m3-tab-1" onclick="switchM3Tab('m3-tab-1')" class="m3-tab-btn flex items-center gap-3 p-4 rounded-xl text-left transition amdocs-gradient-bg text-white shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">🏡</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider opacity-85">PILLAR 3A • 2027–2034</div>
+            <div class="text-sm sm:text-base font-extrabold">雙房演進與 A16 90坪自建</div>
+          </div>
+        </button>
+
+        <button id="m3-btn-m3-tab-2" onclick="switchM3Tab('m3-tab-2')" class="m3-tab-btn flex items-center gap-3 p-4 rounded-xl text-left transition bg-slate-50 text-slate-700 hover:bg-slate-100 border border-transparent">
+          <div class="w-10 h-10 rounded-xl bg-slate-200/80 flex items-center justify-center text-lg shrink-0">🚙</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PILLAR 3B • 2028–2029</div>
+            <div class="text-sm sm:text-base font-extrabold">200萬新車與單車攝影載運</div>
+          </div>
+        </button>
+
+        <button id="m3-btn-m3-tab-3" onclick="switchM3Tab('m3-tab-3')" class="m3-tab-btn flex items-center gap-3 p-4 rounded-xl text-left transition bg-slate-50 text-slate-700 hover:bg-slate-100 border border-transparent">
+          <div class="w-10 h-10 rounded-xl bg-slate-200/80 flex items-center justify-center text-lg shrink-0">🛡️</div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PILLAR 3C • 2027 急迫首購</div>
+            <div class="text-sm sm:text-base font-extrabold">零保單首購與健康防線</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- TAB 1 PANEL: 雙房空間演進與 A16 90坪自建 -->
+      <div id="m3-tab-1" class="m3-panel fade-in-panel space-y-6">
+        <!-- 3-Stage Visual Stepper -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+          <!-- Stage 1 -->
+          <div class="light-card-elevated rounded-3xl p-6 relative overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-orange-500 absolute top-0 left-0"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">STAGE 01 • 2027</span>
+              <span class="font-mono text-sm font-black text-slate-900">預算 250 萬</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-900">金陵路 75坪・一年期過渡翻修</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              屋齡 30 年無房貸自住宅。2027 年 1 月由既有現金撥入獨立專戶 250 萬，聚焦水電管線更新、全室採光與廚房衛浴翻新，打造 2027–2034 七年高品質過渡生活，同時提升未來出售賣相。
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">2034 完工後處置</span>
+              <span class="font-bold text-emerald-700">售出回收約 1,350 萬</span>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="light-card-elevated rounded-3xl p-6 relative overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-pink-500 to-rose-500 absolute top-0 left-0"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-50 text-pink-700 border border-pink-200">STAGE 02 • 2027–2028</span>
+              <span class="font-mono text-sm font-black text-slate-900">基準 1,800 萬</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-900">桃園 A16 45坪・建地無負債持有</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              2027 下半年起鎖定 A16 橫山站周邊 45 坪方正建地；2028 年結合遺產淨額 800 萬、ACN 變現 300 萬與現金結餘完成交割，全程不賣核心台股，先持有土地等待 2031 退休後從容監工。
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">購地負債策略</span>
+              <span class="font-bold text-indigo-700">2030 Q1–Q2 全數清零</span>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="light-card-elevated rounded-3xl p-6 relative overflow-hidden ring-2 ring-pink-500/20">
+            <div class="h-1.5 w-full amdocs-gradient-bg absolute top-0 left-0"></div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold amdocs-gradient-bg text-white">STAGE 03 • 2031–2034 定案</span>
+              <span class="font-mono text-sm font-black text-pink-600">總價 3,320 萬</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-900">情境 A・90坪寬敞電梯透天自建</h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+              60 歲退休後啟動夢想居所自建（建坪 90 坪含電梯、全齡無障礙設計與高品質裝修）。完工前後售出金陵路透天拿回 1,350 萬，金融生息資產實際<strong>淨撥付僅 1,970 萬元</strong>。
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">完工後總資產價值</span>
+              <span class="font-bold text-pink-600">零房貸市價逾 5,120 萬</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 90-Ping Spatial Blueprint Card -->
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-amber-400">ARCHITECTURAL FLOOR PLAN // A16 90-PING DREAM HOME</span>
+              <h4 class="text-lg sm:text-xl font-black text-white mt-1">A16 90 坪四層電梯透天・全齡慢活與興趣空間分層規劃</h4>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-pink-300 shrink-0">
+              淨撥付 1,970 萬換取 30 年終身居所
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">1F 車庫與單車房</span>
+                <span class="text-lg">🚴‍♂️</span>
+              </div>
+              <div class="text-sm font-bold text-white">雙車位＋公路車保養牆</div>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">並排雙車位（預留充電樁）、獨立單車展示架、修車工作台與落地沖洗區，出門即直上桃園濱海與丘陵路線。</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black px-2 py-0.5 rounded bg-pink-500/20 text-pink-300">2F 景觀公領域</span>
+                <span class="text-lg">☕</span>
+              </div>
+              <div class="text-sm font-bold text-white">大採光客餐廳＋電梯核心</div>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">挑高大面落地窗、中島咖啡吧台與家庭影音廳；全層無門檻設計搭配家用電梯，75–90 歲行動依然優雅無礙。</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">3F 私密休憩層</span>
+                <span class="text-lg">🛏️</span>
+              </div>
+              <div class="text-sm font-bold text-white">飯店級主臥＋康康客臥</div>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">夫妻獨立雙衛浴／雙洗手台、寬敞更衣室與陽台植栽區；另留一間獨立套房供康康偶爾返家小住，保有彼此界線。</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-black px-2 py-0.5 rounded bg-violet-500/20 text-violet-300">4F 創作戰情室</span>
+                <span class="text-lg">📷</span>
+              </div>
+              <div class="text-sm font-bold text-white">攝影暗房＋AI 一人公司總部</div>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">專屬相機鏡頭防潮櫃牆、校色修圖工作站，以及遠端指揮 Claude Code 數位團隊的安靜書房與露台觀星區。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 PANEL: 2028–2029 購車策略與雙興趣載運 -->
+      <div id="m3-tab-2" class="m3-panel hidden fade-in-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left 7 Cols: Spec & Lifestyle Fit -->
+          <div class="lg:col-span-7 light-card-elevated rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">MOBILITY UPGRADE • 2028–2029</span>
+                <span class="font-mono text-base font-black text-pink-600">預算 200 萬元</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">為「雙興趣＋每年 6 次國旅」量身挑選的 10 年座駕</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                這台車將陪伴你們從 58 歲一路開到 68 歲以上，核心定位不是炫耀型跑車，而是<strong>「高安全係數、長途不疲勞、免拆輪輕鬆裝載雙公路車與全套攝影器材」</strong>的頂級旅伴。
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center">01</span>
+                    行李廂空間實測紅線
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">後座傾倒後需實測可輕鬆平放 2 台公路車（或搭配專業車內固定座）＋ 2 個攝影防潮箱與 4 天 3 夜行李。</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">02</span>
+                    高階主被動安全與智駕
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">必備全速域 ACC、車道置中 Level 2 輔助、360 度環景與盲點偵測，大幅降低武嶺、花東與環島長途駕駛負擔。</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">03</span>
+                    動力與充電前瞻布局
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">優先評估油電混合（HEV/PHEV）或長續航純電 SUV／旅行車，完美銜接未來 A16 自建透天 1F 家用充電樁。</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">04</span>
+                    舊車折抵與稅費控管
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">扣除舊車換購折抵後實際淨支出約 170–200 萬元，將年度牌燃稅與保險費控管在既定常態生活預算內。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Funding & Delivery Timeline -->
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+            <div>
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-amber-400">FUNDING &amp; TIMELINE // ZERO STOCK SALE</span>
+              <h4 class="text-lg font-black text-white mt-1 mb-5">2028–2029 購車資金調度節奏</h4>
+
+              <div class="space-y-4">
+                <div class="flex gap-3.5">
+                  <div class="flex flex-col items-center">
+                    <span class="w-7 h-7 rounded-full amdocs-gradient-bg text-white text-xs font-black flex items-center justify-center shrink-0">1</span>
+                    <div class="w-0.5 flex-1 bg-white/15 my-1"></div>
+                  </div>
+                  <div class="pb-4">
+                    <div class="text-xs font-bold text-amber-300">2028 年 H2（下半年）</div>
+                    <div class="text-sm font-bold text-white mt-0.5">實車裝載試乘與下訂鎖價</div>
+                    <p class="text-xs text-slate-400 mt-1">完成 A16 購地交割後，親自帶公路車至展間實測空間並下訂，避免與購地資金過度重疊。</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5">
+                  <div class="flex flex-col items-center">
+                    <span class="w-7 h-7 rounded-full amdocs-gradient-bg text-white text-xs font-black flex items-center justify-center shrink-0">2</span>
+                    <div class="w-0.5 flex-1 bg-white/15 my-1"></div>
+                  </div>
+                  <div class="pb-4">
+                    <div class="text-xs font-bold text-pink-400">2029 年 Q1–Q2</div>
+                    <div class="text-sm font-bold text-white mt-0.5">200 萬新車交車（短暫低成數質押）</div>
+                    <p class="text-xs text-slate-400 mt-1">路徑 A 質押峰值僅 328 萬（成數 9.4%）；路徑 B 短暫周轉僅 188 萬（成數 5.4%），全程零賣台股。</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3.5">
+                  <div class="flex flex-col items-center">
+                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center justify-center shrink-0">✓</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-emerald-400">2029 底 ～ 2030 上半年</div>
+                    <div class="text-sm font-bold text-white mt-0.5">自由儲蓄快速清零周轉金</div>
+                    <p class="text-xs text-slate-400 mt-1">仰賴 286.1 萬/年稅後自由儲蓄，最遲於 2030 Q1–Q2 全數清零，迎接零負債 60 歲退休。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-2xl bg-[#171E36] border border-white/10 text-xs text-slate-300">
+              <strong class="text-amber-300">💡 決策紀律：</strong>購車不辦高利車貸、不賣生息台股，利用 3,500 萬股票部位的極低成數質押過橋，利息成本遠低於台股配息殖利率。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3 PANEL: 零保單首購配置、醫療準備金與健康資本 -->
+      <div id="m3-tab-3" class="m3-panel hidden fade-in-panel space-y-6">
+        <!-- Urgent Underwriting Alert Banner -->
+        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-rose-600 via-pink-600 to-purple-700 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shrink-0">⏰</div>
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase tracking-wider">
+                HIGHEST PRIORITY // 2027 Q1 關鍵核保窗口
+              </div>
+              <h3 class="text-lg sm:text-xl font-black mt-1">
+                務必於 2027 年 1–2 月完成「零保單首購送件核保」
+              </h3>
+              <p class="text-xs sm:text-sm text-rose-100 mt-1 leading-relaxed">
+                夫妻目前皆為零商業保單狀態。為避免 <strong>5 月高階健檢</strong> 若出現任何紅字（如血脂、息肉、甲狀腺結節等）導致除外、加費或拒保，必須嚴格遵守「先投保核保通過 → 過等待期 → 再做高階健檢」的黃金順序！
+              </p>
+            </div>
+          </div>
+          <div class="shrink-0 bg-slate-950/30 border border-white/20 rounded-2xl px-4 py-3 text-center">
+            <div class="text-[11px] text-rose-200 font-semibold">年度健康總投入</div>
+            <div class="text-2xl font-black font-mono">36 萬 / 年</div>
+            <div class="text-[10px] text-rose-100">保健24萬＋教練12萬</div>
+          </div>
+        </div>
+
+        <!-- 3-Column Health & Insurance Defense Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Pure Risk Transfer -->
+          <div class="light-card-elevated rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-700 border border-rose-200">第一道防線 • 風險轉嫁</span>
+                <span class="font-mono text-sm font-black text-slate-900">10–13 萬 / 年</span>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">純保障型醫療與意外險首購</h4>
+              <p class="text-xs text-slate-500 mt-1">高資產族群不買儲蓄險／終身還本險，只保「扛不起或不想自掏腰包的大額醫療花費」。</p>
+              <ul class="mt-4 space-y-2.5 text-xs text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-pink-600 font-bold">✓</span>
+                  <span><strong>住院醫療實支實付：</strong>鎖定高額自費手術與醫材雜費（達文西、微創支架等），確保病房品質。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-pink-600 font-bold">✓</span>
+                  <span><strong>一次給付重大傷病／癌症險：</strong>確診即領一筆大額現金，支應標靶藥物或質子治療。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-pink-600 font-bold">✓</span>
+                  <span><strong>高保額意外險＋海外醫療：</strong>涵蓋公路車高速騎行風險與每年 3 次出國突發急診。</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-[11px] font-semibold text-rose-600">
+              執行節點：2027/01 找獨立保經比價 → 2027/02 完成核保
+            </div>
+          </div>
+
+          <!-- Card 2: Self-Insured Medical Reserve -->
+          <div class="light-card-elevated rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">第二道防線 • 自留專戶</span>
+                <span class="font-mono text-sm font-black text-slate-900">11–14 萬 / 年</span>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">自留醫療準備金滾存池</h4>
+              <p class="text-xs text-slate-500 mt-1">每年 24 萬保健專款扣除保費後的餘額，專款專用滾入獨立醫療子帳戶，絕不挪作日常消費。</p>
+              <div class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-600">年度保健專款總預算</span>
+                  <span class="font-mono font-bold text-slate-900">24.0 萬 / 年</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600">扣除夫妻純保障保費</span>
+                  <span class="font-mono font-bold text-rose-600">-10 ~ 13 萬</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-slate-200">
+                  <span class="font-bold text-indigo-700">每年淨累積自留醫療金</span>
+                  <span class="font-mono font-black text-indigo-700">+11 ~ 14 萬</span>
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 leading-relaxed">
+                <strong>2032 年長照復盤點：</strong>經過 2027–2032 六年累積（本利逾 75–90 萬）後，於 2032 年底依據屆時健康體況與資產規模，決定以「自留專戶」或「商業長照」覆蓋高齡照護。
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-[11px] font-semibold text-indigo-600">
+              執行節點：2027/01 開設獨立子帳戶自動轉存
+            </div>
+          </div>
+
+          <!-- Card 3: Active Health Capital -->
+          <div class="light-card-elevated rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">第三道防線 • 主動預防</span>
+                <span class="font-mono text-sm font-black text-slate-900">12 萬 / 年</span>
+              </div>
+              <h4 class="text-lg font-black text-slate-900">肌力訓練與公路車心肺資本</h4>
+              <p class="text-xs text-slate-500 mt-1">最好的保險是「把 60 歲後的健康餘命（Healthspan）最大化」，確保 75 歲還能自己騎車、背相機出國。</p>
+              <ul class="mt-4 space-y-2.5 text-xs text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span><strong>私人健身教練（1 萬/月）：</strong>每週固定 2 次阻力肌力訓練，精準強化下肢、核心與骨質密度，對抗肌少症。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span><strong>公路車 Zone 2 有氧：</strong>每週穩定累積有氧里程，維持高水準最大攝氧量（VO2 Max）與心血管彈性。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">✓</span>
+                  <span><strong>年度高階健檢追蹤：</strong>2027 年 5 月（核保後）起建立心血管鈣化、腸胃鏡與骨密長期追蹤基準線。</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 text-[11px] font-semibold text-emerald-700">
+              執行節點：每月於行動中心紀錄騎乘里程與重訓次數
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 4: Claude Code 訓練、商機發現與 AI Agent 一人公司獲利模式 -->
+  <section id="module-4" class="py-16 sm:py-24 bg-[#111627] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest uppercase text-violet-400">MODULE 04 // CLAUDE CODE &amp; AI SOLOPRENEUR MONETIZATION STUDIO</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black text-white tracking-tight">
+            AI 一人公司：商機發現、獲利模式與 Claude Code 訓練藍圖
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-3xl">
+            將 <strong class="text-white">Amdocs Service Lead</strong> 數十年的系統交付治理、SLA 驗收與跨文化危機升級（Escalation）思維封裝進 Claude Code 多代理編排層：2027 訓練 → 2028 MVP → 2029 創立一人公司 → 2031–2040（60–70歲）創造 <strong class="text-pink-400">80 萬～100 萬元/年</strong> 彈性補位收入。
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#171E36] border border-pink-500/40 text-xs font-bold text-pink-300 shrink-0">
+          <span class="w-2 h-2 rounded-full amdocs-gradient-bg"></span>
+          <span>零辦公室 • 零全職僱員 • 毛利率 &gt; 90%</span>
+        </div>
+      </div>
+
+      <!-- PART 1: Unfair Advantage Banner -->
+      <div class="rounded-3xl p-6 sm:p-8 mb-12 bg-gradient-to-r from-[#171E36] via-[#1C2340] to-[#171E36] border border-pink-500/35 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-3">
+              <span>UNFAIR ADVANTAGE // 黃金三角護城河</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-white">
+              為什麼一般工程師難以複製你的「Service Lead ＋ AI 治理」一人公司？
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              AI 時代最缺的不是「會寫 Prompt 或寫扣的人」，而是能為企業對齊 <strong class="text-white">SLA 服務水準、建立確定性品管閘門（QA Gates）、處理高壓跨國升級（Escalation）</strong> 的治理架構師。搭配零辦公室、零正職薪資的純雲端架構，你的營運上限嚴格鎖定在 <strong class="text-amber-300">每週 8–12 小時</strong>，絕不綁死每年 3 次出國與 6 次國旅。
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0 text-center">
+            <div class="p-3.5 rounded-2xl bg-[#0A0D18] border border-white/10">
+              <div class="text-xs text-slate-400">交付人力比</div>
+              <div class="text-lg sm:text-xl font-black amdocs-gradient-text mt-1">80 / 20</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">AI執行 / 人把關</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#0A0D18] border border-white/10">
+              <div class="text-xs text-slate-400">預估毛利率</div>
+              <div class="text-lg sm:text-xl font-black text-emerald-400 mt-1">90%+</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">年工具費僅3–5萬</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#0A0D18] border border-white/10">
+              <div class="text-xs text-slate-400">工時天花板</div>
+              <div class="text-lg sm:text-xl font-black text-amber-300 mt-1">8–12 hr</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">每週自主上限</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: 4 High-Fit Business Opportunity Tracks -->
+      <div class="mb-12">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-lg sm:text-2xl font-black text-white">一、 四大高契合商機賽道矩陣（2028 MVP 驗證 → 2029 商轉）</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold amdocs-gradient-bg text-white">賽道 01 • 核心主力營收</span>
+                <span class="text-xs font-mono font-bold text-emerald-400">單案 18–28 萬 ＋ 月維運 2 萬</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-white">B2B 企業交付與客服流程 AI 治理與 QA 導入顧問</h4>
+              <div class="text-xs text-pink-300 font-semibold mt-0.5">AI Service Delivery &amp; QA Governance Studio</div>
+              <div class="mt-4 space-y-2 text-xs text-slate-300">
+                <p><strong class="text-slate-100">🎯 目標客群：</strong>台灣中大型系統整合商（SI）、軟體外包商、電信／金融資訊部門及中型 SaaS 團隊。</p>
+                <p><strong class="text-slate-100">🔥 解決痛點：</strong>企業導入 AI 客服或自動化交付後，常出現 AI 幻覺（Hallucination）、SLA 逾時失控、缺乏異常升級邊界，導致客戶投訴暴增。</p>
+                <p><strong class="text-slate-100">⚙️ 交付模式：</strong>用 Claude Code 為客戶建立「SLA 預警分流 Agent」、「交付物自動化 QA 審查 Hooks」與「Human-in-the-Loop Escalation 規範手冊」，採 4–6 週專案導入＋每月 60 分鐘治理巡檢訂閱。</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <span>適合時程：2028 找 2 家前同事/SI 免費試點 → 2029 收費</span>
+              <span class="text-amber-300 font-bold">可複製性：★★★★★</span>
+            </div>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-violet-600 text-white">賽道 02 • 高口碑培訓與陪跑</span>
+                <span class="text-xs font-mono font-bold text-emerald-400">每人 1.8 萬 / 梯（10–12人）</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-white">科技業「跨國協作與高壓 Escalation 溝通」AI 陪跑教練</h4>
+              <div class="text-xs text-violet-300 font-semibold mt-0.5">Cross-Border Tech Lead &amp; Escalation AI Bootcamp</div>
+              <div class="mt-4 space-y-2 text-xs text-slate-300">
+                <p><strong class="text-slate-100">🎯 目標客群：</strong>台灣半導體、IC 設計、外商軟體與電信供應鏈的資深工程師、Tech Lead 與專案經理（PM）。</p>
+                <p><strong class="text-slate-100">🔥 解決痛點：</strong>技術能力頂尖，但面對歐美／以色列／印度跨國團隊時，遇到系統異常 Escalation 會議、跨時區英文匯報或合約範圍拉鋸（Scope Creep）常陷入被動。</p>
+                <p><strong class="text-slate-100">⚙️ 交付模式：</strong>將 Amdocs 跨國溝通框架封裝成「24 小時 AI 難纏客戶模擬演練 Agent」，搭配每年 1–2 梯（每梯 4 週線上小班實戰營），學員隨時與 AI 模擬演練、你只需每週主持 1 場 90 分鐘高階復盤。</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <span>適合時程：可與 104 高年級或企業內訓平台合作</span>
+              <span class="text-amber-300 font-bold">成就感：★★★★★</span>
+            </div>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-600 text-white">賽道 03 • 零邊際成本數位產品</span>
+                <span class="text-xs font-mono font-bold text-emerald-400">1,500–4,500 元 / 套（自動發貨）</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-white">Claude Code「企業治理與一人公司套件包」授權</h4>
+              <div class="text-xs text-sky-300 font-semibold mt-0.5">CLAUDE.md, Skills &amp; MCP Blueprint Templates</div>
+              <div class="mt-4 space-y-2 text-xs text-slate-300">
+                <p><strong class="text-slate-100">🎯 目標客群：</strong>正在導入 Claude Code 的自由工作者、一人公司創業者與中小型開發團隊主管。</p>
+                <p><strong class="text-slate-100">🔥 解決痛點：</strong>多數人買了 Claude Code 卻只會當聊天機器人用，不會寫階層式 <code class="text-pink-300">CLAUDE.md</code>、不會設品管 Hooks 與多代理 Subagents 分工。</p>
+                <p><strong class="text-slate-100">⚙️ 交付模式：</strong>把你 2027 年親自打磨的 3 套標準套件上架 Gumroad / Portaly 全自動銷售：①《軟體交付 QA 與週報自動化套件》、②《一人公司財務與專案 MCP 儀表板》、③《攝影師 RAW 分類與多語 SEO 流水線》。</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <span>適合時程：2027 學習過程同步沉澱，出國期間照常自動收款</span>
+              <span class="text-amber-300 font-bold">睡眠收入：★★★★★</span>
+            </div>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-600 text-white">賽道 04 • 興趣變現與邊旅遊邊賺</span>
+                <span class="text-xs font-mono font-bold text-emerald-400">圖庫版稅 ＋ 隨隊食宿/顧問費</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-white">「精品單車騎旅與攝影」雙語數位資產與隨隊顧問</h4>
+              <div class="text-xs text-amber-300 font-semibold mt-0.5">Cycling &amp; Photography Automated Media Studio</div>
+              <div class="mt-4 space-y-2 text-xs text-slate-300">
+                <p><strong class="text-slate-100">🎯 目標客群：</strong>國際微利圖庫（Adobe Stock / Shutterstock）、單車品牌與高端海外騎旅旅行社（日本／歐洲路線）。</p>
+                <p><strong class="text-slate-100">🔥 解決痛點：</strong>每年 3 次出國＋6 次國旅累積海量高畫質騎旅與風景照片，傳統人工修圖、寫英文關鍵字與上架過於耗時而閒置。</p>
+                <p><strong class="text-slate-100">⚙️ 交付模式：</strong>在 A16 90 坪獨立攝影工作室中，透過 Claude Code 工作流自動篩選廢片、生成英日文 SEO 標題關鍵字並批量上傳圖庫；同時每年挑 1–2 團海外單車騎旅擔任「雙語隨隊攝影／技術顧問」，直接折抵旅費或領取顧問酬勞。</p>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <span>適合時程：2027 Q2 建立自動化攝影歸檔 Skill 即啟動</span>
+              <span class="text-amber-300 font-bold">生活融合度：★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 3: 4-Tier Monetization & Pricing Stack Table -->
+      <div class="bg-[#171E36] rounded-3xl p-6 sm:p-8 border border-white/10 mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-white">二、 四層級獲利模式與定價矩陣（Productized Service Ladder）</h3>
+            <p class="text-xs text-slate-400 mt-1">採用「產品化服務（Productized Service）」定價，拒絕按小時賣時間，確保高單價、可預期工時與長尾訂閱現金流。</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold shrink-0">
+            目標組合：年淨利 80 萬～100 萬元
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/15 text-slate-300 bg-[#111627]">
+                <th class="py-3 px-4 rounded-tl-xl">獲利層級</th>
+                <th class="py-3 px-4">產品／服務名稱</th>
+                <th class="py-3 px-4">定價區間（基準）</th>
+                <th class="py-3 px-4">交付週期與 AI/人工分工</th>
+                <th class="py-3 px-4 rounded-tr-xl">年度穩健目標規模</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-slate-200">
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-pink-400">Layer 1<br><span class="text-[11px] font-normal text-slate-400">高單價專案</span></td>
+                <td class="py-3.5 px-4 font-bold">企業 AI 治理與 QA 自動化建置案</td>
+                <td class="py-3.5 px-4 font-mono font-bold text-white">18 萬～28 萬 / 案<br><span class="text-xs text-amber-300">（基準 22 萬）</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-300">每案 4–6 週；Claude Code 產出 80% 規則與測試腳本，本人主持 3 次里程碑評審（約 15–20 小時/案）。</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-300">每年 2 案<br>＝ 44 萬元 / 年</td>
+              </tr>
+              <tr class="bg-white/[0.02]">
+                <td class="py-3.5 px-4 font-bold text-violet-400">Layer 2<br><span class="text-[11px] font-normal text-slate-400">經常性訂閱</span></td>
+                <td class="py-3.5 px-4 font-bold">AI 治理巡檢與 SLA 維運月約</td>
+                <td class="py-3.5 px-4 font-mono font-bold text-white">1.5 萬～2.5 萬 / 月<br><span class="text-xs text-amber-300">（基準 2 萬/月）</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-300">由 Layer 1 完工客戶轉化；自動化 Hooks 監控異常，本人每月僅需 1 次 60 分鐘高階治理覆盤。</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-300">維持 2 家客戶<br>＝ 48 萬元 / 年</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-sky-400">Layer 3<br><span class="text-[11px] font-normal text-slate-400">規模化陪跑</span></td>
+                <td class="py-3.5 px-4 font-bold">外商跨國溝通與 Escalation 實戰營</td>
+                <td class="py-3.5 px-4 font-mono font-bold text-white">1.8 萬 / 人<br><span class="text-xs text-amber-300">（10–12人＝18萬/梯）</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-300">4 週線上實戰營；AI 客戶模擬 Agent 24 小時陪練，本人每週 1 次 90 分鐘小組實戰點評。</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-300">每年 1 梯<br>＝ 18 萬元 / 年</td>
+              </tr>
+              <tr class="bg-white/[0.02]">
+                <td class="py-3.5 px-4 font-bold text-amber-400">Layer 4<br><span class="text-[11px] font-normal text-slate-400">長尾被動</span></td>
+                <td class="py-3.5 px-4 font-bold">Claude Code 治理套件包＋國際攝影圖庫</td>
+                <td class="py-3.5 px-4 font-mono font-bold text-white">1,500–4,500 元 / 套<br><span class="text-xs text-amber-300">＋圖庫美元版稅</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-300">一次開發、全球自動發貨；出國騎旅作品經自動化工作流標註上架，幾乎零邊際工時。</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-300">穩定長尾<br>＝ 12 萬元 / 年</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PART 4: Interactive "AI 一人公司營收與工時模擬器" -->
+      <div class="bg-[#0A0D18] rounded-3xl p-6 sm:p-8 border border-pink-500/40 shadow-2xl mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider amdocs-gradient-bg text-white">Interactive Solopreneur Simulator</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-2">
+              三、 AI 一人公司「營收、工時與退休保障年齡」互動模擬器
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              調整 60–70 歲（2031–2040）四層級業務接案量，即時檢視稅後淨利是否達標 <strong class="text-white">80–100 萬/年</strong>、每週工時是否守住 <strong class="text-amber-300">8–12 小時</strong> 慢活上限。
+            </p>
+          </div>
+          <button type="button" onclick="resetBizSimulator()" class="px-3.5 py-2 rounded-xl bg-[#171E36] hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition shrink-0">
+            ↺ 恢復黃金基準配置
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-6">
+          <!-- Sliders (7 Cols) -->
+          <div class="lg:col-span-7 space-y-5 bg-[#111627] p-6 rounded-2xl border border-white/10">
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                <label for="sim-projects" class="font-bold text-slate-200">1. 企業 AI 治理建置案（基準 22 萬/案 • 均攤 2.5 hr/週）</label>
+                <span id="sim-projects-val" class="font-mono font-bold text-pink-400">2 案 / 年（44 萬）</span>
+              </div>
+              <input id="sim-projects" type="range" min="0" max="5" step="1" value="2" oninput="updateBizSimulator()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0 案</span><span>1 案</span><span>2 案 (基準)</span><span>3 案</span><span>4 案</span><span>5 案</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                <label for="sim-retainers" class="font-bold text-slate-200">2. AI 治理與 SLA 維運月約客戶（2 萬/月＝24 萬/年 • 1.5 hr/週）</label>
+                <span id="sim-retainers-val" class="font-mono font-bold text-violet-400">2 家客戶（48 萬）</span>
+              </div>
+              <input id="sim-retainers" type="range" min="0" max="6" step="1" value="2" oninput="updateBizSimulator()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0 家</span><span>1 家</span><span>2 家 (基準)</span><span>3 家</span><span>4 家</span><span>5 家</span><span>6 家</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                <label for="sim-bootcamps" class="font-bold text-slate-200">3. 外商跨國溝通 AI 實戰營（基準 18 萬/梯 • 均攤 1.5 hr/週）</label>
+                <span id="sim-bootcamps-val" class="font-mono font-bold text-sky-400">1 梯 / 年（18 萬）</span>
+              </div>
+              <input id="sim-bootcamps" type="range" min="0" max="4" step="1" value="1" oninput="updateBizSimulator()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0 梯</span><span>1 梯 (基準)</span><span>2 梯</span><span>3 梯</span><span>4 梯</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs sm:text-sm mb-2">
+                <label for="sim-passive" class="font-bold text-slate-200">4. Claude Code 套件授權與攝影圖庫被動年收（維護 1.0 hr/週）</label>
+                <span id="sim-passive-val" class="font-mono font-bold text-amber-400">12 萬 / 年</span>
+              </div>
+              <input id="sim-passive" type="range" min="0" max="40" step="2" value="12" oninput="updateBizSimulator()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                <span>0 萬</span><span>12 萬 (基準)</span><span>20 萬</span><span>30 萬</span><span>40 萬</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Outputs (5 Cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+                <div class="text-xs text-slate-400">年度總營收（毛收入）</div>
+                <div id="biz-gross" class="text-2xl font-black text-white font-mono mt-1">122.0 萬元</div>
+                <div class="text-[11px] text-slate-400 mt-1">純雲端零辦公室架構</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/40">
+                <div class="text-xs text-slate-400">稅後實拿淨利（補位金）</div>
+                <div id="biz-net" class="text-2xl font-black amdocs-gradient-text font-mono mt-1">107.2 萬元</div>
+                <div id="biz-net-badge" class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+                  ✓ 達成 80–100 萬補位目標
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-400">預估平均每週投入工時</div>
+                <div id="biz-hours" class="text-2xl font-black text-amber-300 font-mono mt-0.5">10.5 小時 / 週</div>
+              </div>
+              <div id="biz-hours-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                ✓ 符合 8–12 hr/週慢活上限
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-pink-500/15 via-purple-500/15 to-amber-500/10 border border-pink-500/30">
+              <div class="text-xs font-bold text-pink-300 uppercase tracking-wider">對情境 A（90坪自建）退休豪華生活保障效益</div>
+              <div id="biz-longevity" class="text-xl sm:text-2xl font-black text-white mt-1.5">
+                高品質生活保障延伸至 90 歲以上
+              </div>
+              <p id="biz-longevity-desc" class="text-xs text-slate-300 mt-2 leading-relaxed">
+                每年約 107.2 萬元淨利全額覆蓋 3 次出國＋6 次國旅及雙興趣預算（92–95 萬/年），60–70 歲期間幾乎無須動用核心生息本金。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 5: 2027 Q1-Q4 Claude Code Curriculum -->
+      <div class="mb-10">
+        <h3 class="text-lg sm:text-xl font-black text-white mb-4">四、 2027 年（56 歲）Claude Code 系統化課程與實戰訓練四季度課表</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="amdocs-border-glow rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold amdocs-gradient-bg text-white">2027 Q1（1–3月）</span>
+              <span class="text-xs text-slate-400">每週 4–6 小時</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">基礎操作與工作流控制</h4>
+            <div class="mt-2 text-xs text-amber-300 font-semibold">Claude Code 101 • Claude Code in Action</div>
+            <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+              掌握終端機介面、Plan Mode、/compact 上下文摘要與 Checkpoints 回溯；為個人檔案與工作目錄撰寫精簡明確的專案級與全域級 <code class="text-pink-300">CLAUDE.md</code> 行為規範。
+            </p>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold amdocs-gradient-bg text-white">2027 Q2（4–6月）</span>
+              <span class="text-xs text-slate-400">自動化護欄</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">可重複技能與 Hooks</h4>
+            <div class="mt-2 text-xs text-amber-300 font-semibold">Introduction to Agent Skills</div>
+            <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+              設計模組化 <code class="text-pink-300">SKILL.md</code> 標準劇本，設定生命週期 Hooks 自動驗證輸出品質；封裝「Amdocs 週報與 SLA 異常摘要」及「攝影檔案自動分類命名」技能。
+            </p>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold amdocs-gradient-bg text-white">2027 Q3（7–9月）</span>
+              <span class="text-xs text-slate-400">系統生態串接</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">MCP 外部工具與資料串接</h4>
+            <div class="mt-2 text-xs text-amber-300 font-semibold">Intro to MCP • MCP: Advanced Topics</div>
+            <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+              透過 Model Context Protocol 安全存取 Google Drive、GitHub 與試算表；完成至少 2 組 MCP Server 串接，自動彙整「每月人生藍圖財務儀表板」。
+            </p>
+          </div>
+
+          <div class="amdocs-border-glow rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold amdocs-gradient-bg text-white">2027 Q4（10–12月）</span>
+              <span class="text-xs text-slate-400">多代理平行開發</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">Subagents 多代理分工</h4>
+            <div class="mt-2 text-xs text-amber-300 font-semibold">Intro to Subagents • Human-Agent Teams</div>
+            <p class="mt-2.5 text-xs text-slate-400 leading-relaxed">
+              隔離上下文視窗指派專責角色（規劃者、執行者、code-reviewer 品管審查者），運用 <code class="text-pink-300">git worktrees</code> 平行實驗，節省 30% 重複性行政工時。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 6: 2028-2040 Milestones & 3-2-5 Time Architecture -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-[#171E36] rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white mb-4">五、 2028–2040 商業化演進與無壓力落地節奏</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#111627] border border-white/10">
+                <div class="font-bold text-amber-300">2028 年（57歲）</div>
+                <div class="font-extrabold text-white mt-1">Multi-Agent MVP 驗證</div>
+                <p class="text-slate-400 mt-1">封裝交付治理邏輯為 1–2 個 MVP，邀請業界人脈與同好免費試用迭代。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#111627] border border-white/10">
+                <div class="font-bold text-pink-400">2029 年（58歲）</div>
+                <div class="font-extrabold text-white mt-1">一人公司創立閉環</div>
+                <p class="text-slate-400 mt-1">純雲端零僱員（年工具費 3–5萬），在職保護傘下驗證首批付費客戶。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#111627] border border-pink-500/40">
+                <div class="font-bold text-emerald-400">2031–2040（60–70歲）</div>
+                <div class="font-extrabold text-white mt-1">80–100萬/年彈性補位</div>
+                <p class="text-slate-400 mt-1">每週僅 8–12 小時維持 2 建置案＋2 維運月約＋1 實戰營＋數位圖庫。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0A0D18] border border-white/10 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-amber-300">💡 獲客冷啟動策略（Zero-Ad-Spend GTM）：</strong>完全不需要買廣告或陌生開發。2028 年先從 Amdocs 過去往來的系統整合夥伴、台灣電信/金融圈舊識切入，提供「免費 AI 交付流程健康檢查」，替對方抓出 2 個 SLA 風險漏洞後，自然轉化為 22 萬建置案與 2 萬/月維運訂閱。
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#171E36] rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white mb-2">六、 60 歲（2031+）3-2-5 黃金時間配置架構</h3>
+            <p class="text-xs text-slate-400 mb-5">扣除每日睡眠與基礎起居，每週約 98 小時完全自主時間採「專案彈性制」，絕不綁死長程出國假期。</p>
+
+            <div class="w-full h-5 rounded-full overflow-hidden flex bg-[#0A0D18] p-0.5 border border-white/10 mb-5">
+              <div class="h-full bg-pink-500 rounded-l-full" style="width: 30%" title="30% AI一人公司與顧問"></div>
+              <div class="h-full bg-amber-400" style="width: 20%" title="20% 興趣結合型義工"></div>
+              <div class="h-full bg-emerald-400 rounded-r-full" style="width: 50%" title="50% 雙城慢活與伴侶旅行"></div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#111627] border-l-4 border-pink-500">
+                <div class="flex justify-between font-bold text-white">
+                  <span>30% • AI 一人公司與獨立顧問</span>
+                  <span class="text-pink-400">8–12 小時 / 週</span>
+                </div>
+                <p class="text-slate-400 mt-1">指揮 Claude Code 數位團隊交付專案、主持企業月度治理覆盤或跨國溝通實戰營。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#111627] border-l-4 border-amber-400">
+                <div class="flex justify-between font-bold text-white">
+                  <span>20% • 興趣結合型公益義工</span>
+                  <span class="text-amber-300">4–6 小時 / 週</span>
+                </div>
+                <p class="text-slate-400 mt-1">視障者協力車前座領騎志工、桃園濕地／藝文攝影紀錄志工、非營利組織 AI 工具賦能志工。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#111627] border-l-4 border-emerald-400">
+                <div class="flex justify-between font-bold text-white">
+                  <span>50% • 雙城慢活、運動與伴侶旅行</span>
+                  <span class="text-emerald-300">35–45 小時 / 週＋整段假期</span>
+                </div>
+                <p class="text-slate-400 mt-1">金陵路與 A16 雙城切換（2031–2034 監工 90坪新居）、濱海丘陵練車、攝影創作與每年 3次出國＋6次國旅。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 5: 自 2027 年 1 月起每月行動計劃與滾動追蹤中心 -->
+  <section id="module-5" class="py-16 sm:py-24 bg-[#0A0D18] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/40 text-pink-300 text-xs font-bold mb-3">
+            <span>SERVICE LEAD MONTHLY GOVERNANCE ENGINE</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
+            自 2027 年 1 月起每月行動計劃與滾動追蹤中心
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-3xl">
+            Phase 0（2026年底藍圖定版）已完成；自 <strong class="text-white">2027 年 1 月</strong> 起正式切換至「每月 30 分鐘治理對齊（Monthly Sync）」。勾選進度將自動儲存於瀏覽器，並可一鍵生成本月對齊報告複製回傳給 Gemini 滾動更新。
+          </p>
+        </div>
+
+        <!-- Overall 2027 Progress Pill -->
+        <div class="bg-[#171E36] px-5 py-3.5 rounded-2xl border border-white/10 shrink-0 min-w-[240px]">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-300">2027 全年行動總達成率</span>
+            <span id="year-progress-text" class="text-pink-400 font-mono">0% (0/0)</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#0A0D18] rounded-full overflow-hidden">
+            <div id="year-progress-bar" class="h-full amdocs-gradient-bg transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Year Selector -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button onclick="selectPlanYear('2027')" id="yr-btn-2027" class="yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold amdocs-gradient-bg text-white shadow-lg transition">
+          2027 年 (執行元年 • 逐月任務)
+        </button>
+        <button onclick="selectPlanYear('2028')" id="yr-btn-2028" class="yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#171E36] text-slate-300 border border-white/10 hover:border-pink-500/50 transition">
+          2028 年 (遺產淨額800萬與A16購地)
+        </button>
+        <button onclick="selectPlanYear('2029')" id="yr-btn-2029" class="yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#171E36] text-slate-300 border border-white/10 hover:border-pink-500/50 transition">
+          2029 年 (200萬購車與AI公司開業)
+        </button>
+        <button onclick="selectPlanYear('2030')" id="yr-btn-2030" class="yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#171E36] text-slate-300 border border-white/10 hover:border-pink-500/50 transition">
+          2030 年 (質押清零無負債與ACP/AD)
+        </button>
+        <button onclick="selectPlanYear('2031-2035')" id="yr-btn-2031-2035" class="yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#171E36] text-slate-300 border border-white/10 hover:border-pink-500/50 transition">
+          2031–2035 年 (同步退休與90坪自建)
+        </button>
+      </div>
+
+      <!-- VIEW 1: 2027 Monthly Interactive Action Hub -->
+      <div id="view-year-2027" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left 7 Cols: Month Selector + Task Checklist -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-[#111627] p-4 rounded-2xl border border-white/10">
+            <div class="text-xs font-bold text-slate-400 mb-3 flex items-center justify-between">
+              <span>選擇 2027 年月份檢視與勾選行動清單：</span>
+              <span class="text-pink-400">點選月份切換</span>
+            </div>
+            <div id="month-selector-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- Active Month Action Card -->
+          <div class="bg-[#171E36] rounded-3xl p-6 border border-white/10 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="active-month-badge" class="px-2.5 py-1 rounded-lg text-xs font-black amdocs-gradient-bg text-white">2027 年 1 月</span>
+                  <span id="active-month-quarter" class="text-xs font-semibold text-amber-300">Q1 財務與保障首購啟動</span>
+                </div>
+                <h3 id="active-month-title" class="text-lg sm:text-xl font-black text-white mt-2">
+                  開年啟動・現金分流與零保單首購送件
+                </h3>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <div class="text-xs text-slate-400">本月完成度</div>
+                <div id="active-month-progress" class="text-lg font-black text-emerald-400 font-mono">0 / 6</div>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-1.5 my-4">
+              <button onclick="setTaskFilter('全部')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-900" data-cat="全部">全部</button>
+              <button onclick="setTaskFilter('財務稅務')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10" data-cat="財務稅務">財務稅務</button>
+              <button onclick="setTaskFilter('保障健康')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10" data-cat="保障健康">保障健康</button>
+              <button onclick="setTaskFilter('雙房購車')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10" data-cat="雙房購車">雙房購車</button>
+              <button onclick="setTaskFilter('AI技能')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10" data-cat="AI技能">AI技能</button>
+              <button onclick="setTaskFilter('家庭旅遊')" class="cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10" data-cat="家庭旅遊">家庭旅遊</button>
+            </div>
+
+            <!-- Checklist Items -->
+            <div id="month-task-list" class="space-y-3"></div>
+
+            <!-- Add Custom Task Inline Form -->
+            <form onsubmit="addCustomTask(event)" class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-2">
+              <select id="new-task-cat" class="px-3 py-2.5 rounded-xl bg-[#0A0D18] border border-white/15 text-xs text-slate-200 focus:outline-none focus:border-pink-500">
+                <option value="財務稅務">財務稅務</option>
+                <option value="保障健康">保障健康</option>
+                <option value="雙房購車">雙房購車</option>
+                <option value="AI技能">AI技能</option>
+                <option value="家庭旅遊">家庭旅遊</option>
+              </select>
+              <input id="new-task-text" type="text" placeholder="新增本月自訂行動項目（例如：預約保險經紀人比價）..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0A0D18] border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl amdocs-gradient-bg text-white text-xs font-bold hover:opacity-95 transition shrink-0">
+                ＋ 新增項目
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Monthly 30-Min Governance Dashboard Logger -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#111627] rounded-3xl p-6 border border-pink-500/30 sticky top-24">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-pink-400">MONTHLY SYNC LOGGER</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300">模組 06 標準格式</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-white">每月 30 分鐘治理儀表板紀錄器</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">
+              固定於每月底最後一個週末或月初第一個週末填寫實際數據，一鍵複製貼給 Gemini 進行滾動校準與筆記本同步。
+            </p>
+
+            <div class="space-y-3.5 text-xs">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">1. 股債總市值（萬元）</label>
+                  <input id="log-portfolio" type="text" placeholder="例：3,920" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+                </div>
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">本月配息／新增儲蓄（萬）</label>
+                  <input id="log-dividend" type="text" placeholder="例：股息12 / 儲蓄20" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">2. 四大專戶餘額（翻修/購地/稅務/旅遊保健）</label>
+                <input id="log-accounts" type="text" placeholder="例：翻修250萬 / 購地250萬 / 旅遊90萬" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">3. 雙房／遺產與保單進度</label>
+                <input id="log-property" type="text" placeholder="例：首購保單已送件、A16看地2塊、翻修設計簽約" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">4. 本月公路車里程（km）</label>
+                  <input id="log-bike" type="text" placeholder="例：320 km" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+                </div>
+                <div>
+                  <label class="block text-slate-300 font-semibold mb-1">私人教練阻力訓練（次）</label>
+                  <input id="log-gym" type="text" placeholder="例：8 次 (達標)" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">5. 旅遊體驗與 Claude Code 學習進度</label>
+                <input id="log-ai" type="text" placeholder="例：完成 Claude Code 101、預訂5月日本騎旅" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500" />
+              </div>
+
+              <div>
+                <label class="block text-slate-300 font-semibold mb-1">6. 本月最想討論或微調的決策點</label>
+                <textarea id="log-decision" rows="2" placeholder="提出 1–2 個需要與 Gemini 共同腦力激盪的問題..." class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-amber-300 font-semibold mb-1">7. 納達爾快樂脈搏（1–10 分與本月最純粹的快樂片刻）</label>
+                <input id="log-happiness" type="text" placeholder="例：9分｜與珮珮武嶺晨騎拍到雲海、週工時守在10hr內" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-amber-400/30 text-white focus:outline-none focus:border-amber-400" />
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row gap-2">
+                <button type="button" onclick="saveAndCopyMonthlyReport()" class="flex-1 py-3 px-4 rounded-xl amdocs-gradient-bg text-white font-bold text-xs sm:text-sm shadow-lg shadow-pink-600/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+                  <span>📋 生成本月對齊報告（複製給 Gemini 追蹤）</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 text-center">
+                輸入內容會自動儲存於本地瀏覽器（localStorage），隨時可接續編輯。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: Multi-Year Strategic Roadmap -->
+      <div id="view-year-multi" class="hidden bg-[#171E36] rounded-3xl p-6 sm:p-8 border border-white/10"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0A0D18] border-t border-white/10 py-10 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full amdocs-gradient-bg"></span>
+        <span class="font-bold text-slate-200">AMDOCS // LIFE GOVERNANCE OS</span>
+        <span>• 60歲人生治理與財富藍圖平台（2026年底定版）</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="resetAllStorage()" class="text-slate-500 hover:text-rose-400 underline transition">重置本地勾選與紀錄</button>
+        <span>Synchronized with Notebook: 60歲人生規劃</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA: 2027 MONTHLY TASKS & MULTI-YEAR ROADMAP
+    // =========================================================================
+    const default2027Months = {
+      1: {
+        quarter: "Q1 財務分流與保障首購啟動",
+        title: "開年啟動・四大專戶分流與零保單首購比價",
+        tasks: [
+          { id: "m1-1", cat: "財務稅務", text: "將 500 萬既有現金拆分為「金陵路翻修專戶 250 萬」與「A16 購地基底 250 萬」獨立子帳戶。" },
+          { id: "m1-2", cat: "保障健康", text: "【最高優先】聯繫獨立保經規劃夫妻零保單首購（實支實付＋重傷癌症＋意外險，保費 10–13 萬/年）。" },
+          { id: "m1-3", cat: "保障健康", text: "開設「自留醫療準備金」子帳戶，設定每月自動轉存保健餘額，並簽約私人健身教練（1 萬/月）。" },
+          { id: "m1-4", cat: "雙房購車", text: "啟動金陵路 75 坪翻修室內設計丈量與三家統包估價，鎖定預算上限 250 萬。" },
+          { id: "m1-5", cat: "AI技能", text: "安裝 Claude Code 並啟動 Q1 課程《Claude Code 101》，撰寫個人全域 CLAUDE.md。" },
+          { id: "m1-6", cat: "家庭旅遊", text: "與珮珮敲定 2027 全年 3 次出國＋6 次國旅日期並鎖定機票住宿（專款 92–95 萬）。" }
+        ]
+      },
+      2: {
+        quarter: "Q1 核保落地與翻修簽約",
+        title: "零保單送件核保完成・翻修合約簽署",
+        tasks: [
+          { id: "m2-1", cat: "保障健康", text: "【關鍵死線】完成夫妻商業保單正式送件與核保確認，務必早於 5 月高階健檢完成。" },
+          { id: "m2-2", cat: "雙房購車", text: "確認金陵路翻修設計圖與工程排程（水電管線＋廚衛採光），正式簽約支付訂金。" },
+          { id: "m2-3", cat: "財務稅務", text: "盤點未分割遺產不動產共有人意願，委請專業代書啟動協議分割與估價前置作業。" },
+          { id: "m2-4", cat: "AI技能", text: "完成《Claude Code in Action》實作，熟練 Plan Mode、/compact 與 Checkpoints 回溯。" },
+          { id: "m2-5", cat: "家庭旅遊", text: "執行 2027 年第 1 次國旅（結合公路車騎行與攝影外拍）。" }
+        ]
+      },
+      3: {
+        quarter: "Q1 季末盤點與翻修進場",
+        title: "金陵路翻修開工・第一批 ACN 賣出窗口評估",
+        tasks: [
+          { id: "m3-1", cat: "雙房購車", text: "金陵路翻修保護工程與拆除進場，建立每週固定監工驗收清單。" },
+          { id: "m3-2", cat: "財務稅務", text: "觀察美股 Accenture (ACN) 走勢，規劃 2027 年第一批約 150 萬台幣分批變現時機。" },
+          { id: "m3-3", cat: "AI技能", text: "Q1 學習驗收：為 Amdocs 日常專案目錄建立標準化 CLAUDE.md 規範檔。" },
+          { id: "m3-4", cat: "保障健康", text: "完成 Q1 健身房阻力訓練 24 次檢核，確認體態與肌力基準線。" }
+        ]
+      },
+      4: {
+        quarter: "Q2 報稅準備與 Agent Skills 實戰",
+        title: "綜所稅分開計稅試算・封裝首組工作 Skill",
+        tasks: [
+          { id: "m4-1", cat: "財務稅務", text: "預先試算夫妻 5 月綜所稅（配偶分開計稅＋股利抵減 8 萬，預留約 95.3 萬稅務專款）。" },
+          { id: "m4-2", cat: "雙房購車", text: "金陵路水電管線重拉與泥作驗收（拍照存檔作為未來 2034 售屋履歷）。" },
+          { id: "m4-3", cat: "AI技能", text: "啟動 Q2《Introduction to Agent Skills》，封裝「Amdocs 週報與 SLA 異常摘要」SKILL.md。" },
+          { id: "m4-4", cat: "家庭旅遊", text: "執行 2027 年第 1 次出國旅行（春季海外騎旅／攝影創作）。" }
+        ]
+      },
+      5: {
+        quarter: "Q2 報稅結案與高階健檢",
+        title: "高階健檢建立體況基準・綜所稅申報完成",
+        tasks: [
+          { id: "m5-1", cat: "保障健康", text: "【核保後執行】完成夫妻年度高階健康檢查（心血管鈣化、腸胃鏡、骨密），建立 56 歲健康基準。" },
+          { id: "m5-2", cat: "財務稅務", text: "完成台灣綜所稅申報與繳納，核對股息與海外債息入帳紀錄。" },
+          { id: "m5-3", cat: "AI技能", text: "設定 Claude Code 生命週期 Hooks 自動品管檢查，封裝「攝影 RAW 檔分類與 SEO 標註」技能。" },
+          { id: "m5-4", cat: "家庭旅遊", text: "執行 2027 年第 2 次國旅，實測新建立的自動化攝影歸檔工作流。" }
+        ]
+      },
+      6: {
+        quarter: "Q2 半年治理總檢視",
+        title: "半年資產負債對齊・A16 建地實地勘察啟動",
+        tasks: [
+          { id: "m6-1", cat: "財務稅務", text: "完成 2027 上半年資產負債與現金流大盤點（檢核自由儲蓄是否達標 115 萬+）。" },
+          { id: "m6-2", cat: "雙房購車", text: "開始聯繫桃園 A16 橫山站周邊仲介，建立 45 坪方正建地實價登錄行情追蹤表。" },
+          { id: "m6-3", cat: "雙房購車", text: "檢視金陵路翻修進度與木作／油漆階段撥款，確保不超支 250 萬上限。" },
+          { id: "m6-4", cat: "家庭旅遊", text: "執行 2027 年第 3 次國旅（夏季高海拔避暑騎乘）。" }
+        ]
+      },
+      7: {
+        quarter: "Q3 MCP 生態串接與除權息高峰",
+        title: "台股除權息現金流入帳・MCP 儀表板開發",
+        tasks: [
+          { id: "m7-1", cat: "財務稅務", text: "台股除權息高峰檢核，將配息全數導入 A16 購地基底專戶累積。" },
+          { id: "m7-2", cat: "財務稅務", text: "追蹤未分割遺產不動產法律／稅務進度，確保 2028 年順利變現淨額 800 萬。" },
+          { id: "m7-3", cat: "AI技能", text: "啟動 Q3《Intro to MCP》，串接 Google Drive 與試算表自動抓取財務數據。" },
+          { id: "m7-4", cat: "家庭旅遊", text: "執行 2027 年第 2 次出國旅行。" }
+        ]
+      },
+      8: {
+        quarter: "Q3 進階 MCP 與 A16 看地",
+        title: "A16 實地看地評估・自動化月報上線",
+        tasks: [
+          { id: "m8-1", cat: "雙房購車", text: "實地勘察至少 3 塊 A16 周邊 45 坪建地，評估臨路寬度、日照與未來自建 90 坪法規容積。" },
+          { id: "m8-2", cat: "AI技能", text: "完成《MCP: Advanced Topics》，上線 2 組個人 MCP Server 自動彙整每月人生藍圖儀表板。" },
+          { id: "m8-3", cat: "保障健康", text: "檢視 5 月高階健檢追蹤項目，並確認 Q3 肌力與公路車里程達標。" },
+          { id: "m8-4", cat: "家庭旅遊", text: "執行 2027 年第 4 次國旅。" }
+        ]
+      },
+      9: {
+        quarter: "Q3 季末驗收與 ACN 變現確認",
+        title: "ACN 第一批 150 萬變現完成・翻修收尾驗收",
+        tasks: [
+          { id: "m9-1", cat: "財務稅務", text: "確認 2027 年度第一批 Accenture (ACN) 美股約 150 萬台幣變現入帳，併入購地專戶。" },
+          { id: "m9-2", cat: "雙房購車", text: "金陵路翻修進入軟裝與細部清潔收尾階段，逐項驗收水電與防漏保固。" },
+          { id: "m9-3", cat: "AI技能", text: "盤點職場與個人已自動化之流程，紀錄可轉化為 2028 年 B2B 治理 MVP 的痛點案例。" }
+        ]
+      },
+      10: {
+        quarter: "Q4 Subagents 多代理實戰",
+        title: "Subagents 多代理分工・秋季海外騎旅",
+        tasks: [
+          { id: "m10-1", cat: "AI技能", text: "啟動 Q4《Intro to Subagents》，運用 git worktrees 建立規劃者／執行者／QA 審查者多代理流水線。" },
+          { id: "m10-2", cat: "雙房購車", text: "金陵路翻修全數完工結算（總額控管於 250 萬內），享受煥然一新的舒適居所。" },
+          { id: "m10-3", cat: "家庭旅遊", text: "執行 2027 年第 3 次出國旅行（秋季賞楓攝影／海外單車騎旅）。" },
+          { id: "m10-4", cat: "家庭旅遊", text: "執行 2027 年第 5 次國旅。" }
+        ]
+      },
+      11: {
+        quarter: "Q4 2028 購地與 MVP 預備",
+        title: "A16 購地資金精算・2028 MVP 試點客戶名單",
+        tasks: [
+          { id: "m11-1", cat: "財務稅務", text: "核對年底現金池（目標約 631 萬）與原貸款餘額（190.7 萬），模擬 2028 路徑 A/B 利差。" },
+          { id: "m11-2", cat: "AI技能", text: "列出 3–5 位前同事或系統整合商（SI）人脈，規劃 2028 年免費 AI 交付健康檢查試點邀約。" },
+          { id: "m11-3", cat: "雙房購車", text: "追蹤 A16 目標地塊開價與成交趨勢，準備 2028 年遺產款到位後精準議價。" },
+          { id: "m11-4", cat: "家庭旅遊", text: "執行 2027 年第 6 次國旅（達成全年 3 出國＋6 國旅滿貫）。" }
+        ]
+      },
+      12: {
+        quarter: "Q4 年度治理總結與 2028 定案",
+        title: "2027 年度總復盤・校準 2028 遺產與購地藍圖",
+        tasks: [
+          { id: "m12-1", cat: "財務稅務", text: "完成 2027 全年完整資產負債結算（目標總資產推進至約 7,025 萬，零股票質押）。" },
+          { id: "m12-2", cat: "AI技能", text: "完成 Q4《Human-Agent Teams》，驗收全年節省 30% 重複行政工時並定案 2028 MVP 規格。" },
+          { id: "m12-3", cat: "保障健康", text: "年度健康資本復盤：檢視保單續保、自留醫療金餘額與全年肌力／騎行里程。" },
+          { id: "m12-4", cat: "家庭旅遊", text: "夫妻召開年度 2028 藍圖共識會議，敲定 2028 年旅遊計畫與購車試乘清單。" }
+        ]
+      }
+    };
+
+    const multiYearData = {
+      "2028": {
+        badge: "第 2 年 • 2028 年（本人 57 歲／珮珮 53 歲）",
+        title: "遺產房產淨額 800 萬到位、A16 45坪土地交割與選購新車年",
+        kpis: [
+          { label: "遺產不動產淨變現", val: "+800 萬", sub: "已為本人預估實領淨額" },
+          { label: "A16 45坪購地支出", val: "-1,800 萬", sub: "完成過戶無負債持有（暫不動工）" },
+          { label: "年底債務與質押狀態", val: "路徑A 128萬 / 路徑B 0質押", sub: "原貸款年底餘額 140.1 萬" }
+        ],
+        sections: [
+          {
+            head: "1. 財務與遺產／債務調度（雙路徑擇優執行）",
+            items: [
+              "完成預估淨額約 800 萬未分割遺產不動產分割與出售變現入帳。",
+              "執行第二批 Accenture（ACN）美股賣出變現（約 150 萬台幣，完成全數 300 萬出清）。",
+              "依當時銀行質押利率擇優執行：路徑 A（結清約 140.1 萬貸款餘額，質押僅約 128 萬）或路徑 B（保留 2.4% 低利貸款至 2031/08 自然到期，800 萬遺產淨額全數投入購地達成購地零質押）。",
+              "完成 A16 45 坪土地交割（基準 1,800 萬），全程零賣出核心台股。"
+            ]
+          },
+          {
+            head: "2. AI Agent 進階（MVP 實戰年）與雙房購車生活",
+            items: [
+              "運用 Claude Code Agent Teams 與進階 MCP 打造 1–2 個利基 MVP，邀請業界人脈或車隊／攝影同好免費試用迭代。",
+              "下半年啟動 200 萬新車試乘與下訂（於 2028 年底或 2029 年交車，實測平放兩台公路車與攝影防潮箱）。",
+              "安居翻新後的金陵路透天，執行年度 3 次出國＋6 次國旅、24 萬保健專款與每週 2 次阻力訓練。"
+            ]
+          }
+        ]
+      },
+      "2029": {
+        badge: "第 3 年 • 2029 年（本人 58 歲／珮珮 54 歲）",
+        title: "200萬新車交車、創立 AI Agent 一人公司與資產降波動轉型",
+        kpis: [
+          { label: "購入新車支出", val: "-200 萬", sub: "扣舊車折抵約 170–200 萬" },
+          { label: "股票質押峰值", val: "路徑A 328萬 / 路徑B 188萬", sub: "路徑 B 年底即全數還清質押" },
+          { label: "稅後自由儲蓄", val: "+286.1 萬 / 年", sub: "全力償還質押本金" }
+        ],
+        sections: [
+          {
+            head: "1. 購車交車、質押大幅減債與投資組合降波動",
+            items: [
+              "完成 200 萬新車交車（路徑 A 質押峰值基準僅約 328 萬、成數 9.4%，年底降至約 42 萬；路徑 B 購車短暫周轉約 188 萬並於年底前全數還清）。",
+              "距離退休剩 2 年，啟動投資組合降波動轉型：逐步調整為「50% 股票 ETF ＋ 35% 投資級債 ＋ 15% 低波動現金緩衝池（350–400 萬）」。"
+            ]
+          },
+          {
+            head: "2. 創立輕資產「AI Agent 一人公司」無壓力驗證",
+            items: [
+              "在距離 2031 年退休尚有 2 年的在職保護傘下，完成純雲端、零全職僱員的一人公司設立（年工具成本約 3–5 萬）。",
+              "驗證「80/20 交付閉環」：由 AI Agent 團隊負責 80% 資料蒐集、初稿與測試，本人每週僅投入 8–12 小時把關 20% 架構與客戶對接。"
+            ]
+          }
+        ]
+      },
+      "2030": {
+        badge: "第 4 年 • 2030 年（本人 59 歲／珮珮 55 歲）",
+        title: "質押全數清零達成無負債、勞保勞退精算與預立醫療決定",
+        kpis: [
+          { label: "質押清零時點", val: "2030 年 Q1–Q2", sub: "達成全資產無負債" },
+          { label: "年底額外滾存現金", val: "+244 萬", sub: "直接併入 2031 退休資產池" },
+          { label: "晚年法務守護", val: "ACP / AD 簽署", sub: "59 歲前夫妻共同完成" }
+        ],
+        sections: [
+          {
+            head: "1. 債務清零與退休金請領最終試算",
+            items: [
+              "運用本年稅後自由儲蓄（286.1 萬）於 2030 年 Q1–Q2 全數還清最後約 42 萬質押尾款，並在年底額外滾存約 244 萬元現金結餘。",
+              "於勞保局 e化服務系統核對夫妻勞保＋勞退新制一次請領金額（目前預估本人 300 萬＋太太 200 萬，並同步比較「勞保領年金＋勞退一次領」之試算差異）。"
+            ]
+          },
+          {
+            head: "2. Amdocs 職場交棒與晚年自主醫療安排",
+            items: [
+              "完成 Amdocs Service Lead 職場接班人交棒收尾，確保 2031 年如期無縫退休。",
+              "夫妻共同前往醫院完成預立醫療照護諮商（ACP）與簽署預立醫療決定（AD），整理完整家庭資產與保單受益人清冊。"
+            ]
+          }
+        ]
+      },
+      "2031-2035": {
+        badge: "第 5–9 年 • 2031–2035 年（本人 60–64 歲／珮珮 56–60 歲）",
+        title: "夫妻同步退休、一次請領 500 萬再投入與情境 A（90坪）自建閉環",
+        kpis: [
+          { label: "2031 退休金融資產", val: "5,250萬 ~ 5,900萬", sub: "含本人一次請領 300 萬免稅投入" },
+          { label: "2034 情境 A 90坪自建", val: "淨撥付 1,970 萬", sub: "總價 3,320萬扣售金陵路 1,350萬" },
+          { label: "2035 剩餘生息資產", val: "2,965萬 ~ 3,280萬", sub: "含AI補位80–100萬＋康康贊助500萬" }
+        ],
+        sections: [
+          {
+            head: "1. 無負債同步退休、一次請領 500 萬再投入與 AI 補位（2031–2035）",
+            items: [
+              "2031 年本人（60歲）與珮珮（56歲）夫妻同步退休，開啟每年 3 次出國、6 次國旅、公路車騎行與 3-2-5 時間配置。",
+              "2031 年本人一次請領約 300 萬元全額免稅投入股債市；2031–2035 年間珮珮一次請領約 200 萬元亦全額免稅投入股債市（合計 500 萬剛好與康康成家贊助等額對沖）。",
+              "啟動 60–70 歲 AI 一人公司彈性淨收入補位（目標 80 萬～100 萬元/年，每週約 8–12 小時）。"
+            ]
+          },
+          {
+            head: "2. 情境 A（90坪電梯透天）自建、售屋閉環與 2032 長照復盤",
+            items: [
+              "2032 年底完成 6 年（2027–2032）醫療保健專款復盤，微調 2033 後保健預算並評估長照規劃。",
+              "買地後 5–8 年（2031–2034）啟動 A16 90 坪寬敞電梯透天自建（基準 3,320 萬），完工前後出售金陵路透天拿回約 1,350 萬，金融資產淨撥付約 1,970 萬。",
+              "依康康（28–31歲）需求撥付一次性成家／購屋贊助上限 500 萬元（善用夫妻每年 546 萬免稅贈與額度）。"
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY_TASKS = "amdocs_life_os_tasks_v1";
+    const STORAGE_KEY_CUSTOM = "amdocs_life_os_custom_v1";
+    const STORAGE_KEY_LOGS = "amdocs_life_os_logs_v1";
+    const STORAGE_KEY_NADAL = "amdocs_life_os_nadal_v1";
+
+    let completedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY_TASKS) || "{}");
+    let customTasksByMonth = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "{}");
+    let nadalChecks = JSON.parse(localStorage.getItem(STORAGE_KEY_NADAL) || "{}");
+    let currentMonth = 1;
+    let currentCatFilter = "全部";
+    let currentDebtPath = "A";
+
+    // Retirement Calculator State
+    let calcAiIncome = 80;
+    let calcRealRate = 0.035;
+    let calcSpendMode = "smile";
+
+    // Toast Helper (Replaces alert)
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        box.classList.remove("translate-y-4", "opacity-0");
+      });
+      setTimeout(() => {
+        box.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => box.classList.add("hidden"), 300);
+      }, 2800);
+    }
+
+    const nadalHabits = [
+      {
+        id: "nadal-1",
+        tag: "健康野心・拒絕執念",
+        domain: "AI 一人公司 × 財務淨值",
+        title: "設定「工時天花板」與「每月只看盤 1 次」",
+        action: "AI 一人公司嚴守每週 8–12 小時紅線，一旦超時就漲價或拒接；資產已居全台 PR 95–97，平日不盯盤、不比較報酬，僅在每月 30 分鐘治理日對齊一次淨值。",
+        metric: "驗證指標：週工時 ≤ 12 hr、零恐慌賣台股"
+      },
+      {
+        id: "nadal-2",
+        tag: "坦然接納歲月・專注過程",
+        domain: "公路車 × 肌力資本",
+        title: "把「破均速 PR」轉為「75 歲仍能優雅騎車拍照」",
+        action: "每週公路車騎行以 Zone 2 有氧與光影取景為主，不跟年輕時期的功率較勁；每週 2 次私人教練重訓視為「未來 20 年出國旅遊通行證」，2027/1–2 月完成首購核保解除後顧之憂。",
+        metric: "驗證指標：每週重訓 2 次、每次騎乘帶回 1 張滿意作品"
+      },
+      {
+        id: "nadal-3",
+        tag: "榮耀在快樂與愛・而非頭銜",
+        domain: "去職銜 × 珮珮與康康",
+        title: "落實「無工作通知假期」與「有界線的父愛」",
+        action: "2027 起每年 3 次出國＋6 次國旅全面關閉工作通知，專注擔任珮珮的專屬攝影師；對康康的 500 萬成家贊助採「一次到位、不干預人生選擇」，把能量留給成年後的輕鬆友誼。",
+        metric: "驗證指標：全年 9 次旅行 100% 專注陪伴"
+      },
+      {
+        id: "nadal-4",
+        tag: "超越勝負的意義回饋",
+        domain: "3-2-5 的 20% 興趣型公益",
+        title: "用單車、攝影與 AI 創造不為名利的純粹快樂",
+        action: "自 2028 年起先體驗 1 次「視障協力車前座領騎」或「桃園濕地攝影紀錄志工」，讓退休後每週 4–6 小時的興趣型公益成為去職銜後最穩定的成就感與快樂來源。",
+        metric: "驗證指標：2028 完成首次志工體驗、建立非職場同好圈"
+      }
+    ];
+
+    function renderNadalHabits() {
+      const grid = document.getElementById("nadal-habits-grid");
+      const progressText = document.getElementById("nadal-progress-text");
+      if (!grid || !progressText) return;
+
+      const doneCount = nadalHabits.filter(h => nadalChecks[h.id]).length;
+      progressText.textContent = `${doneCount} / ${nadalHabits.length}`;
+
+      grid.innerHTML = nadalHabits.map((h, idx) => {
+        const checked = !!nadalChecks[h.id];
+        return `
+          <div onclick="toggleNadalHabit('${h.id}')" class="cursor-pointer p-5 rounded-2xl border transition-all flex flex-col justify-between ${checked ? 'bg-emerald-950/35 border-emerald-500/50' : 'bg-[#171E36] border-white/10 hover:border-pink-500/50'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center ${checked ? 'bg-emerald-500 text-white' : 'amdocs-gradient-bg text-white'}">${checked ? '✓' : '0' + (idx + 1)}</span>
+                  <span class="text-[11px] font-bold text-amber-300">${h.tag}</span>
+                </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">${h.domain}</span>
+              </div>
+              <h4 class="text-sm sm:text-base font-extrabold ${checked ? 'text-emerald-300' : 'text-white'}">${h.title}</h4>
+              <p class="mt-2 text-xs text-slate-300 leading-relaxed">${h.action}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-pink-300 font-semibold">${h.metric}</span>
+              <span class="${checked ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${checked ? '已納入日常護欄' : '點擊標記執行'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleNadalHabit(id) {
+      if (nadalChecks[id]) {
+        delete nadalChecks[id];
+      } else {
+        nadalChecks[id] = true;
+      }
+      localStorage.setItem(STORAGE_KEY_NADAL, JSON.stringify(nadalChecks));
+      renderNadalHabits();
+      showToast(nadalChecks[id] ? "已將此快樂護欄納入日常實踐！" : "已取消標記");
+    }
+
+    // =========================================================================
+    // 3. MODULE 2A: PATH A vs PATH B & INTERACTIVE SVG CHART
+    // =========================================================================
+    function setDebtPath(path) {
+      currentDebtPath = path;
+      const btnA = document.getElementById("btn-path-a");
+      const btnB = document.getElementById("btn-path-b");
+      if (!btnA || !btnB) return;
+
+      if (path === "A") {
+        btnA.className = "px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg";
+        btnB.className = "px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white";
+      } else {
+        btnB.className = "px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg";
+        btnA.className = "px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white";
+      }
+
+      renderPathSummaryCards();
+      renderCashflowSVG();
+    }
+
+    function renderPathSummaryCards() {
+      const container = document.getElementById("path-summary-cards");
+      if (currentDebtPath === "A") {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
+            <div class="text-xs text-slate-400">2028 年遺產淨額 800 萬分配</div>
+            <div class="text-base font-extrabold text-white mt-1">結清原貸款 140.1 萬 ＋ 淨餘 660 萬購地</div>
+            <div class="text-xs text-pink-300 mt-1">省下剩餘約 4.6 萬利息，2028底質押僅 128 萬</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+            <div class="text-xs text-slate-400">2029 購車後股票質押峰值</div>
+            <div class="text-base font-extrabold text-amber-300 mt-1">峰值基準 328 萬元（成數僅 9.4%）</div>
+            <div class="text-xs text-slate-400 mt-1">以 3,500 萬台股擔保，整戶維持率逾 1,060%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
+            <div class="text-xs text-slate-400">負債清零與年底現金結餘</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">2030 年 Q1–Q2 全數還清質押</div>
+            <div class="text-xs text-slate-300 mt-1">2030 年底額外滾存約 244 萬現金結餘</div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
+            <div class="text-xs text-slate-400">2028 年遺產淨額 800 萬分配</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">800 萬全數投入 A16 購地（購地零質押）</div>
+            <div class="text-xs text-pink-300 mt-1">續留 2.4% 低利貸款按月攤還至 2031/08 自然到期</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+            <div class="text-xs text-slate-400">2029 購車短期質押周轉</div>
+            <div class="text-base font-extrabold text-amber-300 mt-1">短期周轉僅 188 萬元（成數 5.4%）</div>
+            <div class="text-xs text-slate-400 mt-1">靠 2029 年自由儲蓄（231.5萬）於 2029 年底前還清</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
+            <div class="text-xs text-slate-400">質押清零與利差效益</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">2029 年底即無任何股票質押餘額</div>
+            <div class="text-xs text-slate-300 mt-1">善用 2.4% 低利替代質押，多省約 1.5–2.0 萬利差</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderCashflowSVG() {
+      const svg = document.getElementById("cashflow-svg");
+      const years = [
+        {
+          yr: "2027 (56歲)",
+          sub: "金陵路翻修 • 零質押",
+          inflow: 728.1,
+          inflowLabel: "+728.1萬",
+          outflow: 597.0,
+          outflowLabel: "-597萬",
+          assets: 7025,
+          cash: 631,
+          debt: 191
+        },
+        {
+          yr: "2028 (57歲)",
+          sub: currentDebtPath === "A" ? "遺產800萬 • 結清貸款 • 購地" : "遺產800萬 • 購地零質押",
+          inflow: 1528.1,
+          inflowLabel: "+1,528.1萬",
+          outflow: currentDebtPath === "A" ? 2287.1 : 2147.0,
+          outflowLabel: currentDebtPath === "A" ? "-2,287萬" : "-2,147萬",
+          assets: 7500,
+          cash: currentDebtPath === "A" ? 0 : 12,
+          debt: currentDebtPath === "A" ? 128 : 140
+        },
+        {
+          yr: "2029 (58歲)",
+          sub: currentDebtPath === "A" ? "購車200萬 • 峰值328萬→42萬" : "購車200萬 • 年底質押清零",
+          inflow: 578.1,
+          inflowLabel: "+578.1萬",
+          outflow: currentDebtPath === "A" ? 492.0 : 546.6,
+          outflowLabel: currentDebtPath === "A" ? "-492萬" : "-546.6萬",
+          assets: 7775,
+          cash: currentDebtPath === "A" ? 0 : 56,
+          debt: currentDebtPath === "A" ? 42 : 89
+        },
+        {
+          yr: "2030 (59歲)",
+          sub: currentDebtPath === "A" ? "Q1–Q2質押清零 • 結餘244萬" : "質押0 • 原貸款剩36萬",
+          inflow: 578.1,
+          inflowLabel: "+578.1萬",
+          outflow: currentDebtPath === "A" ? 292.0 : 346.6,
+          outflowLabel: currentDebtPath === "A" ? "-292萬" : "-346.6萬",
+          assets: 8265,
+          cash: currentDebtPath === "A" ? 244 : 287,
+          debt: currentDebtPath === "A" ? 0 : 36
+        },
+        {
+          yr: "2031 (60歲退休)",
+          sub: "同步退休 • 一次領300萬投入",
+          inflow: 574.5,
+          inflowLabel: "+574.5萬",
+          outflow: 274.5,
+          outflowLabel: "-274.5萬",
+          assets: 8575,
+          cash: 380,
+          debt: 0
+        }
+      ];
+
+      const colCenters = [110, 300, 490, 680, 865];
+      const baselineY = 235;
+      const mapAssetY = (val) => 98 - ((val - 6500) / 2300) * 60;
+      const mapMidY = (val) => 235 - (Math.min(val, 700) / 700) * 90;
+      const mapInH = (val) => Math.max(18, (val / 1600) * 105);
+      const mapOutH = (val) => Math.max(18, (val / 2350) * 115);
+
+      let gridHtml = "";
+      years.forEach((d, idx) => {
+        const x = colCenters[idx];
+        gridHtml += `
+          <rect x="${x - 82}" y="12" width="164" height="366" rx="14" fill="#111627" stroke="rgba(255,255,255,0.06)" />
+          <text x="${x}" y="352" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800">${d.yr}</text>
+          <text x="${x}" y="369" text-anchor="middle" fill="#94A3B8" font-size="10">${d.sub}</text>
+        `;
+      });
+
+      gridHtml += `<line x1="25" y1="${baselineY}" x2="945" y2="${baselineY}" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />`;
+
+      years.forEach((d, idx) => {
+        const x = colCenters[idx];
+        const inH = mapInH(d.inflow);
+        const outH = mapOutH(d.outflow);
+
+        gridHtml += `
+          <rect x="${x - 42}" y="${baselineY - inH}" width="36" height="${inH}" rx="6" fill="#10B981" opacity="0.88" />
+          <text x="${x - 24}" y="${baselineY - inH - 6}" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700">${d.inflowLabel}</text>
+          <rect x="${x + 6}" y="${baselineY}" width="36" height="${outH}" rx="6" fill="#F43F5E" opacity="0.88" />
+          <text x="${x + 24}" y="${baselineY + outH + 13}" text-anchor="middle" fill="#FDA4AF" font-size="10" font-weight="700">${d.outflowLabel}</text>
+        `;
+      });
+
+      const assetPts = years.map((d, i) => `${colCenters[i]},${mapAssetY(d.assets)}`).join(" ");
+      const cashPts = years.map((d, i) => `${colCenters[i]},${mapMidY(d.cash)}`).join(" ");
+      const debtPts = years.map((d, i) => `${colCenters[i]},${mapMidY(d.debt)}`).join(" ");
+
+      gridHtml += `
+        <polyline fill="none" stroke="#818CF8" stroke-width="3" points="${assetPts}" />
+        <polyline fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5,3" points="${cashPts}" />
+        <polyline fill="none" stroke="#FBBF24" stroke-width="3" points="${debtPts}" />
+      `;
+
+      years.forEach((d, idx) => {
+        const x = colCenters[idx];
+        const ay = mapAssetY(d.assets);
+        const cy = mapMidY(d.cash);
+        const dy = mapMidY(d.debt);
+
+        gridHtml += `
+          <circle cx="${x}" cy="${ay}" r="5" fill="#818CF8" stroke="#0A0D18" stroke-width="2" />
+          <rect x="${x - 36}" y="${ay - 24}" width="72" height="17" rx="5" fill="#312E81" stroke="#818CF8" stroke-width="0.8" />
+          <text x="${x}" y="${ay - 12}" text-anchor="middle" fill="#E0E7FF" font-size="10" font-weight="800">${d.assets.toLocaleString()}萬</text>
+          <circle cx="${x}" cy="${cy}" r="4.5" fill="#38BDF8" stroke="#0A0D18" stroke-width="1.5" />
+          <text x="${x - 34}" y="${cy - 8}" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="700">現金${d.cash}萬</text>
+          <circle cx="${x}" cy="${dy}" r="4.5" fill="#FBBF24" stroke="#0A0D18" stroke-width="1.5" />
+          <text x="${x + 36}" y="${dy - 8}" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">${d.debt === 0 ? "無負債0萬" : "負債" + d.debt + "萬"}</text>
+        `;
+      });
+
+      svg.innerHTML = gridHtml;
+    }
+
+    // =========================================================================
+    // 4. MODULE 2C: RETIREMENT LONGEVITY CALCULATOR (2031–2081)
+    // =========================================================================
+    function setAiIncome(val) {
+      calcAiIncome = val;
+      document.getElementById("calc-ai-label").textContent = `${val} 萬 / 年`;
+      document.querySelectorAll(".ai-btn").forEach(btn => {
+        if (Number(btn.dataset.val) === val) {
+          btn.className = "ai-btn py-2.5 rounded-xl text-xs font-bold border border-pink-500 amdocs-gradient-bg text-white shadow transition";
+        } else {
+          btn.className = "ai-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-pink-500 transition";
+        }
+      });
+      computeRetirementLongevity();
+    }
+
+    function setRealRate(rate) {
+      calcRealRate = rate;
+      const labels = { 0.025: "2.5% 保守", 0.035: "3.5% 基準", 0.045: "4.5% 樂觀" };
+      document.getElementById("calc-rate-label").textContent = labels[rate];
+      document.querySelectorAll(".rate-btn").forEach(btn => {
+        if (Number(btn.dataset.val) === rate) {
+          btn.className = "rate-btn py-2.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-600/30 text-emerald-200 transition";
+        } else {
+          btn.className = "rate-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-emerald-500 transition";
+        }
+      });
+      computeRetirementLongevity();
+    }
+
+    function setSpendMode(mode) {
+      calcSpendMode = mode;
+      document.querySelectorAll(".spend-btn").forEach(btn => {
+        const isSelected = btn.dataset.val === mode;
+        if (isSelected) {
+          btn.className = "spend-btn p-2.5 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-200 text-left transition";
+        } else {
+          btn.className = "spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition";
+        }
+      });
+      computeRetirementLongevity();
+    }
+
+    function computeRetirementLongevity() {
+      let balance = 5575;
+      let assetAt65 = 0;
+      let depletedAge = null;
+
+      for (let age = 60; age <= 110; age++) {
+        let spend = 274.5;
+        if (calcSpendMode === "smile") {
+          if (age >= 85) spend = 205.0;
+          else if (age >= 75) spend = 235.0;
+          else spend = 274.5;
+        } else if (calcSpendMode === "basic") {
+          spend = 180.0;
+        }
+
+        const aiIn = (age >= 60 && age <= 69) ? calcAiIncome : 0;
+        let capOut = 0;
+        let pensionIn = 0;
+        if (age === 61) capOut = 650;
+        if (age === 62) capOut = 660 + 500;
+        if (age === 63) capOut = 660;
+        if (age === 64) pensionIn = 200;
+
+        balance = balance * (1 + calcRealRate) + aiIn + pensionIn - spend - capOut;
+
+        if (age === 64) {
+          assetAt65 = Math.max(0, Math.round(balance));
+        }
+        if (balance <= 0 && depletedAge === null) {
+          depletedAge = age;
+        }
+      }
+
+      document.getElementById("res-asset-2035").textContent = `約 ${assetAt65.toLocaleString()} 萬元`;
+      document.getElementById("res-networth-2035").textContent = `逾 ${(assetAt65 + 5120).toLocaleString()} 萬元`;
+
+      const yearsEl = document.getElementById("res-years");
+      const ageEl = document.getElementById("res-age");
+      const noteEl = document.getElementById("res-note");
+
+      if (depletedAge === null) {
+        yearsEl.textContent = "50 年以上";
+        ageEl.textContent = "（保障超過 110 歲）";
+        noteEl.textContent = `在此參數組合下，流動生息資產終身領不完（110 歲仍保有約 ${Math.round(balance).toLocaleString()} 萬元），同時持有零房貸 A16 90坪電梯透天。`;
+      } else {
+        const yrs = depletedAge - 60;
+        yearsEl.textContent = `${yrs} 年`;
+        ageEl.textContent = `（保障至 ${depletedAge} 歲）`;
+        noteEl.textContent = `在 60–70 歲 AI 一人公司每年補位 ${calcAiIncome} 萬元與 ${(calcRealRate * 100).toFixed(1)}% 實質報酬下，流動生息資產可支撐至 ${depletedAge} 歲；且屆時仍持有零房貸 A16 90坪電梯透天（市價逾 5,100 萬）作為終身資產後盾。`;
+      }
+    }
+
+    // =========================================================================
+    // 5. MODULE 3: EXECUTIVE TABS SWITCHER & MODULE 4: BIZ SIMULATOR
+    // =========================================================================
+    function switchM3Tab(tabId) {
+      document.querySelectorAll(".m3-panel").forEach(p => p.classList.add("hidden"));
+      const targetPanel = document.getElementById(tabId);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+
+      document.querySelectorAll(".m3-tab-btn").forEach(btn => {
+        btn.className = "m3-tab-btn flex items-center gap-3 p-4 rounded-xl text-left transition bg-slate-50 text-slate-700 hover:bg-slate-100 border border-transparent";
+        const iconBox = btn.querySelector("div:first-child");
+        const subText = btn.querySelector("div:nth-child(2) > div:first-child");
+        if (iconBox) iconBox.className = "w-10 h-10 rounded-xl bg-slate-200/80 flex items-center justify-center text-lg shrink-0";
+        if (subText) subText.className = "text-[11px] font-bold uppercase tracking-wider text-slate-400";
+      });
+
+      const activeBtn = document.getElementById(`m3-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = "m3-tab-btn flex items-center gap-3 p-4 rounded-xl text-left transition amdocs-gradient-bg text-white shadow-md";
+        const iconBox = activeBtn.querySelector("div:first-child");
+        const subText = activeBtn.querySelector("div:nth-child(2) > div:first-child");
+        if (iconBox) iconBox.className = "w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0";
+        if (subText) subText.className = "text-[11px] font-bold uppercase tracking-wider opacity-85";
+      }
+    }
+
+    function updateBizSimulator() {
+      const projects = Number(document.getElementById("sim-projects").value);
+      const retainers = Number(document.getElementById("sim-retainers").value);
+      const bootcamps = Number(document.getElementById("sim-bootcamps").value);
+      const passive = Number(document.getElementById("sim-passive").value);
+
+      const revProjects = projects * 22;
+      const revRetainers = retainers * 24;
+      const revBootcamps = bootcamps * 18;
+      const revPassive = passive;
+
+      document.getElementById("sim-projects-val").textContent = `${projects} 案 / 年（${revProjects} 萬）`;
+      document.getElementById("sim-retainers-val").textContent = `${retainers} 家客戶（${revRetainers} 萬）`;
+      document.getElementById("sim-bootcamps-val").textContent = `${bootcamps} 梯 / 年（${revBootcamps} 萬）`;
+      document.getElementById("sim-passive-val").textContent = `${revPassive} 萬 / 年`;
+
+      const gross = revProjects + revRetainers + revBootcamps + revPassive;
+      const costs = gross > 0 ? (5 + gross * 0.08) : 0;
+      const net = Math.max(0, gross - costs);
+      const weeklyHours = gross === 0
+        ? 0
+        : +(1.0 + projects * 2.5 + retainers * 1.5 + bootcamps * 1.5 + (passive > 0 ? 1.0 : 0)).toFixed(1);
+
+      document.getElementById("biz-gross").textContent = `${gross.toFixed(1)} 萬元`;
+      document.getElementById("biz-net").textContent = `${net.toFixed(1)} 萬元`;
+      document.getElementById("biz-hours").textContent = `${weeklyHours} 小時 / 週`;
+
+      const netBadge = document.getElementById("biz-net-badge");
+      if (net >= 80) {
+        netBadge.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300";
+        netBadge.textContent = "✓ 達成 80–100 萬補位目標";
+      } else if (net >= 50) {
+        netBadge.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300";
+        netBadge.textContent = "△ 接近目標（建議拉高至 80 萬+）";
+      } else {
+        netBadge.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300";
+        netBadge.textContent = "✕ 補位偏低（將縮短豪華旅遊年限）";
+      }
+
+      const hoursBadge = document.getElementById("biz-hours-badge");
+      if (weeklyHours <= 12) {
+        hoursBadge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        hoursBadge.textContent = "✓ 符合 8–12 hr/週慢活上限";
+      } else if (weeklyHours <= 16) {
+        hoursBadge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        hoursBadge.textContent = "△ 略超 12 hr/週（建議提高單價）";
+      } else {
+        hoursBadge.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30";
+        hoursBadge.textContent = "⚠️ 工時過高，恐擠壓出國與騎車";
+      }
+
+      const longTitle = document.getElementById("biz-longevity");
+      const longDesc = document.getElementById("biz-longevity-desc");
+      if (net >= 95) {
+        longTitle.textContent = "高品質生活保障延伸至 90～95 歲以上";
+        longDesc.textContent = `每年約 ${net.toFixed(1)} 萬元淨利全額覆蓋 3 次出國＋6 次國旅及雙興趣預算（92–95 萬/年），60–70 歲期間幾乎無須動用核心生息本金。`;
+      } else if (net >= 75) {
+        longTitle.textContent = "高品質生活保障延伸至 85～89 歲以上";
+        longDesc.textContent = `每年約 ${net.toFixed(1)} 萬元淨利覆蓋逾 80% 旅遊與雙興趣專款，大幅減輕 3,055 萬生息資產在 60–70 歲的提領壓力。`;
+      } else if (net >= 40) {
+        longTitle.textContent = "高品質生活保障約至 82～84 歲";
+        longDesc.textContent = `每年約 ${net.toFixed(1)} 萬元淨利可支應約一半旅遊支出，建議多增加 1 家維運月約或 1 梯實戰營即可跨過 80 萬黃金門檻。`;
+      } else {
+        longTitle.textContent = "純靠生息資產支撐豪華生活約至 80 歲";
+        longDesc.textContent = `生存與醫療底線（180萬/年）仍可撐至 103–108 歲，但若要維持每年 3 次出國，建議至少啟動 2 建置案＋2 維運月約。`;
+      }
+    }
+
+    function resetBizSimulator() {
+      document.getElementById("sim-projects").value = 2;
+      document.getElementById("sim-retainers").value = 2;
+      document.getElementById("sim-bootcamps").value = 1;
+      document.getElementById("sim-passive").value = 12;
+      updateBizSimulator();
+      showToast("已恢復 AI 一人公司黃金基準配置（稅後 107.2 萬 / 10.5 hr/週）");
+    }
+
+    // =========================================================================
+    // 6. MODULE 5: 2027 MONTHLY ACTION PLAN & CHECK-IN LOGGER
+    // =========================================================================
+    function selectPlanYear(yr) {
+      document.querySelectorAll(".yr-btn").forEach(btn => {
+        btn.className = "yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#171E36] text-slate-300 border border-white/10 hover:border-pink-500/50 transition";
+      });
+      document.getElementById(`yr-btn-${yr}`).className = "yr-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold amdocs-gradient-bg text-white shadow-lg transition";
+
+      const view2027 = document.getElementById("view-year-2027");
+      const viewMulti = document.getElementById("view-year-multi");
+
+      if (yr === "2027") {
+        view2027.classList.remove("hidden");
+        viewMulti.classList.add("hidden");
+      } else {
+        view2027.classList.add("hidden");
+        viewMulti.classList.remove("hidden");
+        renderMultiYearView(yr);
+      }
+    }
+
+    function renderMultiYearView(yr) {
+      const data = multiYearData[yr];
+      const container = document.getElementById("view-year-multi");
+      container.innerHTML = `
+        <div class="pb-6 border-b border-white/10">
+          <span class="px-3 py-1 rounded-full text-xs font-bold amdocs-gradient-bg text-white">${data.badge}</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white mt-3">${data.title}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          ${data.kpis.map(k => `
+            <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
+              <div class="text-xs text-slate-400">${k.label}</div>
+              <div class="text-xl font-black text-white mt-1">${k.val}</div>
+              <div class="text-xs text-pink-300 mt-1">${k.sub}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${data.sections.map(sec => `
+            <div class="p-5 rounded-2xl bg-[#111627] border border-white/10">
+              <h4 class="font-extrabold text-amber-300 text-sm mb-3">${sec.head}</h4>
+              <ul class="space-y-2.5 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
+                ${sec.items.map(item => `<li>${item}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function getTasksForMonth(m) {
+      const base = default2027Months[m].tasks;
+      const custom = customTasksByMonth[m] || [];
+      return [...base, ...custom];
+    }
+
+    function renderMonthGrid() {
+      const grid = document.getElementById("month-selector-grid");
+      let html = "";
+      for (let m = 1; m <= 12; m++) {
+        const tasks = getTasksForMonth(m);
+        const doneCount = tasks.filter(t => completedTasks[t.id]).length;
+        const isAllDone = tasks.length > 0 && doneCount === tasks.length;
+        const isActive = m === currentMonth;
+
+        let btnStyle = "bg-[#171E36] text-slate-300 border-white/10 hover:border-pink-500/50";
+        if (isActive) {
+          btnStyle = "amdocs-gradient-bg text-white border-transparent shadow-md";
+        } else if (isAllDone) {
+          btnStyle = "bg-emerald-950/60 text-emerald-300 border-emerald-500/40";
+        }
+
+        html += `
+          <button onclick="selectMonth(${m})" class="p-2.5 rounded-xl border text-center transition ${btnStyle}">
+            <div class="text-xs font-extrabold">${m} 月</div>
+            <div class="text-[10px] font-mono opacity-85 mt-0.5">${doneCount}/${tasks.length}</div>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+      updateYearProgress();
+    }
+
+    function selectMonth(m) {
+      currentMonth = m;
+      renderMonthGrid();
+      renderActiveMonthTasks();
+    }
+
+    function setTaskFilter(cat) {
+      currentCatFilter = cat;
+      document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-900";
+        } else {
+          btn.className = "cat-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#111627] text-slate-300 border border-white/10 hover:border-pink-400";
+        }
+      });
+      renderActiveMonthTasks();
+    }
+
+    function renderActiveMonthTasks() {
+      const info = default2027Months[currentMonth];
+      const allTasks = getTasksForMonth(currentMonth);
+      const doneCount = allTasks.filter(t => completedTasks[t.id]).length;
+
+      document.getElementById("active-month-badge").textContent = `2027 年 ${currentMonth} 月`;
+      document.getElementById("active-month-quarter").textContent = info.quarter;
+      document.getElementById("active-month-title").textContent = info.title;
+      document.getElementById("active-month-progress").textContent = `${doneCount} / ${allTasks.length}`;
+
+      const filtered = currentCatFilter === "全部"
+        ? allTasks
+        : allTasks.filter(t => t.cat === currentCatFilter);
+
+      const listEl = document.getElementById("month-task-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-[#111627] rounded-2xl">此分類在 ${currentMonth} 月無項目，可切換「全部」或於下方新增。</div>`;
+        return;
+      }
+
+      const catBadgeColors = {
+        "財務稅務": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        "保障健康": "bg-rose-500/15 text-rose-300 border-rose-500/30",
+        "雙房購車": "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        "AI技能": "bg-violet-500/15 text-violet-300 border-violet-500/30",
+        "家庭旅遊": "bg-sky-500/15 text-sky-300 border-sky-500/30"
+      };
+
+      listEl.innerHTML = filtered.map(task => {
+        const checked = !!completedTasks[task.id];
+        const isCustom = task.id.startsWith("custom-");
+        return `
+          <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#111627] border ${checked ? 'border-emerald-500/30 opacity-75' : 'border-white/10 hover:border-pink-500/40'} transition">
+            <input type="checkbox" id="chk-${task.id}" ${checked ? "checked" : ""} onchange="toggleTask('${task.id}')"
+              class="mt-0.5 w-4 h-4 rounded accent-pink-600 cursor-pointer shrink-0" />
+            <label for="chk-${task.id}" class="flex-1 text-xs sm:text-sm leading-relaxed cursor-pointer ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">
+              <span class="inline-block px-2 py-0.5 mr-1.5 rounded text-[10px] font-bold border ${catBadgeColors[task.cat] || 'bg-white/10 text-slate-300'}">${task.cat}</span>
+              ${task.text}
+            </label>
+            ${isCustom ? `<button onclick="deleteCustomTask('${task.id}')" class="text-slate-500 hover:text-rose-400 text-xs px-1" title="刪除自訂項目">✕</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleTask(taskId) {
+      if (completedTasks[taskId]) {
+        delete completedTasks[taskId];
+      } else {
+        completedTasks[taskId] = true;
+      }
+      localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(completedTasks));
+      renderMonthGrid();
+      renderActiveMonthTasks();
+    }
+
+    function addCustomTask(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-task-text");
+      const cat = document.getElementById("new-task-cat").value;
+      const text = input.value.trim();
+      if (!text) {
+        showToast("請先輸入行動項目內容");
+        return;
+      }
+      if (!customTasksByMonth[currentMonth]) {
+        customTasksByMonth[currentMonth] = [];
+      }
+      customTasksByMonth[currentMonth].push({
+        id: `custom-${currentMonth}-${Date.now()}`,
+        cat,
+        text
+      });
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customTasksByMonth));
+      input.value = "";
+      renderMonthGrid();
+      renderActiveMonthTasks();
+      showToast(`已新增至 2027 年 ${currentMonth} 月行動清單`);
+    }
+
+    function deleteCustomTask(taskId) {
+      if (!customTasksByMonth[currentMonth]) return;
+      customTasksByMonth[currentMonth] = customTasksByMonth[currentMonth].filter(t => t.id !== taskId);
+      delete completedTasks[taskId];
+      localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customTasksByMonth));
+      localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(completedTasks));
+      renderMonthGrid();
+      renderActiveMonthTasks();
+      showToast("已刪除自訂行動項目");
+    }
+
+    function updateYearProgress() {
+      let total = 0;
+      let done = 0;
+      for (let m = 1; m <= 12; m++) {
+        const tasks = getTasksForMonth(m);
+        total += tasks.length;
+        done += tasks.filter(t => completedTasks[t.id]).length;
+      }
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById("year-progress-text").textContent = `${pct}% (${done}/${total})`;
+      document.getElementById("year-progress-bar").style.width = `${pct}%`;
+    }
+
+    function loadLogs() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS) || "{}");
+      if (saved.portfolio) document.getElementById("log-portfolio").value = saved.portfolio;
+      if (saved.dividend) document.getElementById("log-dividend").value = saved.dividend;
+      if (saved.accounts) document.getElementById("log-accounts").value = saved.accounts;
+      if (saved.property) document.getElementById("log-property").value = saved.property;
+      if (saved.bike) document.getElementById("log-bike").value = saved.bike;
+      if (saved.gym) document.getElementById("log-gym").value = saved.gym;
+      if (saved.ai) document.getElementById("log-ai").value = saved.ai;
+      if (saved.decision) document.getElementById("log-decision").value = saved.decision;
+      if (saved.happiness) document.getElementById("log-happiness").value = saved.happiness;
+    }
+
+    function saveAndCopyMonthlyReport() {
+      const data = {
+        portfolio: document.getElementById("log-portfolio").value.trim() || "依計畫推進",
+        dividend: document.getElementById("log-dividend").value.trim() || "依計畫推進",
+        accounts: document.getElementById("log-accounts").value.trim() || "依計畫推進",
+        property: document.getElementById("log-property").value.trim() || "依計畫推進",
+        bike: document.getElementById("log-bike").value.trim() || "依計畫推進",
+        gym: document.getElementById("log-gym").value.trim() || "依計畫推進",
+        ai: document.getElementById("log-ai").value.trim() || "依計畫推進",
+        decision: document.getElementById("log-decision").value.trim() || "無特別調整，依定版藍圖推進",
+        happiness: document.getElementById("log-happiness").value.trim() || "維持健康野心與慢活節奏"
+      };
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(data));
+
+      const tasks = getTasksForMonth(currentMonth);
+      const doneList = tasks.filter(t => completedTasks[t.id]).map(t => `  ✓ [${t.cat}] ${t.text}`).join("\n") || "  （尚未勾選完成項目）";
+
+      const report = `【2027 年 ${String(currentMonth).padStart(2, "0")} 月 人生藍圖月度對齊】
+1. 資產與收支變動：股債總市值約 ${data.portfolio} 萬｜本月配息/儲蓄：${data.dividend}｜專戶餘額：${data.accounts}
+2. 雙房／遺產與保單進度：${data.property}
+3. 健康與運動紀錄：公路車騎乘 ${data.bike}｜教練阻力訓練 ${data.gym}
+4. 旅遊與 Claude Code 動態：${data.ai}
+5. 本月行動清單完成項目（${tasks.filter(t => completedTasks[t.id]).length}/${tasks.length}）：
+${doneList}
+6. 本月最想調整或討論的決策點：${data.decision}
+7. 納達爾快樂脈搏檢核：${data.happiness}`;
+
+      const textarea = document.createElement("textarea");
+      textarea.value = report;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(`已生成並複製「2027 年 ${currentMonth} 月對齊報告」至剪貼簿！`);
+      } catch (err) {
+        showToast("已儲存紀錄（請手動選取複製）");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function resetAllStorage() {
+      localStorage.removeItem(STORAGE_KEY_TASKS);
+      localStorage.removeItem(STORAGE_KEY_CUSTOM);
+      localStorage.removeItem(STORAGE_KEY_LOGS);
+      localStorage.removeItem(STORAGE_KEY_NADAL);
+      completedTasks = {};
+      customTasksByMonth = {};
+      nadalChecks = {};
+      document.querySelectorAll("#view-year-2027 input[type='text'], #view-year-2027 textarea").forEach(el => el.value = "");
+      renderNadalHabits();
+      renderMonthGrid();
+      renderActiveMonthTasks();
+      showToast("已重置所有本地勾選與紀錄");
+    }
+
+    // Initialize Application on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      setDebtPath("A");
+      computeRetirementLongevity();
+      updateBizSimulator();
+      renderNadalHabits();
+      renderMonthGrid();
+      renderActiveMonthTasks();
+      loadLogs();
+    });
+  </script>
+</body>
+</html>
