@@ -2,7 +2,10 @@
 <html lang="zh-Hant" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0D18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>AMDOCS // LIFE GOVERNANCE OS — 2027–2035 人生治理與財富藍圖平台</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,6 +44,13 @@
       background-color: #0A0D18;
       color: #F8FAFC;
       overflow-x: hidden;
+    }
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+    :focus-visible {
+      outline: 3px solid #F472B6;
+      outline-offset: 3px;
     }
     .amdocs-gradient-bg {
       background: var(--amdocs-grad);
@@ -123,6 +133,180 @@
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 641px) and (max-width: 1023px) {
+      section[id] {
+        scroll-margin-top: 132px;
+      }
+      #view-year-2027 .sticky {
+        position: static;
+      }
+      header [class*="overflow-x-auto"] {
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      header [class*="overflow-x-auto"] a {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .yr-btn {
+        min-height: 44px;
+      }
+    }
+
+    /* iPhone / touch-device usability */
+    @media (max-width: 640px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      section[id^="module-"] {
+        scroll-margin-top: 118px;
+      }
+      header .h-16 {
+        height: 56px;
+      }
+      header a[href="#top"] {
+        max-width: calc(100vw - 32px);
+      }
+      header a[href="#top"] span {
+        font-size: 12px;
+      }
+      header .lg\:hidden a[href="#module-5"] {
+        display: none;
+      }
+      header [class*="overflow-x-auto"] {
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+      header [class*="overflow-x-auto"]::-webkit-scrollbar {
+        display: none;
+      }
+      header [class*="overflow-x-auto"] a {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        scroll-snap-align: start;
+      }
+      #top {
+        padding-top: 24px;
+        padding-bottom: 48px;
+      }
+      #top h1 {
+        font-size: 32px;
+        line-height: 1.12;
+      }
+      #top h1 span {
+        font-size: 23px;
+        line-height: 1.25;
+      }
+      #top [class*="inline-flex"][class*="flex-wrap"] {
+        max-width: 100%;
+      }
+      #top [class*="grid-cols-1"] > div,
+      section[id^="module-"] [class*="grid-cols-1"] > div {
+        min-width: 0;
+      }
+      .amdocs-border-glow,
+      .light-card-elevated {
+        padding: 18px;
+      }
+      .amdocs-border-glow:hover,
+      .light-card-elevated:hover {
+        transform: none;
+      }
+      button,
+      [role="button"] {
+        min-height: 44px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cat-filter-btn,
+      header a {
+        min-height: 36px;
+      }
+      input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        margin-top: 0;
+      }
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        min-height: 44px;
+        font-size: 16px;
+      }
+      input[type="range"] {
+        height: 12px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+      #month-selector-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #month-selector-grid button {
+        min-height: 54px;
+        padding: 8px 4px;
+      }
+      #view-year-2027 .bg-\[\#171E36\].rounded-3xl,
+      #view-year-2027 .bg-\[\#111627\].rounded-3xl {
+        padding: 16px;
+      }
+      #view-year-2027 .sticky {
+        position: static;
+      }
+      #view-year-2027 [class*="grid-cols-2"] {
+        grid-template-columns: 1fr;
+      }
+      .yr-btn {
+        flex: 0 0 auto;
+      }
+      .flex-wrap:has(>.yr-btn) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .flex-wrap:has(>.yr-btn)::-webkit-scrollbar {
+        display: none;
+      }
+      #toast-box {
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        width: auto;
+      }
+      #toast-box > div {
+        width: 100%;
+        justify-content: center;
+      }
+      table {
+        min-width: 620px;
+      }
+      footer [class*="justify-between"] {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
