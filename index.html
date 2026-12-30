@@ -1897,12 +1897,43 @@
           <span class="text-xs font-extrabold tracking-widest uppercase text-emerald-400">MODULE 06 // FINANCIAL SCENARIO SETTINGS</span>
           <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">數字設定與情境試算</h2>
           <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-3xl">
-            下列數字預設為目前藍圖假設。修改後會自動保存在此瀏覽器，並更新五年現金流圖、退休年限、一人公司試算及房屋／售屋摘要；其他固定敘述文字不會一併改寫。
+            下列數字預設為目前藍圖假設。修改後先保存在本機；設定 Supabase 並於各裝置登入同一帳號後，即可跨裝置同步。
           </p>
         </div>
         <button type="button" onclick="resetFinancialSettings()" class="px-4 py-3 rounded-xl bg-[#171E36] border border-white/15 text-sm font-bold text-slate-200 hover:border-pink-400 transition">
           ↺ 恢復目前預設數字
         </button>
+      </div>
+
+      <div class="mb-5 rounded-2xl bg-[#0A0D18] border border-sky-500/25 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-sky-300">跨電腦／手機同步</h3>
+            <p class="mt-1 text-xs text-slate-400">各裝置使用同一個 Supabase 帳號；登入後自動同步，已開啟頁面約每 30 秒檢查其他裝置的新設定。</p>
+          </div>
+          <span id="financial-sync-account" class="text-xs text-slate-400"></span>
+        </div>
+
+        <p id="financial-sync-setup-help" class="hidden mt-3 text-xs leading-relaxed text-amber-200">
+          尚未設定 Supabase。建立專案後，執行
+          <a href="./supabase-financial-settings.sql" class="underline font-bold" download>資料表與 RLS 安全政策 SQL</a>，
+          再將 Project URL 與公開 publishable／anon key 填入程式中的 <code>SUPABASE_CONFIG</code>。只能使用公開 key，不可放入 service_role key。
+        </p>
+
+        <div id="financial-sync-login-controls" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto] gap-2">
+          <label class="sr-only" for="financial-sync-email">Supabase 帳號電子郵件</label>
+          <input id="financial-sync-email" type="email" autocomplete="username" placeholder="電子郵件" class="w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-sm text-white" />
+          <label class="sr-only" for="financial-sync-password">Supabase 密碼</label>
+          <input id="financial-sync-password" type="password" autocomplete="current-password" placeholder="密碼" class="w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-sm text-white" />
+          <button type="button" onclick="loginFinancialSync()" class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-500 transition">登入同步</button>
+          <button type="button" onclick="registerFinancialSync()" class="rounded-xl bg-[#171E36] border border-white/15 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-sky-400 transition">建立帳號</button>
+        </div>
+
+        <div id="financial-sync-session-controls" class="hidden mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="syncFinancialSettingsNow()" class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-500 transition">立即同步</button>
+          <button type="button" onclick="logoutFinancialSync()" class="rounded-xl bg-[#171E36] border border-white/15 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-rose-400 transition">登出此裝置</button>
+        </div>
+        <p id="financial-sync-status" role="status" aria-live="polite" class="mt-3 text-xs text-slate-300"></p>
       </div>
 
       <div id="financial-settings-status" role="status" aria-live="polite" class="mb-5 text-xs text-emerald-300"></div>
@@ -2084,7 +2115,7 @@
         <button onclick="resetAllStorage()" class="text-slate-500 hover:text-rose-400 underline transition">重置本地勾選與紀錄</button>
         <span>Synchronized with Notebook: 60歲人生規劃</span>
         <span class="text-slate-500">
-          版本 <strong class="text-slate-300">v2.5.0</strong>
+          版本 <strong class="text-slate-300">v2.6.1</strong>
           <span aria-hidden="true">•</span>
           發行日期 <time datetime="2026-12-30">2026-12-30</time>
         </span>
@@ -2338,6 +2369,13 @@
     const STORAGE_KEY_LOGS = "amdocs_life_os_logs_v1";
     const STORAGE_KEY_NADAL = "amdocs_life_os_nadal_v1";
     const FINANCIAL_SETTINGS_KEY = "amdocs_life_os_financial_settings_v1";
+    const FINANCIAL_SETTINGS_UPDATED_KEY = "amdocs_life_os_financial_settings_updated_at_v1";
+    const FINANCIAL_SETTINGS_SYNC_USER_KEY = "amdocs_life_os_financial_settings_user_v1";
+    const FINANCIAL_SYNC_SESSION_KEY = "amdocs_life_os_financial_sync_session_v1";
+    const SUPABASE_CONFIG = {
+      url: "https://hmrsxcrgkibmdzxuidpt.supabase.co",
+      publishableKey: "sb_publishable_sU7VghDeayZG2k1fyL-oEw_37qTHMFQ"
+    };
     const DEFAULT_FINANCIAL_SETTINGS = {
       cashAt2026: 500,
       annualActiveIncome: 550,
@@ -2393,6 +2431,11 @@
     let calcAiIncome = 80;
     let calcRealRate = 0.035;
     let calcSpendMode = "smile";
+    let financialSyncSession = null;
+    let financialSyncTimer = null;
+    let financialSyncQueue = Promise.resolve();
+    let financialSyncPollTimer = null;
+    let financialSyncBusy = false;
 
     // Toast Helper (Replaces alert)
     function showToast(msg) {
@@ -2503,14 +2546,385 @@
       return financialSettings.retirementSpendLuxury;
     }
 
-    function saveFinancialSettings() {
+    function isFinancialSyncConfigured() {
+      return !!(SUPABASE_CONFIG.url.trim() && SUPABASE_CONFIG.publishableKey.trim());
+    }
+
+    function setFinancialSyncStatus(message, isError = false) {
+      const status = document.getElementById("financial-sync-status");
+      if (!status) return;
+      status.textContent = message;
+      status.className = `mt-3 text-xs ${isError ? "text-rose-300" : "text-slate-300"}`;
+    }
+
+    function renderFinancialSyncControls() {
+      const configured = isFinancialSyncConfigured();
+      const signedIn = configured && !!financialSyncSession;
+      document.getElementById("financial-sync-setup-help").classList.toggle("hidden", configured);
+      document.getElementById("financial-sync-login-controls").classList.toggle("hidden", !configured || signedIn);
+      document.getElementById("financial-sync-session-controls").classList.toggle("hidden", !signedIn);
+      document.getElementById("financial-sync-account").textContent = signedIn
+        ? `登入帳號：${financialSyncSession.user.email || "Supabase 使用者"}`
+        : configured ? "尚未登入" : "尚未設定雲端服務";
+
+      if (!configured) {
+        setFinancialSyncStatus("目前只儲存在此裝置；設定 Supabase 後即可跨裝置同步。");
+      } else if (!signedIn) {
+        setFinancialSyncStatus("請在各裝置登入同一個 Supabase 帳號。");
+      } else if (financialSyncPollTimer === null) {
+        financialSyncPollTimer = window.setInterval(() => {
+          if (document.visibilityState !== "visible") return;
+          checkFinancialSettingsFromCloud().catch(error => {
+            setFinancialSyncStatus(`雲端檢查失敗：${error.message}`, true);
+          });
+        }, 30000);
+      }
+
+      if (!signedIn && financialSyncPollTimer !== null) {
+        window.clearInterval(financialSyncPollTimer);
+        financialSyncPollTimer = null;
+      }
+    }
+
+    async function requestFinancialSyncApi(path, options = {}) {
+      const headers = {
+        apikey: SUPABASE_CONFIG.publishableKey,
+        Authorization: `Bearer ${options.accessToken || SUPABASE_CONFIG.publishableKey}`
+      };
+      if (options.body !== undefined) headers["Content-Type"] = "application/json";
+      if (options.prefer) headers.Prefer = options.prefer;
+
+      let response;
+      try {
+        response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/+$/, "")}${path}`, {
+          method: options.method || "GET",
+          headers,
+          body: options.body === undefined ? undefined : JSON.stringify(options.body)
+        });
+      } catch (error) {
+        throw new Error(`無法連線至 Supabase：${error.message}`);
+      }
+
+      const responseText = await response.text();
+      let result = null;
+      if (responseText) {
+        try {
+          result = JSON.parse(responseText);
+        } catch (error) {
+          if (response.ok) throw new Error("Supabase 回應格式無效。");
+        }
+      }
+
+      if (!response.ok) {
+        const apiMessage = result && (result.msg || result.message || result.error_description || result.error);
+        throw new Error(`Supabase HTTP ${response.status}${apiMessage ? `：${apiMessage}` : ""}`);
+      }
+      return result;
+    }
+
+    function storeFinancialSyncSession(sessionData) {
+      if (!sessionData || !sessionData.access_token || !sessionData.refresh_token || !sessionData.user || !sessionData.user.id) {
+        throw new Error("Supabase 未提供有效的登入工作階段。");
+      }
+      const session = {
+        access_token: sessionData.access_token,
+        refresh_token: sessionData.refresh_token,
+        expires_at: Date.now() + (Number(sessionData.expires_in) || 3600) * 1000,
+        user: { id: sessionData.user.id, email: sessionData.user.email || "" }
+      };
+      try {
+        localStorage.setItem(FINANCIAL_SYNC_SESSION_KEY, JSON.stringify(session));
+      } catch (error) {
+        throw new Error("無法在此裝置保存登入工作階段；請確認瀏覽器允許本機儲存。");
+      }
+      financialSyncSession = session;
+      renderFinancialSyncControls();
+      return session;
+    }
+
+    async function ensureFinancialSyncSession() {
+      if (!financialSyncSession) throw new Error("請先登入 Supabase。");
+      if (financialSyncSession.expires_at > Date.now() + 60000) return financialSyncSession;
+
+      const refreshed = await requestFinancialSyncApi("/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        body: { refresh_token: financialSyncSession.refresh_token }
+      });
+      return storeFinancialSyncSession(refreshed);
+    }
+
+    function validateCloudFinancialSettings(values) {
+      if (!values || typeof values !== "object" || Array.isArray(values)) {
+        throw new Error("雲端財務設定格式無效。");
+      }
+      const validated = { ...DEFAULT_FINANCIAL_SETTINGS };
+      Object.keys(DEFAULT_FINANCIAL_SETTINGS).forEach(key => {
+        if (!Object.prototype.hasOwnProperty.call(values, key)) return;
+        const input = document.querySelector(`[data-financial-setting="${key}"]`);
+        const value = values[key];
+        if (!input || typeof value !== "number" || !Number.isFinite(value)) {
+          throw new Error(`雲端欄位「${key}」不是有效數字。`);
+        }
+        const previousValue = input.value;
+        input.value = value;
+        const isValid = input.checkValidity();
+        input.value = previousValue;
+        if (!isValid) throw new Error(`雲端欄位「${key}」超出允許範圍。`);
+        validated[key] = value;
+      });
+      return validated;
+    }
+
+    function saveFinancialSettings(syncCloud = true, updatedAt = new Date().toISOString()) {
       try {
         localStorage.setItem(FINANCIAL_SETTINGS_KEY, JSON.stringify(financialSettings));
+        localStorage.setItem(FINANCIAL_SETTINGS_UPDATED_KEY, updatedAt);
+        if (syncCloud && financialSyncSession) {
+          localStorage.setItem(FINANCIAL_SETTINGS_SYNC_USER_KEY, financialSyncSession.user.id);
+        }
       } catch (error) {
         const status = document.getElementById("financial-settings-status");
         if (status) status.textContent = "儲存失敗；請確認瀏覽器允許本機儲存。";
         showToast("財務設定無法儲存至此瀏覽器");
         throw error;
+      }
+      if (syncCloud) scheduleFinancialSettingsSync();
+    }
+
+    async function upsertFinancialSettingsToCloud(settings, updatedAt, expectedUserId = null) {
+      const session = await ensureFinancialSyncSession();
+      if (expectedUserId && session.user.id !== expectedUserId) {
+        throw new Error("登入帳號已變更；為避免同步到錯誤帳號，已取消這次上傳。");
+      }
+      await requestFinancialSyncApi("/rest/v1/financial_settings?on_conflict=user_id", {
+        method: "POST",
+        accessToken: session.access_token,
+        prefer: "resolution=merge-duplicates,return=minimal",
+        body: {
+          user_id: session.user.id,
+          settings,
+          updated_at: updatedAt
+        }
+      });
+      localStorage.setItem(FINANCIAL_SETTINGS_SYNC_USER_KEY, session.user.id);
+    }
+
+    async function pushFinancialSettingsSnapshot(settings, updatedAt, userId) {
+      financialSyncBusy = true;
+      setFinancialSyncStatus("正在同步財務設定至雲端…");
+      try {
+        await upsertFinancialSettingsToCloud(settings, updatedAt, userId);
+        setFinancialSyncStatus("✓ 財務設定已同步至 Supabase。");
+      } finally {
+        financialSyncBusy = false;
+      }
+    }
+
+    function scheduleFinancialSettingsSync() {
+      if (!isFinancialSyncConfigured() || !financialSyncSession) return;
+      if (financialSyncTimer !== null) window.clearTimeout(financialSyncTimer);
+      setFinancialSyncStatus("本機已保存，準備同步雲端…");
+      financialSyncTimer = window.setTimeout(() => {
+        financialSyncTimer = null;
+        const snapshot = { ...financialSettings };
+        const updatedAt = localStorage.getItem(FINANCIAL_SETTINGS_UPDATED_KEY) || new Date().toISOString();
+        const userId = financialSyncSession.user.id;
+        financialSyncQueue = financialSyncQueue
+          .then(() => pushFinancialSettingsSnapshot(snapshot, updatedAt, userId))
+          .catch(error => {
+            setFinancialSyncStatus(`雲端同步失敗：${error.message}`, true);
+          });
+      }, 600);
+    }
+
+    async function syncFinancialSettingsWithCloud() {
+      if (financialSyncBusy) return;
+      financialSyncBusy = true;
+      setFinancialSyncStatus("正在比對本機與雲端設定…");
+      try {
+        const session = await ensureFinancialSyncSession();
+        const rows = await requestFinancialSyncApi(
+          `/rest/v1/financial_settings?select=settings,updated_at&user_id=eq.${encodeURIComponent(session.user.id)}`,
+          { accessToken: session.access_token }
+        );
+        if (!Array.isArray(rows)) throw new Error("Supabase 回傳的設定清單格式無效。");
+
+        const localUserId = localStorage.getItem(FINANCIAL_SETTINGS_SYNC_USER_KEY);
+        if (rows.length === 0) {
+          if (localUserId && localUserId !== session.user.id) {
+            throw new Error("此裝置的本機設定曾屬於另一個 Supabase 帳號；為避免混用，請恢復預設數字後再同步新帳號。");
+          }
+          const updatedAt = localStorage.getItem(FINANCIAL_SETTINGS_UPDATED_KEY) || new Date().toISOString();
+          saveFinancialSettings(false, updatedAt);
+          await upsertFinancialSettingsToCloud({ ...financialSettings }, updatedAt);
+          setFinancialSyncStatus("✓ 已將此裝置的設定首次同步至雲端。");
+          return;
+        }
+
+        const remote = rows[0];
+        const remoteTime = Date.parse(remote.updated_at);
+        if (!Number.isFinite(remoteTime)) throw new Error("雲端設定缺少有效的更新時間。");
+        const localTime = Date.parse(localStorage.getItem(FINANCIAL_SETTINGS_UPDATED_KEY) || "") || 0;
+
+        if ((!localUserId || localUserId === session.user.id) && localTime > remoteTime) {
+          await upsertFinancialSettingsToCloud({ ...financialSettings }, new Date(localTime).toISOString());
+          setFinancialSyncStatus("✓ 本機較新設定已同步至雲端。");
+          return;
+        }
+
+        financialSettings = validateCloudFinancialSettings(remote.settings);
+        calcAiIncome = financialSettings.aiAnnualIncome;
+        calcRealRate = financialSettings.realReturnPercent / 100;
+        const remoteUpdatedAt = new Date(remoteTime).toISOString();
+        saveFinancialSettings(false, remoteUpdatedAt);
+        localStorage.setItem(FINANCIAL_SETTINGS_SYNC_USER_KEY, session.user.id);
+        refreshFinancialScenario();
+        setFinancialSyncStatus(`✓ 已載入雲端最新設定（${new Date(remoteTime).toLocaleString()}）。`);
+      } finally {
+        financialSyncBusy = false;
+      }
+    }
+
+    async function checkFinancialSettingsFromCloud() {
+      if (!financialSyncSession || financialSyncBusy || financialSyncTimer !== null) return;
+      financialSyncBusy = true;
+      try {
+        const session = await ensureFinancialSyncSession();
+        const rows = await requestFinancialSyncApi(
+          `/rest/v1/financial_settings?select=settings,updated_at&user_id=eq.${encodeURIComponent(session.user.id)}`,
+          { accessToken: session.access_token }
+        );
+        if (!Array.isArray(rows) || rows.length === 0) return;
+        const remote = rows[0];
+        const remoteTime = Date.parse(remote.updated_at);
+        const localTime = Date.parse(localStorage.getItem(FINANCIAL_SETTINGS_UPDATED_KEY) || "") || 0;
+        if (!Number.isFinite(remoteTime) || remoteTime <= localTime) return;
+
+        financialSettings = validateCloudFinancialSettings(remote.settings);
+        calcAiIncome = financialSettings.aiAnnualIncome;
+        calcRealRate = financialSettings.realReturnPercent / 100;
+        saveFinancialSettings(false, new Date(remoteTime).toISOString());
+        localStorage.setItem(FINANCIAL_SETTINGS_SYNC_USER_KEY, session.user.id);
+        refreshFinancialScenario();
+        setFinancialSyncStatus(`✓ 已載入其他裝置的新設定（${new Date(remoteTime).toLocaleTimeString()}）。`);
+      } finally {
+        financialSyncBusy = false;
+      }
+    }
+
+    async function loginFinancialSync() {
+      if (!isFinancialSyncConfigured()) return;
+      const email = document.getElementById("financial-sync-email").value.trim();
+      const password = document.getElementById("financial-sync-password").value;
+      if (!email || !password) {
+        setFinancialSyncStatus("請輸入電子郵件與密碼。", true);
+        return;
+      }
+      setFinancialSyncStatus("正在登入 Supabase…");
+      try {
+        const session = await requestFinancialSyncApi("/auth/v1/token?grant_type=password", {
+          method: "POST",
+          body: { email, password }
+        });
+        storeFinancialSyncSession(session);
+        await syncFinancialSettingsWithCloud();
+        document.getElementById("financial-sync-password").value = "";
+      } catch (error) {
+        setFinancialSyncStatus(`登入或同步失敗：${error.message}`, true);
+      }
+    }
+
+    async function registerFinancialSync() {
+      if (!isFinancialSyncConfigured()) return;
+      const email = document.getElementById("financial-sync-email").value.trim();
+      const password = document.getElementById("financial-sync-password").value;
+      if (!email || !password) {
+        setFinancialSyncStatus("建立帳號前，請輸入電子郵件與密碼。", true);
+        return;
+      }
+      setFinancialSyncStatus("正在建立 Supabase 帳號…");
+      try {
+        const result = await requestFinancialSyncApi("/auth/v1/signup", {
+          method: "POST",
+          body: { email, password }
+        });
+        document.getElementById("financial-sync-password").value = "";
+        if (result && result.access_token) {
+          storeFinancialSyncSession(result);
+          await syncFinancialSettingsWithCloud();
+        } else {
+          setFinancialSyncStatus("帳號已建立；請先完成電子郵件驗證，再登入同步。");
+        }
+      } catch (error) {
+        setFinancialSyncStatus(`建立帳號失敗：${error.message}`, true);
+      }
+    }
+
+    async function syncFinancialSettingsNow() {
+      try {
+        await syncFinancialSettingsWithCloud();
+      } catch (error) {
+        setFinancialSyncStatus(`同步失敗：${error.message}`, true);
+      }
+    }
+
+    async function logoutFinancialSync() {
+      let logoutError = null;
+      try {
+        if (financialSyncSession) {
+          const session = await ensureFinancialSyncSession();
+          await requestFinancialSyncApi("/auth/v1/logout", {
+            method: "POST",
+            accessToken: session.access_token
+          });
+        }
+      } catch (error) {
+        logoutError = error;
+      }
+      financialSyncSession = null;
+      localStorage.removeItem(FINANCIAL_SYNC_SESSION_KEY);
+      renderFinancialSyncControls();
+      setFinancialSyncStatus(logoutError
+        ? `此裝置已登出，但雲端工作階段撤銷失敗：${logoutError.message}`
+        : "已登出此裝置；本機數字保留。");
+    }
+
+    async function initializeFinancialSync() {
+      renderFinancialSyncControls();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && financialSyncSession) {
+          checkFinancialSettingsFromCloud().catch(error => {
+            setFinancialSyncStatus(`雲端檢查失敗：${error.message}`, true);
+          });
+        }
+      });
+      window.addEventListener("focus", () => {
+        if (financialSyncSession) {
+          checkFinancialSettingsFromCloud().catch(error => {
+            setFinancialSyncStatus(`雲端檢查失敗：${error.message}`, true);
+          });
+        }
+      });
+      window.addEventListener("online", () => {
+        if (financialSyncSession) {
+          syncFinancialSettingsWithCloud().catch(error => {
+            setFinancialSyncStatus(`重新連線同步失敗：${error.message}`, true);
+          });
+        }
+      });
+      if (!isFinancialSyncConfigured()) return;
+      try {
+        const savedSession = localStorage.getItem(FINANCIAL_SYNC_SESSION_KEY);
+        if (!savedSession) return;
+        const parsed = JSON.parse(savedSession);
+        if (!parsed || !parsed.access_token || !parsed.refresh_token || !parsed.user || !parsed.user.id) {
+          throw new Error("本機登入工作階段格式無效。");
+        }
+        financialSyncSession = parsed;
+        renderFinancialSyncControls();
+        await syncFinancialSettingsWithCloud();
+      } catch (error) {
+        setFinancialSyncStatus(`雲端同步初始化失敗：${error.message}`, true);
       }
     }
 
@@ -2613,7 +3027,7 @@
       financialSettings = { ...DEFAULT_FINANCIAL_SETTINGS };
       calcAiIncome = financialSettings.aiAnnualIncome;
       calcRealRate = financialSettings.realReturnPercent / 100;
-      localStorage.removeItem(FINANCIAL_SETTINGS_KEY);
+      saveFinancialSettings();
       refreshFinancialScenario();
       document.getElementById("financial-settings-status").textContent = "已恢復畫面預設數字。";
       showToast("已恢復目前預設財務數字");
@@ -3531,6 +3945,7 @@ ${doneList}
       renderMonthGrid();
       renderActiveMonthTasks();
       loadLogs();
+      initializeFinancialSync();
     });
   </script>
 </body>
