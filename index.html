@@ -45,8 +45,9 @@
       color: #F8FAFC;
       overflow-x: hidden;
     }
-    section[id] {
-      scroll-margin-top: 96px;
+    section[id],
+    [data-nav-anchor] {
+      scroll-margin-top: 84px;
     }
     :focus-visible {
       outline: 3px solid #F472B6;
@@ -83,10 +84,203 @@
       transform: translateY(-2px);
     }
     .glass-nav {
-      background: rgba(10, 13, 24, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 13, 24, 0.82);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-nav.is-scrolled {
+      background: rgba(10, 13, 24, 0.92);
+      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+    }
+    /* Desktop Segmented Nav Track & Sliding Pill */
+    .nav-pill-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(17, 22, 39, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .nav-pill-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.24) 0%, rgba(230, 0, 126, 0.28) 52%, rgba(110, 44, 242, 0.30) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      box-shadow: 0 4px 16px -4px rgba(230, 0, 126, 0.45);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .nav-pill-indicator.is-ready {
+      opacity: 1;
+    }
+    .nav-pill-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-pill-link:hover {
+      color: #F8FAFC;
+    }
+    .nav-pill-link.is-active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .nav-pill-link svg {
+      opacity: 0.72;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .nav-pill-link.is-active svg {
+      opacity: 1;
+      color: #F472B6;
+    }
+    /* Hairline Scroll Progress Bar */
+    #scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: var(--amdocs-grad);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+    /* Mobile & Tablet Floating Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(10, 13, 24, 0.90);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.7);
+    }
+    .mobile-tab-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 6px 4px;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .mobile-tab-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 28px;
+      height: 2.5px;
+      border-radius: 0 0 9999px 9999px;
+      background: var(--amdocs-grad);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-tab-item.is-active {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .mobile-tab-item.is-active::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+    .mobile-tab-item.is-active .mobile-tab-icon {
+      background: var(--amdocs-grad-soft);
+      color: #F472B6;
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+    .mobile-tab-icon {
+      width: 36px;
+      height: 26px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    /* Quick-Jump Command Palette / Mobile Sheet */
+    .quick-jump-overlay {
+      background: rgba(5, 7, 15, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .quick-jump-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .quick-jump-dialog {
+      transform: translateY(16px) scale(0.98);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .quick-jump-overlay.is-open .quick-jump-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .qj-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: left;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .qj-item:hover,
+    .qj-item.is-selected {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+    /* Back-to-top Floating Button */
+    #back-to-top-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    @media (max-width: 1023px) {
+      #back-to-top-btn {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+    }
+    #back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
     .hero-mesh {
       background-color: #0A0D18;
@@ -136,23 +330,18 @@
     }
 
     @media (min-width: 641px) and (max-width: 1023px) {
-      section[id] {
-        scroll-margin-top: 132px;
+      section[id],
+      [data-nav-anchor] {
+        scroll-margin-top: 76px;
       }
       #view-year-2027 .sticky {
         position: static;
       }
-      header [class*="overflow-x-auto"] {
-        scrollbar-width: thin;
-        -webkit-overflow-scrolling: touch;
-      }
-      header [class*="overflow-x-auto"] a {
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
-      }
       .yr-btn {
         min-height: 44px;
+      }
+      #toast-box {
+        bottom: calc(80px + env(safe-area-inset-bottom));
       }
     }
 
@@ -165,34 +354,9 @@
         padding-left: env(safe-area-inset-left);
         padding-right: env(safe-area-inset-right);
       }
-      section[id^="module-"] {
-        scroll-margin-top: 128px;
-      }
-      header .h-16 {
-        height: 56px;
-      }
-      header a[href="#top"] {
-        max-width: calc(100vw - 32px);
-      }
-      header a[href="#top"] span {
-        font-size: 12px;
-      }
-      header .lg\:hidden a[href="#module-5"] {
-        display: none;
-      }
-      header [class*="overflow-x-auto"] {
-        scrollbar-width: none;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
-      }
-      header [class*="overflow-x-auto"]::-webkit-scrollbar {
-        display: none;
-      }
-      header [class*="overflow-x-auto"] a {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        scroll-snap-align: start;
+      section[id^="module-"],
+      [data-nav-anchor] {
+        scroll-margin-top: 68px;
       }
       #top {
         padding-top: 24px;
@@ -228,8 +392,10 @@
         -webkit-tap-highlight-color: transparent;
       }
       .cat-filter-btn,
-      header a {
-        min-height: 44px;
+      header a,
+      header button,
+      #quick-jump-overlay button {
+        min-height: 36px;
       }
       input[type="checkbox"] {
         width: 22px;
@@ -283,7 +449,7 @@
       #toast-box {
         left: 12px;
         right: 12px;
-        bottom: calc(12px + env(safe-area-inset-bottom));
+        bottom: calc(78px + env(safe-area-inset-bottom));
         width: auto;
       }
       #toast-box > div {
@@ -320,15 +486,15 @@
     </div>
   </div>
 
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 glass-nav">
+  <!-- Sticky Top Navigation Bar (Clean Single-Row Glass Header) -->
+  <header id="site-header" class="sticky top-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
-        <!-- Geometric Amdocs-Inspired Brand Mark -->
-        <a href="#top" class="flex items-center gap-3 shrink-0 group">
-          <div class="w-9 h-9 rounded-xl amdocs-gradient-bg p-0.5 shadow-lg shadow-pink-600/20">
+      <div class="flex items-center justify-between h-14 lg:h-16 gap-3">
+        <!-- Minimal Brand Mark -->
+        <a href="#top" onclick="navigateToSection('#top', event)" class="flex items-center gap-2.5 shrink-0 group rounded-xl py-1 focus-visible:outline-none">
+          <div class="w-8 h-8 rounded-xl amdocs-gradient-bg p-0.5 shadow-md shadow-pink-600/20 group-hover:scale-105 transition-transform">
             <div class="w-full h-full bg-[#0A0D18] rounded-[10px] flex items-center justify-center">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 18L10.5 5L14.5 13L18 6L21 18" stroke="url(#amdocsLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <defs>
                   <linearGradient id="amdocsLogoGrad" x1="4" y1="5" x2="21" y2="18" gradientUnits="userSpaceOnUse">
@@ -340,47 +506,155 @@
               </svg>
             </div>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold tracking-wider text-sm sm:text-base text-white">人生開掛 <span class="text-pink-500">//</span> 60+進化中樞</span>
-            </div>
-            <div class="hidden sm:flex items-center gap-2 mt-0.5">
-              <span class="text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
-                SERVICE LEAD 60+ BLUEPRINT • 2027–2035
-              </span>
-            </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-[15px] text-white">人生開掛</span>
+            <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md amdocs-gradient-bg text-white leading-none">60+</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Tabs -->
-        <nav class="hidden lg:flex items-center gap-1 bg-[#111627] p-1.5 rounded-2xl border border-white/10">
-          <a href="#module-1" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">1. 總覽與六大目標</a>
-          <a href="#module-2" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">2. 財務現金流與模擬</a>
-          <a href="#module-3" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">3. 雙房購車與零保單</a>
-          <a href="#module-4" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">4. AI商機與獲利模式</a>
-          <a href="#module-5" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold text-white amdocs-gradient-bg shadow-md shadow-pink-600/20 transition">5. 2027月度行動中心</a>
-          <a href="#module-6" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">6. 數字設定</a>
+        <!-- Desktop Segmented Pill Navigation with Real-Time Scroll-Spy -->
+        <nav aria-label="主要導覽" class="hidden lg:flex items-center">
+          <div id="desktop-nav-track" class="nav-pill-track">
+            <div id="desktop-nav-indicator" class="nav-pill-indicator" aria-hidden="true"></div>
+            <a href="#top" data-nav-section="top" onclick="navigateToSection('#top', event)" class="nav-pill-link is-active">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>總覽</span>
+            </a>
+            <a href="#module-1" data-nav-section="module-1" onclick="navigateToSection('#module-1', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              <span>六大目標</span>
+            </a>
+            <a href="#module-2" data-nav-section="module-2" onclick="navigateToSection('#module-2', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <span>財務模擬</span>
+            </a>
+            <a href="#module-3" data-nav-section="module-3" onclick="navigateToSection('#module-3', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+              <span>房車健康</span>
+            </a>
+            <a href="#module-4" data-nav-section="module-4" onclick="navigateToSection('#module-4', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+              <span>AI 事業</span>
+            </a>
+            <a href="#module-5" data-nav-section="module-5" onclick="navigateToSection('#module-5', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>行動中心</span>
+              <span id="nav-progress-badge" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">0%</span>
+            </a>
+            <a href="#module-6" data-nav-section="module-6" onclick="navigateToSection('#module-6', event)" class="nav-pill-link">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <span>數字設定</span>
+            </a>
+          </div>
         </nav>
 
-        <!-- Mobile Quick Jump Button -->
-        <div class="flex lg:hidden items-center gap-2">
-          <a href="#module-5" class="px-3 py-2 rounded-xl text-xs font-bold text-white amdocs-gradient-bg shadow-md">
-            2027行動中心
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Mobile/Tablet Live Current-Section Pill (opens Quick Jump Sheet) -->
+          <button type="button" onclick="openQuickJump()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171E36]/90 border border-white/12 text-xs font-semibold text-slate-200 active:scale-95 transition">
+            <span class="w-1.5 h-1.5 rounded-full amdocs-gradient-bg"></span>
+            <span id="mobile-current-section-label">總覽</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+
+          <!-- Desktop Quick-Jump Command Palette Trigger -->
+          <button type="button" onclick="openQuickJump()" aria-label="開啟快速跳轉與章節搜尋" class="hidden lg:inline-flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-full bg-[#111627] hover:bg-[#171E36] border border-white/10 hover:border-pink-500/45 text-xs text-slate-300 hover:text-white transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="font-medium">快速跳轉</span>
+            <kbd class="px-1.5 py-0.5 rounded-md bg-white/8 border border-white/10 text-[10px] font-mono text-slate-300">⌘K</kbd>
+          </button>
+
+          <!-- Mobile Settings Quick Jump Trigger -->
+          <a href="#module-6" id="mobile-settings-btn" onclick="navigateToSection('#module-6', event)" aria-label="數字設定與雲端同步" class="lg:hidden w-9 h-9 rounded-full bg-[#171E36]/90 border border-white/12 flex items-center justify-center text-slate-200 hover:text-white active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
           </a>
+
+          <!-- Mobile Search Icon Trigger -->
+          <button type="button" onclick="openQuickJump()" aria-label="搜尋章節與工具" class="lg:hidden w-9 h-9 rounded-full bg-[#171E36]/90 border border-white/12 flex items-center justify-center text-slate-200 hover:text-white active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
         </div>
       </div>
+    </div>
+    <!-- Hairline Reading Progress Bar -->
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
 
-      <!-- Mobile Scrollable Sub-Nav -->
-      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2.5 text-xs">
-        <a href="#module-1" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">1. 六大目標</a>
-        <a href="#module-2" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">2. 現金流模擬</a>
-        <a href="#module-3" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">3. 雙房購車保單</a>
-        <a href="#module-4" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">4. AI商機與獲利</a>
-        <a href="#module-5" class="shrink-0 px-3 py-1.5 rounded-lg bg-pink-600/30 text-pink-200 border border-pink-500/40">5. 2027月度追蹤</a>
-        <a href="#module-6" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">6. 數字設定</a>
+  <!-- Mobile & Tablet Thumb-Zone Floating Bottom Navigation Bar -->
+  <nav aria-label="行動端快速導覽" class="mobile-bottom-nav lg:hidden">
+    <div class="max-w-xl mx-auto grid grid-cols-5 px-1">
+      <a href="#module-1" data-mobile-section="module-1" onclick="navigateToSection('#module-1', event)" class="mobile-tab-item">
+        <span class="mobile-tab-icon">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+        </span>
+        <span>目標</span>
+      </a>
+      <a href="#module-2" data-mobile-section="module-2" onclick="navigateToSection('#module-2', event)" class="mobile-tab-item">
+        <span class="mobile-tab-icon">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        </span>
+        <span>財務</span>
+      </a>
+      <a href="#module-3" data-mobile-section="module-3" onclick="navigateToSection('#module-3', event)" class="mobile-tab-item">
+        <span class="mobile-tab-icon">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        </span>
+        <span>房車健康</span>
+      </a>
+      <a href="#module-4" data-mobile-section="module-4" onclick="navigateToSection('#module-4', event)" class="mobile-tab-item">
+        <span class="mobile-tab-icon">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+        </span>
+        <span>AI 事業</span>
+      </a>
+      <a href="#module-5" data-mobile-section="module-5" onclick="navigateToSection('#module-5', event)" class="mobile-tab-item">
+        <span class="mobile-tab-icon relative">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span id="mobile-nav-dot" class="hidden absolute -top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#0A0D18]"></span>
+        </span>
+        <span>行動</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Quick-Jump Command Palette (Desktop Modal / Mobile Bottom Sheet) -->
+  <div id="quick-jump-overlay" role="dialog" aria-modal="true" aria-labelledby="quick-jump-title" onclick="if(event.target === this) closeQuickJump()" class="quick-jump-overlay fixed inset-0 z-50 flex items-end sm:items-start justify-center sm:pt-[12vh] px-0 sm:px-4">
+    <div class="quick-jump-dialog w-full sm:max-w-xl bg-[#111627] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh] sm:max-h-[72vh]">
+      <!-- Mobile Drag Handle -->
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <span class="w-10 h-1 rounded-full bg-white/20"></span>
+      </div>
+      <!-- Search Header -->
+      <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-white/10">
+        <svg class="w-4 h-4 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <h2 id="quick-jump-title" class="sr-only">快速跳轉與章節導覽</h2>
+        <input id="quick-jump-input" type="text" autocomplete="off" placeholder="搜尋章節、模擬器、數字設定、Supabase、A16 90坪..." oninput="renderQuickJumpList(this.value)" class="flex-1 bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none min-h-0" />
+        <button type="button" onclick="closeQuickJump()" aria-label="關閉快速導覽" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-mono text-slate-400 hover:text-white transition min-h-0">
+          ESC
+        </button>
+      </div>
+      <!-- Dynamic Jump Results -->
+      <div id="quick-jump-list" class="p-3 sm:p-4 overflow-y-auto space-y-4"></div>
+      <!-- Footer Hints -->
+      <div class="hidden sm:flex items-center justify-between px-5 py-2.5 border-t border-white/10 bg-[#0A0D18]/70 text-[11px] text-slate-400">
+        <div class="flex items-center gap-3">
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">↑↓</kbd> 選擇</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">Enter</kbd> 直達</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono">Esc</kbd> 關閉</span>
+        </div>
+        <span class="text-pink-300 font-semibold">支援自動切換子分頁與年度</span>
       </div>
     </div>
-  </header>
+  </div>
+
+  <!-- Floating Back-to-Top Button with Circular Scroll Progress Ring -->
+  <button id="back-to-top-btn" type="button" onclick="navigateToSection('#top', event)" aria-label="回到頂部" class="fixed right-4 bottom-[76px] lg:right-6 lg:bottom-6 z-30 w-11 h-11 rounded-full bg-[#111627]/90 backdrop-blur-md border border-white/15 hover:border-pink-500/60 shadow-xl flex items-center justify-center text-slate-200 hover:text-white">
+    <svg class="absolute inset-0 w-11 h-11 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+      <circle id="btt-progress-circle" cx="22" cy="22" r="19" fill="none" stroke="url(#amdocsLogoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38" />
+    </svg>
+    <svg class="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
 
   <!-- HERO BANNER -->
   <section id="top" class="hero-mesh relative pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-white/10">
@@ -582,7 +856,7 @@
       </div>
 
       <!-- Nadal Happiness North Star & Customized Action Matrix -->
-      <div class="mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
+      <div id="nadal-guardrails" data-nav-anchor class="mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
@@ -733,7 +1007,7 @@
       </div>
 
       <!-- Part B: Interactive Path A vs Path B Switcher & 2027–2031 Visual SVG Chart -->
-      <div class="bg-[#111627] rounded-3xl p-6 sm:p-8 border border-white/10 mb-12">
+      <div id="cashflow-simulator" data-nav-anchor class="bg-[#111627] rounded-3xl p-6 sm:p-8 border border-white/10 mb-12">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
             <div class="flex items-center gap-2">
@@ -788,7 +1062,7 @@
       </div>
 
       <!-- Part C: Interactive Retirement Longevity Calculator (2031–2081) -->
-      <div class="bg-[#171E36] rounded-3xl p-6 sm:p-8 border border-pink-500/30 shadow-2xl">
+      <div id="longevity-engine" data-nav-anchor class="bg-[#171E36] rounded-3xl p-6 sm:p-8 border border-pink-500/30 shadow-2xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <span class="text-xs font-extrabold tracking-widest uppercase text-pink-400">INTERACTIVE LONGEVITY ENGINE</span>
@@ -1475,7 +1749,7 @@
       </div>
 
       <!-- PART 4: Interactive "AI 一人公司營收與工時模擬器" -->
-      <div class="bg-[#0A0D18] rounded-3xl p-6 sm:p-8 border border-pink-500/40 shadow-2xl mb-12">
+      <div id="ai-simulator" data-nav-anchor class="bg-[#0A0D18] rounded-3xl p-6 sm:p-8 border border-pink-500/40 shadow-2xl mb-12">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
             <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider amdocs-gradient-bg text-white">Interactive Solopreneur Simulator</span>
@@ -1812,7 +2086,7 @@
         </div>
 
         <!-- Right 5 Cols: Monthly 30-Min Governance Dashboard Logger -->
-        <div class="lg:col-span-5">
+        <div id="monthly-logger" data-nav-anchor class="lg:col-span-5">
           <div class="bg-[#111627] rounded-3xl p-6 border border-pink-500/30 sticky top-24">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-extrabold uppercase tracking-wider text-pink-400">MONTHLY SYNC LOGGER</span>
@@ -2104,7 +2378,7 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-[#0A0D18] border-t border-white/10 py-10 text-xs text-slate-400">
+  <footer class="bg-[#0A0D18] border-t border-white/10 pt-10 pb-28 lg:pb-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <span class="w-2.5 h-2.5 rounded-full amdocs-gradient-bg"></span>
@@ -3861,6 +4135,23 @@
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
       document.getElementById("year-progress-text").textContent = `${pct}% (${done}/${total})`;
       document.getElementById("year-progress-bar").style.width = `${pct}%`;
+
+      const navBadge = document.getElementById("nav-progress-badge");
+      if (navBadge) {
+        navBadge.textContent = `${pct}%`;
+        if (pct === 100) {
+          navBadge.className = "ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        } else {
+          navBadge.className = "ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30";
+        }
+      }
+      const mobileDot = document.getElementById("mobile-nav-dot");
+      if (mobileDot) {
+        mobileDot.classList.toggle("hidden", done === 0);
+      }
+      if (typeof positionDesktopIndicator === "function" && typeof activeNavSectionId === "string") {
+        positionDesktopIndicator(activeNavSectionId);
+      }
     }
 
     function loadLogs() {
@@ -3933,6 +4224,331 @@ ${doneList}
       showToast("已重置所有本地勾選與紀錄");
     }
 
+    // =========================================================================
+    // 7. MODERN UX NAVIGATION: SCROLL-SPY, SLIDING PILL & QUICK-JUMP (⌘K)
+    // =========================================================================
+    const NAV_SECTIONS = [
+      { id: "top", label: "總覽" },
+      { id: "module-1", label: "六大目標" },
+      { id: "module-2", label: "財務模擬" },
+      { id: "module-3", label: "房車健康" },
+      { id: "module-4", label: "AI 事業" },
+      { id: "module-5", label: "行動中心" },
+      { id: "module-6", label: "數字設定" }
+    ];
+
+    let activeNavSectionId = "top";
+    let scrollTicking = false;
+    let quickJumpOpen = false;
+    let quickJumpSelectedIndex = 0;
+    let quickJumpFiltered = [];
+
+    const QUICK_JUMP_ITEMS = [
+      // Group 1: Main Sections
+      { group: "主要章節", icon: "🧭", title: "總覽與 4 大核心 KPI", desc: "6,510 萬總淨資產、2031 退休資產、無負債時點", keywords: "top hero kpi 總覽 淨資產 退休 珮珮 康康", target: "#top" },
+      { group: "主要章節", icon: "🎯", title: "六大核心量化目標與 PR 定位", desc: "財富、居住、健康、親子、AI 事業、晚年守護", keywords: "module-1 六大目標 pr 95 97 目標", target: "#module-1" },
+      { group: "主要章節", icon: "📈", title: "資產負債基準與稅後收支", desc: "2026 資產基準表、綜所稅分開計稅精算", keywords: "module-2 財務 資產負債 配息 綜所稅 貸款", target: "#module-2" },
+      { group: "主要章節", icon: "🏡", title: "雙房空間、購車與健康防線", desc: "金陵路翻修、A16 90 坪自建、新車與零保單", keywords: "module-3 雙房 購車 保單 健康", target: "#module-3" },
+      { group: "主要章節", icon: "✨", title: "AI 一人公司與 Claude Code 藍圖", desc: "四大商機賽道、四層定價與 3-2-5 時間配置", keywords: "module-4 ai claude code 一人公司 商機 獲利 3-2-5", target: "#module-4" },
+      { group: "主要章節", icon: "✅", title: "2027 月度行動與滾動追蹤中心", desc: "逐月任務清單勾選、多年藍圖與月度對齊報告", keywords: "module-5 2027 行動中心 清單 追蹤 月報", target: "#module-5", action: () => selectPlanYear("2027") },
+      { group: "主要章節", icon: "🎛️", title: "數字設定與跨裝置雲端同步", desc: "自訂財務參數情境與 Supabase 跨電腦／手機同步", keywords: "module-6 數字設定 參數 情境 supabase 同步 雲端", target: "#module-6" },
+
+      // Group 2: Smart Deep Jumps (Auto-switches Tabs / Tools)
+      { group: "直達工具與子分頁", icon: "💛", title: "納達爾四大快樂行動護欄", desc: "工時天花板、Zone 2 騎行、無工作通知假期", keywords: "nadal 納達爾 快樂 護欄 公路車 攝影", target: "#nadal-guardrails" },
+      { group: "直達工具與子分頁", icon: "📊", title: "2027–2031 五年現金流路徑 A/B 圖", desc: "比較 2028 結清貸款 vs 續留 2.4% 低利貸款", keywords: "現金流 路徑 a b 質押 遺產 800萬 acn", target: "#cashflow-simulator" },
+      { group: "直達工具與子分頁", icon: "🧮", title: "2031–2081 退休保障年限試算器", desc: "動態調整 AI 補位收入、實質報酬與消費曲線", keywords: "退休 試算 模擬器 微笑曲線 餘命 92歲", target: "#longevity-engine" },
+      { group: "直達工具與子分頁", icon: "🏗️", title: "A16 90 坪四層電梯透天空間規劃", desc: "自動切換至分頁 3A｜1F 單車房～4F 創作戰情室", keywords: "a16 90坪 自建 金陵路 翻修 電梯 透天 3a", target: "#module-3", action: () => switchM3Tab("m3-tab-1"), toast: "已切換至「雙房演進與 A16 90坪自建」" },
+      { group: "直達工具與子分頁", icon: "🚙", title: "200 萬新車與雙興趣載運策略", desc: "自動切換至分頁 3B｜平放雙公路車與資金節奏", keywords: "購車 新車 200萬 單車 載運 3b", target: "#module-3", action: () => switchM3Tab("m3-tab-2"), toast: "已切換至「200萬新車與單車載運」" },
+      { group: "直達工具與子分頁", icon: "🛡️", title: "零保單首購核保與健康防線", desc: "自動切換至分頁 3C｜2027/1–2 月急迫核保窗口", keywords: "保單 零保單 核保 健檢 醫療 健身 教練 3c", target: "#module-3", action: () => switchM3Tab("m3-tab-3"), toast: "已切換至「零保單首購與健康防線」" },
+      { group: "直達工具與子分頁", icon: "⚙️", title: "AI 一人公司營收與工時模擬器", desc: "調整建置案、月約與實戰營，檢核 8–12 hr 紅線", keywords: "ai 模擬器 工時 營收 淨利 80萬 100萬", target: "#ai-simulator" },
+      { group: "直達工具與子分頁", icon: "📋", title: "每月 30 分鐘治理儀表板紀錄器", desc: "填寫月度實際數據並一鍵複製回傳給 Gemini", keywords: "紀錄器 月報 gemini 同步 治理", target: "#monthly-logger", action: () => selectPlanYear("2027") },
+
+      // Group 3: Multi-Year Strategic Roadmap
+      { group: "多年期藍圖快切", icon: "📅", title: "2028 年藍圖｜遺產 800 萬與 A16 購地", desc: "遺產淨額到位、ACN 變現、A16 建地交割", keywords: "2028 遺產 購地 acn", target: "#module-5", action: () => selectPlanYear("2028"), toast: "已切換至 2028 年藍圖" },
+      { group: "多年期藍圖快切", icon: "🚀", title: "2029 年藍圖｜200 萬購車與 AI 公司開業", desc: "新車交車、資產降波動轉型與一人公司設立", keywords: "2029 購車 開業 一人公司", target: "#module-5", action: () => selectPlanYear("2029"), toast: "已切換至 2029 年藍圖" },
+      { group: "多年期藍圖快切", icon: "🕊️", title: "2030 年藍圖｜質押清零無負債與 ACP/AD", desc: "Q1–Q2 全面無負債、Amdocs 交棒與預立醫療決定", keywords: "2030 無負債 質押清零 acp ad", target: "#module-5", action: () => selectPlanYear("2030"), toast: "已切換至 2030 年藍圖" },
+      { group: "多年期藍圖快切", icon: "🌅", title: "2031–2035 年藍圖｜同步退休與 90 坪自建", desc: "一次請領 500 萬再投入、90 坪新居完工與康康贊助", keywords: "2031 2035 退休 自建 退休金 康康", target: "#module-5", action: () => selectPlanYear("2031-2035"), toast: "已切換至 2031–2035 年藍圖" }
+    ];
+
+    function positionDesktopIndicator(sectionId) {
+      const track = document.getElementById("desktop-nav-track");
+      const indicator = document.getElementById("desktop-nav-indicator");
+      if (!track || !indicator) return;
+
+      const activeLink = track.querySelector(`.nav-pill-link[data-nav-section="${sectionId}"]`);
+      if (!activeLink || activeLink.offsetWidth === 0) return;
+
+      indicator.style.width = `${activeLink.offsetWidth}px`;
+      indicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+      indicator.classList.add("is-ready");
+    }
+
+    function setActiveNavSection(sectionId) {
+      if (!sectionId) return;
+      activeNavSectionId = sectionId;
+
+      document.querySelectorAll(".nav-pill-link").forEach(link => {
+        const isActive = link.dataset.navSection === sectionId;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      document.querySelectorAll(".mobile-tab-item").forEach(tab => {
+        const isActive = tab.dataset.mobileSection === sectionId;
+        tab.classList.toggle("is-active", isActive);
+        if (isActive) {
+          tab.setAttribute("aria-current", "location");
+        } else {
+          tab.removeAttribute("aria-current");
+        }
+      });
+
+      const meta = NAV_SECTIONS.find(s => s.id === sectionId);
+      const mobileLabel = document.getElementById("mobile-current-section-label");
+      if (mobileLabel && meta) {
+        mobileLabel.textContent = meta.label;
+      }
+
+      const mobileSettingsBtn = document.getElementById("mobile-settings-btn");
+      if (mobileSettingsBtn) {
+        const isSettings = sectionId === "module-6";
+        mobileSettingsBtn.classList.toggle("border-pink-500/60", isSettings);
+        mobileSettingsBtn.classList.toggle("text-pink-300", isSettings);
+        mobileSettingsBtn.classList.toggle("bg-pink-500/20", isSettings);
+      }
+
+      positionDesktopIndicator(sectionId);
+    }
+
+    function navigateToSection(selector, event) {
+      if (event) event.preventDefault();
+      const targetEl = document.querySelector(selector);
+      if (!targetEl) return;
+
+      const sectionMatch = targetEl.closest("section[id]");
+      if (sectionMatch && NAV_SECTIONS.some(s => s.id === sectionMatch.id)) {
+        setActiveNavSection(sectionMatch.id);
+      }
+
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (history.replaceState) {
+        history.replaceState(null, "", selector);
+      }
+    }
+
+    function updateNavigationOnScroll() {
+      scrollTicking = false;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+      // 1. Hairline top progress bar & header shadow
+      const progressBar = document.getElementById("scroll-progress-bar");
+      if (progressBar) progressBar.style.width = `${(progress * 100).toFixed(2)}%`;
+
+      const header = document.getElementById("site-header");
+      if (header) header.classList.toggle("is-scrolled", scrollY > 16);
+
+      // 2. Back-to-top button visibility & SVG ring progress
+      const bttBtn = document.getElementById("back-to-top-btn");
+      const bttCircle = document.getElementById("btt-progress-circle");
+      if (bttBtn) bttBtn.classList.toggle("is-visible", scrollY > 420);
+      if (bttCircle) {
+        const circumference = 119.38;
+        bttCircle.style.strokeDashoffset = (circumference * (1 - progress)).toFixed(2);
+      }
+
+      // 3. Scroll-Spy active section detection
+      const nearBottom = docHeight > 0 && scrollY >= docHeight - 60;
+      if (nearBottom) {
+        if (activeNavSectionId !== "module-6") setActiveNavSection("module-6");
+        return;
+      }
+
+      const probeOffset = window.innerWidth >= 1024 ? 140 : 110;
+      let detected = "top";
+      for (const sec of NAV_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeOffset) {
+          detected = sec.id;
+        }
+      }
+
+      if (detected !== activeNavSectionId) {
+        setActiveNavSection(detected);
+      }
+    }
+
+    function requestScrollSync() {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateNavigationOnScroll);
+      }
+    }
+
+    // Quick-Jump Command Palette Controls
+    function openQuickJump() {
+      const overlay = document.getElementById("quick-jump-overlay");
+      const input = document.getElementById("quick-jump-input");
+      if (!overlay || !input) return;
+
+      quickJumpOpen = true;
+      quickJumpSelectedIndex = 0;
+      overlay.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      input.value = "";
+      renderQuickJumpList("");
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeQuickJump() {
+      const overlay = document.getElementById("quick-jump-overlay");
+      if (!overlay) return;
+      quickJumpOpen = false;
+      overlay.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function renderQuickJumpList(rawQuery) {
+      const listEl = document.getElementById("quick-jump-list");
+      if (!listEl) return;
+
+      const query = (rawQuery || "").trim().toLowerCase();
+      quickJumpFiltered = QUICK_JUMP_ITEMS.filter(item => {
+        if (!query) return true;
+        const haystack = `${item.title} ${item.desc} ${item.keywords} ${item.group}`.toLowerCase();
+        return query.split(/\s+/).every(token => haystack.includes(token));
+      });
+
+      if (quickJumpSelectedIndex >= quickJumpFiltered.length) {
+        quickJumpSelectedIndex = 0;
+      }
+
+      if (quickJumpFiltered.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-10 text-center text-xs text-slate-400">
+            找不到符合「<span class="text-white font-semibold">${rawQuery.replace(/</g, "&lt;")}</span>」的章節或工具，試試輸入「退休」、「保單」、「A16」或「2028」。
+          </div>
+        `;
+        return;
+      }
+
+      const groups = [];
+      const groupMap = new Map();
+      quickJumpFiltered.forEach((item, flatIdx) => {
+        if (!groupMap.has(item.group)) {
+          const arr = [];
+          groupMap.set(item.group, arr);
+          groups.push({ name: item.group, items: arr });
+        }
+        groupMap.get(item.group).push({ ...item, flatIdx });
+      });
+
+      listEl.innerHTML = groups.map(group => `
+        <div>
+          <div class="px-2 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${group.name}</div>
+          <div class="space-y-1">
+            ${group.items.map(item => `
+              <button type="button" data-qj-idx="${item.flatIdx}" onclick="executeQuickJump(${item.flatIdx})" onmouseenter="highlightQuickJump(${item.flatIdx})" class="qj-item ${item.flatIdx === quickJumpSelectedIndex ? 'is-selected' : ''}">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-8 h-8 rounded-xl bg-[#171E36] border border-white/10 flex items-center justify-center text-base shrink-0">${item.icon}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold text-white truncate">${item.title}</div>
+                    <div class="text-[11px] text-slate-400 truncate mt-0.5">${item.desc}</div>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function highlightQuickJump(idx) {
+      quickJumpSelectedIndex = idx;
+      document.querySelectorAll("#quick-jump-list .qj-item").forEach(btn => {
+        btn.classList.toggle("is-selected", Number(btn.dataset.qjIdx) === idx);
+      });
+    }
+
+    function executeQuickJump(idx) {
+      const item = quickJumpFiltered[idx];
+      if (!item) return;
+      closeQuickJump();
+
+      if (typeof item.action === "function") {
+        item.action();
+      }
+      setTimeout(() => {
+        navigateToSection(item.target);
+        if (item.toast) showToast(item.toast);
+      }, 40);
+    }
+
+    function initNavigationUX() {
+      window.addEventListener("scroll", requestScrollSync, { passive: true });
+      window.addEventListener("resize", () => positionDesktopIndicator(activeNavSectionId));
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => positionDesktopIndicator(activeNavSectionId));
+      }
+
+      // Keyboard Shortcuts: Cmd/Ctrl+K, Escape, Arrow Navigation
+      document.addEventListener("keydown", (e) => {
+        const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+        if (isCmdK) {
+          e.preventDefault();
+          if (quickJumpOpen) closeQuickJump();
+          else openQuickJump();
+          return;
+        }
+
+        if (!quickJumpOpen) {
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+            e.preventDefault();
+            openQuickJump();
+          }
+          return;
+        }
+
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeQuickJump();
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (quickJumpFiltered.length > 0) {
+            const next = (quickJumpSelectedIndex + 1) % quickJumpFiltered.length;
+            highlightQuickJump(next);
+            const activeEl = document.querySelector(`#quick-jump-list .qj-item[data-qj-idx="${next}"]`);
+            if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (quickJumpFiltered.length > 0) {
+            const prev = (quickJumpSelectedIndex - 1 + quickJumpFiltered.length) % quickJumpFiltered.length;
+            highlightQuickJump(prev);
+            const activeEl = document.querySelector(`#quick-jump-list .qj-item[data-qj-idx="${prev}"]`);
+            if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          executeQuickJump(quickJumpSelectedIndex);
+        }
+      });
+
+      // Initial sync
+      setActiveNavSection("top");
+      updateNavigationOnScroll();
+    }
+
     // Initialize Application on Load
     window.addEventListener("DOMContentLoaded", () => {
       loadFinancialSettings();
@@ -3946,6 +4562,7 @@ ${doneList}
       renderActiveMonthTasks();
       loadLogs();
       initializeFinancialSync();
+      initNavigationUX();
     });
   </script>
 </body>
