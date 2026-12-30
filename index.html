@@ -2183,7 +2183,7 @@
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
             <h3 class="text-sm font-extrabold text-sky-300">跨電腦／手機同步</h3>
-            <p class="mt-1 text-xs text-slate-400">各裝置使用同一個 Supabase 帳號；登入後自動同步，已開啟頁面約每 30 秒檢查其他裝置的新設定。</p>
+            <p class="mt-1 text-xs text-slate-400">各裝置使用同一個本專案同步帳號（非 Supabase 官網後台帳號，首次使用請先點「建立帳號」或於專案 Authentication → Users 新增）；登入後自動同步，已開啟頁面約每 30 秒檢查其他裝置的新設定。</p>
           </div>
           <span id="financial-sync-account" class="text-xs text-slate-400"></span>
         </div>
@@ -2195,9 +2195,9 @@
         </p>
 
         <div id="financial-sync-login-controls" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto] gap-2">
-          <label class="sr-only" for="financial-sync-email">Supabase 帳號電子郵件</label>
+          <label class="sr-only" for="financial-sync-email">同步帳號電子郵件</label>
           <input id="financial-sync-email" type="email" autocomplete="username" placeholder="電子郵件" class="w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-sm text-white" />
-          <label class="sr-only" for="financial-sync-password">Supabase 密碼</label>
+          <label class="sr-only" for="financial-sync-password">同步帳號密碼</label>
           <input id="financial-sync-password" type="password" autocomplete="current-password" placeholder="密碼" class="w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-sm text-white" />
           <button type="button" onclick="loginFinancialSync()" class="rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-500 transition">登入同步</button>
           <button type="button" onclick="registerFinancialSync()" class="rounded-xl bg-[#171E36] border border-white/15 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-sky-400 transition">建立帳號</button>
@@ -2844,7 +2844,7 @@
       if (!configured) {
         setFinancialSyncStatus("目前只儲存在此裝置；設定 Supabase 後即可跨裝置同步。");
       } else if (!signedIn) {
-        setFinancialSyncStatus("請在各裝置登入同一個 Supabase 帳號。");
+        setFinancialSyncStatus("請在各裝置登入同一個同步帳號（首次使用請先點「建立帳號」）。");
       } else if (financialSyncPollTimer === null) {
         financialSyncPollTimer = window.setInterval(() => {
           if (document.visibilityState !== "visible") return;
@@ -2862,9 +2862,11 @@
 
     async function requestFinancialSyncApi(path, options = {}) {
       const headers = {
-        apikey: SUPABASE_CONFIG.publishableKey,
-        Authorization: `Bearer ${options.accessToken || SUPABASE_CONFIG.publishableKey}`
+        apikey: SUPABASE_CONFIG.publishableKey
       };
+      if (options.accessToken) {
+        headers.Authorization = `Bearer ${options.accessToken}`;
+      }
       if (options.body !== undefined) headers["Content-Type"] = "application/json";
       if (options.prefer) headers.Prefer = options.prefer;
 
@@ -3104,7 +3106,10 @@
         await syncFinancialSettingsWithCloud();
         document.getElementById("financial-sync-password").value = "";
       } catch (error) {
-        setFinancialSyncStatus(`登入或同步失敗：${error.message}`, true);
+        const hint = /Invalid login credentials/i.test(error.message)
+          ? "（請確認使用的是此專案的同步帳號，而非 Supabase 官網後台帳號；首次使用請先點「建立帳號」並完成驗證）"
+          : "";
+        setFinancialSyncStatus(`登入或同步失敗：${error.message}${hint}`, true);
       }
     }
 
@@ -3116,7 +3121,7 @@
         setFinancialSyncStatus("建立帳號前，請輸入電子郵件與密碼。", true);
         return;
       }
-      setFinancialSyncStatus("正在建立 Supabase 帳號…");
+      setFinancialSyncStatus("正在建立同步帳號…");
       try {
         const result = await requestFinancialSyncApi("/auth/v1/signup", {
           method: "POST",
