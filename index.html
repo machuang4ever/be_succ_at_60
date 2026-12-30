@@ -359,6 +359,7 @@
           <a href="#module-3" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">3. 雙房購車與零保單</a>
           <a href="#module-4" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">4. AI商機與獲利模式</a>
           <a href="#module-5" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold text-white amdocs-gradient-bg shadow-md shadow-pink-600/20 transition">5. 2027月度行動中心</a>
+          <a href="#module-6" class="nav-link px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">6. 數字設定</a>
         </nav>
 
         <!-- Mobile Quick Jump Button -->
@@ -376,6 +377,7 @@
         <a href="#module-3" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">3. 雙房購車保單</a>
         <a href="#module-4" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">4. AI商機與獲利</a>
         <a href="#module-5" class="shrink-0 px-3 py-1.5 rounded-lg bg-pink-600/30 text-pink-200 border border-pink-500/40">5. 2027月度追蹤</a>
+        <a href="#module-6" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#171E36] text-slate-200 border border-white/10">6. 數字設定</a>
       </div>
     </div>
   </header>
@@ -504,7 +506,7 @@
             2031 金融資產 5,250–5,900萬 • 2035 保有 2,965–3,280萬
           </div>
           <p class="mt-3 text-xs text-slate-600 leading-relaxed">
-            2030 Q1–Q2 還清質押、2031 達成全資產無負債；2035（65歲起）扣完 90坪自建淨額 1,970萬與康康 500萬贊助後仍保有 2,965–3,280萬生息資產（對沖夫妻一次請領退休金 500萬）。
+            2030 Q1–Q2 還清質押、2031 達成全資產無負債；2035（65歲起）扣完 90坪自建淨額 <span data-financial-value="retirementBuildNetCost">1,970</span>萬與康康 500萬贊助後仍保有 2,965–3,280萬生息資產（對沖夫妻一次請領退休金 500萬）。
           </p>
         </div>
 
@@ -515,10 +517,10 @@
           </div>
           <h3 class="text-lg font-extrabold text-slate-900">居住場域與交通配置</h3>
           <div class="mt-2 text-sm font-bold text-pink-600">
-            金陵路翻修 250萬 ＋ A16購地 1,800萬 ＋ 新車 200萬 ＋ 自建 3,320萬
+            金陵路翻修 <span data-financial-value="renovationCost">250</span>萬 ＋ A16購地 1,800萬 ＋ 新車 200萬 ＋ 自建 <span data-financial-value="retirementBuildGrossCost">3,320</span>萬
           </div>
           <p class="mt-3 text-xs text-slate-600 leading-relaxed">
-            2027 金陵路 75坪一年期翻修（250萬）舒適過渡；2027–2028 A16 45坪建地無負債持有（1,800萬）；2028–2029 購入新車（200萬）；2031–2034 啟動情境 A 90坪寬敞電梯透天自建（3,320萬）。
+            2027 金陵路 <span data-financial-value="oldHomeAreaPing">75</span>坪一年期翻修（<span data-financial-value="renovationCost">250</span>萬）舒適過渡；2027–2028 A16 45坪建地無負債持有（1,800萬）；2028–2029 購入新車（200萬）；2031–2034 啟動情境 A 90坪寬敞電梯透天自建（<span data-financial-value="retirementBuildGrossCost">3,320</span>萬）。
           </p>
         </div>
 
@@ -643,7 +645,9 @@
                 <tr>
                   <td class="py-3 pr-3 font-semibold">自住不動產（金陵路透天）</td>
                   <td class="py-3 px-3 text-right font-mono font-bold text-white">約 1,300 萬</td>
-                  <td class="py-3 pl-3 text-xs text-slate-400">75坪、屋齡30年、無房貸；2027翻修(250萬)，2034自建完工後售出約 1,350萬。</td>
+                  <td class="py-3 pl-3 text-xs text-slate-400">
+                    <span data-financial-value="oldHomeAreaPing">75</span>坪、屋齡<span data-financial-value="oldHomeAgeYears">30</span>年、<span data-old-home-mortgage-copy>無房貸</span>；2027翻修(<span data-financial-value="renovationCost">250</span>萬)，2034自建完工後售出淨回收約 <span data-financial-value="oldHomeSaleProceeds">1,350</span>萬。
+                  </td>
                 </tr>
                 <tr class="bg-white/[0.02]">
                   <td class="py-3 pr-3 font-semibold text-emerald-300">流動金融資產合計</td>
@@ -737,7 +741,7 @@
               <h3 class="text-xl sm:text-2xl font-black text-white">2027–2031 未來五年現金流、總資產與負債清零圖</h3>
             </div>
             <p class="mt-1 text-xs sm:text-sm text-slate-400">
-              切換比較 2028 年遺產淨額 800 萬入帳後的兩種債務調度路徑（全程零賣台股，2031 年含本人一次請領 300 萬）。
+              切換比較兩種債務調度路徑；流入、支出與貸款依「數字設定」頁的假設即時重算。
             </p>
           </div>
 
@@ -756,20 +760,30 @@
         <div id="path-summary-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6"></div>
 
         <!-- Legend -->
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-slate-300 mb-4">
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span>常態與變現流入</div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-rose-500"></span>生活支出與資本投入</div>
-          <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-indigo-400"></span>總資產估值（7,025萬 → 8,575萬）</div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-300 mb-4">
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>主動收入</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>股債配息</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>ACN 變現</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span>遺產</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>退休年度流入</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>常態支出</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>綜所稅</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>健保等扣款</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-pink-500"></span>翻修／購車</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>購地</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span>貸款月付</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-fuchsia-500"></span>貸款結清</div>
+          <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-indigo-400"></span>總資產情境估值（基準 7,025萬 → 8,575萬）</div>
           <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-sky-400"></span>現金池水位</div>
           <div class="flex items-center gap-2"><span class="w-4 h-1 rounded-full bg-amber-400"></span>總負債／質押餘額</div>
         </div>
         <p class="text-[11px] text-slate-500 mb-4">
-          現金線由 2026 年底現金 500 萬起，依年度收支及質押週轉／清償推算（路徑 B 另計 2031 年約 35.4 萬原貸款尾款）；總資產線為固定情境估值，未由現金流或投資報酬公式推算。
+          長條以不同顏色堆疊各項收入與支出，分項名稱與金額列在各年度圖框內；融資週轉另行標示。現金線依設定的年度收支及貸款攤還推算；總資產線沿用固定情境估值，僅按現金相對基準的差額平移。
         </p>
 
         <!-- Responsive SVG Chart Container -->
         <div class="w-full overflow-x-auto bg-[#0A0D18] rounded-2xl p-4 border border-white/10">
-          <svg id="cashflow-svg" viewBox="0 0 960 390" class="w-full min-w-[680px] h-auto select-none"></svg>
+          <svg id="cashflow-svg" viewBox="0 0 960 590" class="w-full min-w-[900px] h-auto select-none"></svg>
         </div>
       </div>
 
@@ -782,7 +796,7 @@
               2031–2081 退休保障年限動態試算器（情境 A：90坪寬敞自建定版）
             </h3>
             <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              已計入：2034 完工 90坪自建淨撥付 <strong class="text-white">1,970萬</strong>（扣售金陵路 1,350萬）、康康贊助 <strong class="text-white">500萬</strong>，以及夫妻一次請領退休金 <strong class="text-white">500萬</strong> 全額再投入股債市領息。
+              已計入：2034 完工 90坪自建淨撥付 <strong class="text-white"><span data-financial-value="retirementBuildNetCost">1,970</span>萬</strong>（扣售金陵路 <span data-financial-value="oldHomeSaleProceeds">1,350</span>萬）、康康贊助 <strong class="text-white">500萬</strong>，以及夫妻一次請領退休金 <strong class="text-white">500萬</strong> 全額再投入股債市領息。
             </p>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-slate-200 shrink-0">
@@ -938,15 +952,15 @@
             <div class="h-1.5 w-full bg-gradient-to-r from-amber-400 to-orange-500 absolute top-0 left-0"></div>
             <div class="flex items-center justify-between mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">STAGE 01 • 2027</span>
-              <span class="font-mono text-sm font-black text-slate-900">預算 250 萬</span>
+              <span class="font-mono text-sm font-black text-slate-900">預算 <span data-financial-value="renovationCost">250</span> 萬</span>
             </div>
-            <h3 class="text-lg font-black text-slate-900">金陵路 75坪・一年期過渡翻修</h3>
+            <h3 class="text-lg font-black text-slate-900">金陵路 <span data-financial-value="oldHomeAreaPing">75</span>坪・一年期過渡翻修</h3>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              屋齡 30 年無房貸自住宅。2027 年 1 月由既有現金撥入獨立專戶 250 萬，聚焦水電管線更新、全室採光與廚房衛浴翻新，打造 2027–2034 七年高品質過渡生活，同時提升未來出售賣相。
+              屋齡 <span data-financial-value="oldHomeAgeYears">30</span> 年<span data-old-home-mortgage-copy>無房貸</span>自住宅。2027 年 1 月由既有現金撥入獨立專戶 <span data-financial-value="renovationCost">250</span> 萬，聚焦水電管線更新、全室採光與廚房衛浴翻新，打造 2027–2034 七年高品質過渡生活，同時提升未來出售賣相。
             </p>
             <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
               <span class="text-slate-500">2034 完工後處置</span>
-              <span class="font-bold text-emerald-700">售出回收約 1,350 萬</span>
+              <span class="font-bold text-emerald-700">售出淨回收約 <span data-financial-value="oldHomeSaleProceeds">1,350</span> 萬</span>
             </div>
           </div>
 
@@ -972,15 +986,15 @@
             <div class="h-1.5 w-full amdocs-gradient-bg absolute top-0 left-0"></div>
             <div class="flex items-center justify-between mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold amdocs-gradient-bg text-white">STAGE 03 • 2031–2034 定案</span>
-              <span class="font-mono text-sm font-black text-pink-600">總價 3,320 萬</span>
+              <span class="font-mono text-sm font-black text-pink-600">總價 <span data-financial-value="retirementBuildGrossCost">3,320</span> 萬</span>
             </div>
             <h3 class="text-lg font-black text-slate-900">情境 A・90坪寬敞電梯透天自建</h3>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              60 歲退休後啟動夢想居所自建（建坪 90 坪含電梯、全齡無障礙設計與高品質裝修）。完工前後售出金陵路透天拿回 1,350 萬，金融生息資產實際<strong>淨撥付僅 1,970 萬元</strong>。
+              60 歲退休後啟動夢想居所自建（建坪 90 坪含電梯、全齡無障礙設計與高品質裝修）。完工前後售出金陵路透天淨回收 <span data-financial-value="oldHomeSaleProceeds">1,350</span> 萬，金融生息資產實際<strong>淨撥付 <span data-financial-value="retirementBuildNetCost">1,970</span> 萬元</strong>。
             </p>
             <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
               <span class="text-slate-500">完工後總資產價值</span>
-              <span class="font-bold text-pink-600">零房貸市價逾 5,120 萬</span>
+              <span class="font-bold text-pink-600">零房貸市價逾 <span data-financial-value="retirementHomeValue">5,120</span> 萬</span>
             </div>
           </div>
         </div>
@@ -993,7 +1007,7 @@
               <h4 class="text-lg sm:text-xl font-black text-white mt-1">A16 90 坪四層電梯透天・全齡慢活與興趣空間分層規劃</h4>
             </div>
             <span class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold text-pink-300 shrink-0">
-              淨撥付 1,970 萬換取 30 年終身居所
+              淨撥付 <span data-financial-value="retirementBuildNetCost">1,970</span> 萬換取 30 年終身居所
             </span>
           </div>
 
@@ -1875,6 +1889,189 @@
     </div>
   </section>
 
+  <!-- MODULE 6: MANUAL FINANCIAL SCENARIO SETTINGS -->
+  <section id="module-6" class="py-16 sm:py-24 bg-[#111627] text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest uppercase text-emerald-400">MODULE 06 // FINANCIAL SCENARIO SETTINGS</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">數字設定與情境試算</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-400 max-w-3xl">
+            下列數字預設為目前藍圖假設。修改後會自動保存在此瀏覽器，並更新五年現金流圖、退休年限、一人公司試算及房屋／售屋摘要；其他固定敘述文字不會一併改寫。
+          </p>
+        </div>
+        <button type="button" onclick="resetFinancialSettings()" class="px-4 py-3 rounded-xl bg-[#171E36] border border-white/15 text-sm font-bold text-slate-200 hover:border-pink-400 transition">
+          ↺ 恢復目前預設數字
+        </button>
+      </div>
+
+      <div id="financial-settings-status" role="status" aria-live="polite" class="mb-5 text-xs text-emerald-300"></div>
+
+      <div class="space-y-6">
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-amber-300">收入與現金流基準（單位：萬元）</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">2026 年底現金
+              <input type="number" min="0" step="any" data-financial-setting="cashAt2026" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">夫妻年度主動收入（稅前）
+              <input type="number" min="0" step="any" data-financial-setting="annualActiveIncome" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">股債年度配息
+              <input type="number" min="0" step="any" data-financial-setting="annualDividendIncome" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">年度綜所稅估算
+              <input type="number" min="0" step="any" data-financial-setting="annualIncomeTax" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">年度健保等扣款
+              <input type="number" min="0" step="any" data-financial-setting="annualPayrollHealthCost" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <div class="rounded-xl bg-[#171E36] border border-emerald-500/25 px-3 py-2.5 text-xs text-slate-400">
+              估算稅後年度流入
+              <strong id="scenario-annual-net-income" class="block mt-1 text-lg text-emerald-300">578.1 萬</strong>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-pink-300">年度支出與大額計畫（單位：萬元）</legend>
+          <p class="mb-4 text-xs text-slate-500">2027–2028 常態支出已含當期貸款月付；2029 年起則依下方貸款條件另外計入月付金，避免重複計算。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">2027–2028 年度常態支出（含貸款）
+              <input type="number" min="0" step="any" data-financial-setting="annualSpendWithLoan" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2029–2030 年度常態支出（不含貸款）
+              <input type="number" min="0" step="any" data-financial-setting="annualSpendWithoutLoan" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">遺產淨變現
+              <input type="number" min="0" step="any" data-financial-setting="inheritanceNet" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">ACN 每年分批變現金額
+              <input type="number" min="0" step="any" data-financial-setting="annualAcnSale" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">金陵路翻修預算
+              <input type="number" min="0" step="any" data-financial-setting="renovationCost" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">A16 購地預算
+              <input type="number" min="0" step="any" data-financial-setting="landCost" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">購車預算
+              <input type="number" min="0" step="any" data-financial-setting="carCost" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2031 年度退休現金流入
+              <input type="number" min="0" step="any" data-financial-setting="retirementCashInflow2031" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-emerald-300">金陵路住宅與售屋假設</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">住宅坪數（坪）
+              <input type="number" min="0" step="any" data-financial-setting="oldHomeAreaPing" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">屋齡（年）
+              <input type="number" min="0" step="1" data-financial-setting="oldHomeAgeYears" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">目前房貸餘額（萬元）
+              <input type="number" min="0" step="any" data-financial-setting="oldHomeMortgageBalance" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2034 售屋淨回收（扣除房貸後，萬元）
+              <input type="number" min="0" step="any" data-financial-setting="oldHomeSaleProceeds" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-sky-300">銀行貸款條件</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">原始貸款本金（萬元）
+              <input type="number" min="0" step="any" data-financial-setting="originalLoanPrincipal" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">年利率（%）
+              <input type="number" min="0" max="100" step="any" data-financial-setting="loanAnnualRatePercent" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">每月還款（萬元）
+              <input type="number" min="0" step="any" data-financial-setting="loanMonthlyPayment" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2026 年底剩餘期數（月）
+              <input type="number" min="0" step="1" data-financial-setting="loanMonthsRemaining" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">路徑 B 購車質押週轉（萬元）
+              <input type="number" min="0" step="any" data-financial-setting="carPledgeAmount" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-violet-300">退休試算（單位：萬元）</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">2031 年退休金融資產
+              <input type="number" min="0" step="any" data-financial-setting="retirementAssets2031" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">AI 年淨營運收入（未扣所得稅）
+              <input type="number" min="0" step="any" data-financial-setting="aiAnnualIncome" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">實質年化報酬率（%）
+              <input type="number" min="-100" max="100" step="any" data-financial-setting="realReturnPercent" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">豪華模式年支出
+              <input type="number" min="0" step="any" data-financial-setting="retirementSpendLuxury" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">75 歲後微笑曲線年支出
+              <input type="number" min="0" step="any" data-financial-setting="retirementSpendAfter75" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">85 歲後微笑曲線年支出
+              <input type="number" min="0" step="any" data-financial-setting="retirementSpendAfter85" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">生存底線模式年支出
+              <input type="number" min="0" step="any" data-financial-setting="retirementSpendBasic" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2032 自建撥付
+              <input type="number" min="0" step="any" data-financial-setting="buildPayment2032" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2033 自建撥付
+              <input type="number" min="0" step="any" data-financial-setting="buildPayment2033" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2034 自建撥付
+              <input type="number" min="0" step="any" data-financial-setting="buildPayment2034" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">康康一次性贊助上限
+              <input type="number" min="0" step="any" data-financial-setting="sonGift" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">珮珮退休金投入
+              <input type="number" min="0" step="any" data-financial-setting="spouseRetirementPayout" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">2035 新居估值
+              <input type="number" min="0" step="any" data-financial-setting="retirementHomeValue" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl bg-[#0A0D18] border border-white/10 p-5 sm:p-6">
+          <legend class="px-2 text-base font-extrabold text-amber-300">一人公司營收與成本假設（單位：萬元）</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="block text-xs font-semibold text-slate-300">每件建置案收入
+              <input type="number" min="0" step="any" data-financial-setting="businessProjectPrice" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">每家客戶年維運收入
+              <input type="number" min="0" step="any" data-financial-setting="businessRetainerAnnual" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">每梯實戰營收入
+              <input type="number" min="0" step="any" data-financial-setting="businessBootcampPrice" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">年度固定營運成本
+              <input type="number" min="0" step="any" data-financial-setting="businessFixedOperatingCost" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">毛收入變動成本率（%）
+              <input type="number" min="0" max="100" step="any" data-financial-setting="businessVariableCostPercent" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="bg-[#0A0D18] border-t border-white/10 py-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1887,7 +2084,7 @@
         <button onclick="resetAllStorage()" class="text-slate-500 hover:text-rose-400 underline transition">重置本地勾選與紀錄</button>
         <span>Synchronized with Notebook: 60歲人生規劃</span>
         <span class="text-slate-500">
-          版本 <strong class="text-slate-300">v2.1.0</strong>
+          版本 <strong class="text-slate-300">v2.5.0</strong>
           <span aria-hidden="true">•</span>
           發行日期 <time datetime="2026-12-30">2026-12-30</time>
         </span>
@@ -2109,7 +2306,7 @@
         title: "夫妻同步退休、一次請領 500 萬再投入與情境 A（90坪）自建閉環",
         kpis: [
           { label: "2031 退休金融資產", val: "5,250萬 ~ 5,900萬", sub: "含本人一次請領 300 萬免稅投入" },
-          { label: "2034 情境 A 90坪自建", val: "淨撥付 1,970 萬", sub: "總價 3,320萬扣售金陵路 1,350萬" },
+          { label: "2034 情境 A 90坪自建", val: "淨撥付 {{retirementBuildNetCost}} 萬", sub: "總價 {{retirementBuildGrossCost}}萬扣售金陵路 {{oldHomeSaleProceeds}}萬" },
           { label: "2035 剩餘生息資產", val: "2,965萬 ~ 3,280萬", sub: "含AI補位80–100萬＋康康贊助500萬" }
         ],
         sections: [
@@ -2125,7 +2322,7 @@
             head: "2. 情境 A（90坪電梯透天）自建、售屋閉環與 2032 長照復盤",
             items: [
               "2032 年底完成 6 年（2027–2032）醫療保健專款復盤，微調 2033 後保健預算並評估長照規劃。",
-              "買地後 5–8 年（2031–2034）啟動 A16 90 坪寬敞電梯透天自建（基準 3,320 萬），完工前後出售金陵路透天拿回約 1,350 萬，金融資產淨撥付約 1,970 萬。",
+              "買地後 5–8 年（2031–2034）啟動 A16 90 坪寬敞電梯透天自建（基準 {{retirementBuildGrossCost}} 萬），完工前後出售金陵路透天淨回收約 {{oldHomeSaleProceeds}} 萬，金融資產淨撥付約 {{retirementBuildNetCost}} 萬。",
               "依康康（28–31歲）需求撥付一次性成家／購屋贊助上限 500 萬元（善用夫妻每年 546 萬免稅贈與額度）。"
             ]
           }
@@ -2140,6 +2337,49 @@
     const STORAGE_KEY_CUSTOM = "amdocs_life_os_custom_v1";
     const STORAGE_KEY_LOGS = "amdocs_life_os_logs_v1";
     const STORAGE_KEY_NADAL = "amdocs_life_os_nadal_v1";
+    const FINANCIAL_SETTINGS_KEY = "amdocs_life_os_financial_settings_v1";
+    const DEFAULT_FINANCIAL_SETTINGS = {
+      cashAt2026: 500,
+      annualActiveIncome: 550,
+      annualDividendIncome: 130,
+      annualIncomeTax: 95.3,
+      annualPayrollHealthCost: 6.6,
+      annualSpendWithLoan: 347,
+      annualSpendWithoutLoan: 292,
+      inheritanceNet: 800,
+      annualAcnSale: 150,
+      renovationCost: 250,
+      oldHomeAreaPing: 75,
+      oldHomeAgeYears: 30,
+      oldHomeMortgageBalance: 0,
+      oldHomeSaleProceeds: 1350,
+      landCost: 1800,
+      carCost: 200,
+      retirementCashInflow2031: 574.5,
+      originalLoanPrincipal: 240,
+      loanAnnualRatePercent: 2.4,
+      loanMonthlyPayment: 4.5462,
+      loanMonthsRemaining: 56,
+      carPledgeAmount: 188,
+      retirementAssets2031: 5575,
+      aiAnnualIncome: 80,
+      realReturnPercent: 3.5,
+      retirementSpendLuxury: 274.5,
+      retirementSpendAfter75: 235,
+      retirementSpendAfter85: 205,
+      retirementSpendBasic: 180,
+      buildPayment2032: 650,
+      buildPayment2033: 660,
+      buildPayment2034: 660,
+      sonGift: 500,
+      spouseRetirementPayout: 200,
+      retirementHomeValue: 5120,
+      businessProjectPrice: 22,
+      businessRetainerAnnual: 24,
+      businessBootcampPrice: 18,
+      businessFixedOperatingCost: 5,
+      businessVariableCostPercent: 8
+    };
 
     let completedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY_TASKS) || "{}");
     let customTasksByMonth = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "{}");
@@ -2147,6 +2387,7 @@
     let currentMonth = 1;
     let currentCatFilter = "全部";
     let currentDebtPath = "A";
+    let financialSettings = { ...DEFAULT_FINANCIAL_SETTINGS };
 
     // Retirement Calculator State
     let calcAiIncome = 80;
@@ -2167,6 +2408,215 @@
         box.classList.add("translate-y-4", "opacity-0");
         setTimeout(() => box.classList.add("hidden"), 300);
       }, 2800);
+    }
+
+    function formatFinancialAmount(value) {
+      return Number(value).toLocaleString("en-US", { maximumFractionDigits: 1 });
+    }
+
+    function getRetirementBuildNetCost() {
+      return financialSettings.buildPayment2032
+        + financialSettings.buildPayment2033
+        + financialSettings.buildPayment2034
+        + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds
+        - financialSettings.oldHomeSaleProceeds;
+    }
+
+    function getFinancialDisplayValues() {
+      return {
+        oldHomeAreaPing: formatFinancialAmount(financialSettings.oldHomeAreaPing),
+        oldHomeAgeYears: formatFinancialAmount(financialSettings.oldHomeAgeYears),
+        renovationCost: formatFinancialAmount(financialSettings.renovationCost),
+        oldHomeSaleProceeds: formatFinancialAmount(financialSettings.oldHomeSaleProceeds),
+        retirementHomeValue: formatFinancialAmount(financialSettings.retirementHomeValue),
+        retirementBuildGrossCost: formatFinancialAmount(
+          financialSettings.buildPayment2032
+          + financialSettings.buildPayment2033
+          + financialSettings.buildPayment2034
+          + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds
+        ),
+        retirementBuildNetCost: formatFinancialAmount(getRetirementBuildNetCost())
+      };
+    }
+
+    function renderFinancialCopy() {
+      const values = getFinancialDisplayValues();
+      document.querySelectorAll("[data-financial-value]").forEach(element => {
+        const key = element.dataset.financialValue;
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          element.textContent = values[key];
+        }
+      });
+
+      const mortgageCopy = financialSettings.oldHomeMortgageBalance === 0
+        ? "無房貸"
+        : `房貸餘額約 ${formatFinancialAmount(financialSettings.oldHomeMortgageBalance)} 萬`;
+      document.querySelectorAll("[data-old-home-mortgage-copy]").forEach(element => {
+        element.textContent = mortgageCopy;
+      });
+    }
+
+    function renderFinancialTemplate(text) {
+      const values = getFinancialDisplayValues();
+      return text.replace(/\{\{([a-zA-Z0-9]+)\}\}/g, (match, key) =>
+        Object.prototype.hasOwnProperty.call(values, key) ? values[key] : match
+      );
+    }
+
+    function getAnnualAfterTaxIncome() {
+      return financialSettings.annualActiveIncome
+        + financialSettings.annualDividendIncome
+        - financialSettings.annualIncomeTax
+        - financialSettings.annualPayrollHealthCost;
+    }
+
+    function getLoanSchedule() {
+      const monthlyRate = financialSettings.loanAnnualRatePercent / 1200;
+      let balance = financialSettings.originalLoanPrincipal;
+      const schedule = [{ balance, payment: 0 }];
+
+      for (let month = 1; month <= financialSettings.loanMonthsRemaining; month++) {
+        const due = balance * (1 + monthlyRate);
+        const payment = Math.min(financialSettings.loanMonthlyPayment, due);
+        balance = Math.max(0, due - payment);
+        schedule.push({ balance, payment });
+      }
+
+      return schedule;
+    }
+
+    function getLoanBalanceAtMonth(schedule, month) {
+      const cappedMonth = Math.min(Math.max(0, month), schedule.length - 1);
+      return schedule[cappedMonth].balance;
+    }
+
+    function getLoanPaymentsBetween(schedule, startMonth, endMonth) {
+      return schedule
+        .slice(startMonth + 1, Math.min(endMonth, schedule.length - 1) + 1)
+        .reduce((total, entry) => total + entry.payment, 0);
+    }
+
+    function getRetirementSpend(age, mode) {
+      if (mode === "basic") return financialSettings.retirementSpendBasic;
+      if (mode === "smile" && age >= 85) return financialSettings.retirementSpendAfter85;
+      if (mode === "smile" && age >= 75) return financialSettings.retirementSpendAfter75;
+      return financialSettings.retirementSpendLuxury;
+    }
+
+    function saveFinancialSettings() {
+      try {
+        localStorage.setItem(FINANCIAL_SETTINGS_KEY, JSON.stringify(financialSettings));
+      } catch (error) {
+        const status = document.getElementById("financial-settings-status");
+        if (status) status.textContent = "儲存失敗；請確認瀏覽器允許本機儲存。";
+        showToast("財務設定無法儲存至此瀏覽器");
+        throw error;
+      }
+    }
+
+    function renderFinancialSettingsForm() {
+      document.querySelectorAll("[data-financial-setting]").forEach(input => {
+        const key = input.dataset.financialSetting;
+        input.value = financialSettings[key];
+        input.removeAttribute("aria-invalid");
+      });
+      const incomePreview = document.getElementById("scenario-annual-net-income");
+      if (incomePreview) incomePreview.textContent = `${formatFinancialAmount(getAnnualAfterTaxIncome())} 萬`;
+    }
+
+    function loadFinancialSettings() {
+      let saved;
+      let hasInvalidValue = false;
+      try {
+        saved = localStorage.getItem(FINANCIAL_SETTINGS_KEY);
+      } catch (error) {
+        showToast("無法讀取本機財務設定，將使用畫面預設值");
+      }
+
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Saved financial settings must be an object.");
+          }
+
+          Object.keys(DEFAULT_FINANCIAL_SETTINGS).forEach(key => {
+            if (!Object.prototype.hasOwnProperty.call(parsed, key)) return;
+            const input = document.querySelector(`[data-financial-setting="${key}"]`);
+            const value = parsed[key];
+            if (!input || typeof value !== "number" || !Number.isFinite(value)) {
+              hasInvalidValue = true;
+              return;
+            }
+            input.value = value;
+            if (!input.checkValidity()) {
+              input.value = financialSettings[key];
+              hasInvalidValue = true;
+              return;
+            }
+            financialSettings[key] = value;
+          });
+        } catch (error) {
+          localStorage.removeItem(FINANCIAL_SETTINGS_KEY);
+          showToast("已忽略格式錯誤的財務設定，改用畫面預設值");
+        }
+      }
+
+      calcAiIncome = financialSettings.aiAnnualIncome;
+      calcRealRate = financialSettings.realReturnPercent / 100;
+      renderFinancialSettingsForm();
+      renderFinancialCopy();
+
+      if (hasInvalidValue) {
+        const status = document.getElementById("financial-settings-status");
+        status.textContent = "部分已保存數字不合法，該欄位已恢復預設值。";
+      }
+
+      document.querySelectorAll("[data-financial-setting]").forEach(input => {
+        input.addEventListener("change", () => updateFinancialSetting(input));
+      });
+    }
+
+    function refreshFinancialScenario() {
+      renderFinancialSettingsForm();
+      renderFinancialCopy();
+      setAiIncome(financialSettings.aiAnnualIncome, false);
+      setRealRate(financialSettings.realReturnPercent / 100, false);
+      renderPathSummaryCards();
+      renderCashflowSVG();
+      computeRetirementLongevity();
+      updateBizSimulator();
+    }
+
+    function updateFinancialSetting(input) {
+      const key = input.dataset.financialSetting;
+      const value = input.valueAsNumber;
+      const status = document.getElementById("financial-settings-status");
+
+      if (!input.value || !Number.isFinite(value) || !input.checkValidity()) {
+        input.setAttribute("aria-invalid", "true");
+        status.textContent = "輸入值無效；請依欄位範圍修正後再套用。";
+        return;
+      }
+
+      input.removeAttribute("aria-invalid");
+      financialSettings[key] = value;
+      calcAiIncome = financialSettings.aiAnnualIncome;
+      calcRealRate = financialSettings.realReturnPercent / 100;
+      saveFinancialSettings();
+      refreshFinancialScenario();
+      status.textContent = "已儲存並更新相關試算與圖表。";
+      showToast("財務假設已更新");
+    }
+
+    function resetFinancialSettings() {
+      financialSettings = { ...DEFAULT_FINANCIAL_SETTINGS };
+      calcAiIncome = financialSettings.aiAnnualIncome;
+      calcRealRate = financialSettings.realReturnPercent / 100;
+      localStorage.removeItem(FINANCIAL_SETTINGS_KEY);
+      refreshFinancialScenario();
+      document.getElementById("financial-settings-status").textContent = "已恢復畫面預設數字。";
+      showToast("已恢復目前預設財務數字");
     }
 
     const nadalHabits = [
@@ -2270,126 +2720,217 @@
 
     function renderPathSummaryCards() {
       const container = document.getElementById("path-summary-cards");
+      const years = getCashflowProjection();
       if (currentDebtPath === "A") {
         container.innerHTML = `
           <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
-            <div class="text-xs text-slate-400">2028 年遺產淨額 800 萬分配</div>
-            <div class="text-base font-extrabold text-white mt-1">結清原貸款 140.1 萬 ＋ 淨餘 660 萬購地</div>
-            <div class="text-xs text-pink-300 mt-1">省下剩餘約 4.6 萬利息，2028底質押僅 128 萬</div>
+            <div class="text-xs text-slate-400">2028 年遺產淨額分配</div>
+            <div class="text-base font-extrabold text-white mt-1">貸款結清 ${formatFinancialAmount(getLoanBalanceAtMonth(getLoanSchedule(), 24))} 萬，餘額優先投入購地</div>
+            <div class="text-xs text-pink-300 mt-1">遺產假設 ${formatFinancialAmount(financialSettings.inheritanceNet)} 萬；按實際攤還條件估算結清金額</div>
           </div>
           <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
-            <div class="text-xs text-slate-400">2029 購車後股票質押峰值</div>
-            <div class="text-base font-extrabold text-amber-300 mt-1">峰值基準 328 萬元（成數僅 9.4%）</div>
-            <div class="text-xs text-slate-400 mt-1">以 3,500 萬台股擔保，整戶維持率逾 1,060%</div>
+            <div class="text-xs text-slate-400">年度資金缺口週轉</div>
+            <div class="text-base font-extrabold text-amber-300 mt-1">最大年末質押餘額 ${formatFinancialAmount(Math.max(...years.map(year => year.pledge)))} 萬</div>
+            <div class="text-xs text-slate-400 mt-1">依現金流缺口借入，後續年度有餘額時優先償還</div>
           </div>
           <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
-            <div class="text-xs text-slate-400">負債清零與年底現金結餘</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">2030 年 Q1–Q2 全數還清質押</div>
-            <div class="text-xs text-slate-300 mt-1">2030 年底額外滾存約 244 萬現金結餘</div>
+            <div class="text-xs text-slate-400">2030 年底情境估算</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">剩餘質押 ${formatFinancialAmount(years[3].pledge)} 萬</div>
+            <div class="text-xs text-slate-300 mt-1">現金結餘約 ${formatFinancialAmount(years[3].cash)} 萬</div>
           </div>
         `;
       } else {
         container.innerHTML = `
           <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
-            <div class="text-xs text-slate-400">2028 年遺產淨額 800 萬分配</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">800 萬全數投入 A16 購地（購地零質押）</div>
-            <div class="text-xs text-pink-300 mt-1">續留 2.4% 低利貸款按月攤還至 2031/08 自然到期</div>
+            <div class="text-xs text-slate-400">2028 年遺產與購地</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">遺產淨額 ${formatFinancialAmount(financialSettings.inheritanceNet)} 萬；購地預算 ${formatFinancialAmount(financialSettings.landCost)} 萬</div>
+            <div class="text-xs text-pink-300 mt-1">原貸款依設定利率與月付金額持續攤還</div>
           </div>
           <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
-            <div class="text-xs text-slate-400">2029 購車短期質押周轉</div>
-            <div class="text-base font-extrabold text-amber-300 mt-1">短期周轉僅 188 萬元（成數 5.4%）</div>
-            <div class="text-xs text-slate-400 mt-1">自由儲蓄清償質押後，年底現金約 44 萬</div>
+            <div class="text-xs text-slate-400">2029 購車短期質押週轉</div>
+            <div class="text-base font-extrabold text-amber-300 mt-1">設定週轉上限 ${formatFinancialAmount(financialSettings.carPledgeAmount)} 萬</div>
+            <div class="text-xs text-slate-400 mt-1">購車預算 ${formatFinancialAmount(financialSettings.carCost)} 萬；年底現金約 ${formatFinancialAmount(years[2].cash)} 萬</div>
           </div>
           <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
-            <div class="text-xs text-slate-400">質押清零與利差效益</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">2029 年底即無任何股票質押餘額</div>
-            <div class="text-xs text-slate-300 mt-1">善用 2.4% 低利替代質押，多省約 1.5–2.0 萬利差</div>
+            <div class="text-xs text-slate-400">2031 年底負債與現金</div>
+            <div class="text-base font-extrabold text-emerald-400 mt-1">原貸款餘額 ${formatFinancialAmount(years[4].bankDebt)} 萬</div>
+            <div class="text-xs text-slate-300 mt-1">現金結餘約 ${formatFinancialAmount(years[4].cash)} 萬</div>
           </div>
         `;
       }
     }
 
-    function renderCashflowSVG() {
-      const svg = document.getElementById("cashflow-svg");
+    function getCashflowProjection() {
+      const loanSchedule = getLoanSchedule();
+      const retirementSpend = getRetirementSpend(60, calcSpendMode);
+      const annualIncomeItems = () => [
+        { label: "主動收入", value: financialSettings.annualActiveIncome, color: "#10B981" },
+        { label: "股債配息", value: financialSettings.annualDividendIncome, color: "#06B6D4" }
+      ];
+      const annualExpenseItems = (spendLabel, spend, extraItems = []) => [
+        { label: spendLabel, value: spend, color: "#F43F5E" },
+        { label: "綜所稅", value: financialSettings.annualIncomeTax, color: "#F97316" },
+        { label: "健保等扣款", value: financialSettings.annualPayrollHealthCost, color: "#FB923C" },
+        ...extraItems
+      ];
+      const finishItems = items => items.filter(item => item.value > 0);
       const years = [
         {
+          year: 2027,
           yr: "2027 (56歲)",
-          sub: "金陵路翻修 • 零質押",
-          inflow: 728.1,
-          inflowLabel: "+728.1萬",
-          outflow: 597.0,
-          outflowLabel: "-597萬",
-          assets: 7025,
-          debt: 191
+          sub: "金陵路翻修 • 年度收入",
+          inflowItems: finishItems([
+            ...annualIncomeItems(),
+            { label: "ACN 分批變現", value: financialSettings.annualAcnSale, color: "#4ADE80" }
+          ]),
+          outflowItems: finishItems(annualExpenseItems("家庭常態支出（含貸款月付）", financialSettings.annualSpendWithLoan, [
+            { label: "金陵路翻修", value: financialSettings.renovationCost, color: "#EC4899" }
+          ])),
+          bankDebt: getLoanBalanceAtMonth(loanSchedule, 12)
         },
         {
+          year: 2028,
           yr: "2028 (57歲)",
-          sub: currentDebtPath === "A" ? "遺產800萬 • 結清貸款 • 購地" : "遺產800萬 • 購地零質押",
-          inflow: 1528.1,
-          inflowLabel: "+1,528.1萬",
-          outflow: currentDebtPath === "A" ? 2287.1 : 2147.0,
-          outflowLabel: currentDebtPath === "A" ? "-2,287萬" : "-2,147萬",
-          assets: 7500,
-          debt: currentDebtPath === "A" ? 128 : 140,
-          financingInflow: currentDebtPath === "A" ? 128 : 0
+          sub: currentDebtPath === "A" ? "遺產 • 貸款結清 • 購地" : "遺產 • 購地 • 貸款續還",
+          inflowItems: finishItems([
+            ...annualIncomeItems(),
+            { label: "ACN 分批變現", value: financialSettings.annualAcnSale, color: "#4ADE80" },
+            { label: "遺產淨變現", value: financialSettings.inheritanceNet, color: "#8B5CF6" }
+          ]),
+          outflowItems: finishItems(annualExpenseItems("家庭常態支出（含貸款月付）", financialSettings.annualSpendWithLoan, [
+            { label: "A16 購地", value: financialSettings.landCost, color: "#E11D48" },
+            ...(currentDebtPath === "A"
+              ? [{ label: "銀行貸款提前結清", value: getLoanBalanceAtMonth(loanSchedule, 24), color: "#D946EF" }]
+              : [])
+          ])),
+          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 24)
         },
         {
+          year: 2029,
           yr: "2029 (58歲)",
-          sub: currentDebtPath === "A" ? "購車200萬 • 峰值328萬→42萬" : "購車200萬 • 年底質押清零",
-          inflow: 578.1,
-          inflowLabel: "+578.1萬",
-          outflow: currentDebtPath === "A" ? 492.0 : 546.6,
-          outflowLabel: currentDebtPath === "A" ? "-492萬" : "-546.6萬",
-          assets: 7775,
-          debt: currentDebtPath === "A" ? 42 : 89,
-          financingInflow: currentDebtPath === "B" ? 188 : 0,
-          financingOutflow: currentDebtPath === "A" ? 86.1 : 188
+          sub: currentDebtPath === "A" ? "購車 • 優先償還質押" : "購車 • 短期質押週轉",
+          inflowItems: finishItems(annualIncomeItems()),
+          outflowItems: finishItems(annualExpenseItems("家庭常態支出（不含貸款）", financialSettings.annualSpendWithoutLoan, [
+            { label: "購車", value: financialSettings.carCost, color: "#EC4899" },
+            ...(currentDebtPath === "B"
+              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 24, 36), color: "#A855F7" }]
+              : [])
+          ])),
+          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 36)
         },
         {
+          year: 2030,
           yr: "2030 (59歲)",
-          sub: currentDebtPath === "A" ? "Q1–Q2質押清零 • 結餘244萬" : "質押0 • 原貸款剩36萬",
-          inflow: 578.1,
-          inflowLabel: "+578.1萬",
-          outflow: currentDebtPath === "A" ? 292.0 : 346.6,
-          outflowLabel: currentDebtPath === "A" ? "-292萬" : "-346.6萬",
-          assets: 8265,
-          debt: currentDebtPath === "A" ? 0 : 36,
-          financingOutflow: currentDebtPath === "A" ? 42 : 0
+          sub: currentDebtPath === "A" ? "持續償還質押" : "原貸款按月攤還",
+          inflowItems: finishItems(annualIncomeItems()),
+          outflowItems: finishItems(annualExpenseItems("家庭常態支出（不含貸款）", financialSettings.annualSpendWithoutLoan, [
+            ...(currentDebtPath === "B"
+              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 36, 48), color: "#A855F7" }]
+              : [])
+          ])),
+          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 48)
         },
         {
+          year: 2031,
           yr: "2031 (60歲退休)",
-          sub: "同步退休 • 一次領300萬投入",
-          inflow: 574.5,
-          inflowLabel: "+574.5萬",
-          outflow: currentDebtPath === "A" ? 274.5 : 309.9,
-          outflowLabel: currentDebtPath === "A" ? "-274.5萬" : "-309.9萬",
-          assets: 8575,
-          debt: 0
+          sub: "退休年度 • 估算現金流入",
+          inflowItems: finishItems([
+            { label: "退休年度現金流入", value: financialSettings.retirementCashInflow2031, color: "#2DD4BF" }
+          ]),
+          outflowItems: finishItems([
+            { label: "退休生活支出", value: retirementSpend, color: "#F43F5E" },
+            ...(currentDebtPath === "B"
+              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 48, 56), color: "#A855F7" }]
+              : [])
+          ]),
+          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 56)
         }
       ];
+      const baselineAssets = [7025, 7500, 7775, 8265, 8575];
+      const baselineCash = currentDebtPath === "A"
+        ? [631.1, 0, 0, 244.3, 544.3]
+        : [631.1, 12.2, 43.7, 275.2, 539.8];
+      let cash = financialSettings.cashAt2026;
+      let pledge = 0;
 
-      let cashBalance = 500;
-      years.forEach((year) => {
-        cashBalance += year.inflow - year.outflow
-          + (year.financingInflow || 0)
-          - (year.financingOutflow || 0);
-        year.cash = cashBalance;
+      years.forEach((year, index) => {
+        year.inflow = year.inflowItems.reduce((total, item) => total + item.value, 0);
+        year.outflow = year.outflowItems.reduce((total, item) => total + item.value, 0);
+        cash += year.inflow - year.outflow;
+
+        if (currentDebtPath === "A") {
+          if (cash < 0) {
+            year.financingInflow = -cash;
+            pledge += -cash;
+            cash = 0;
+          } else if (pledge > 0) {
+            year.financingOutflow = Math.min(pledge, cash);
+            pledge -= year.financingOutflow;
+            cash -= year.financingOutflow;
+          }
+        } else if (year.year === 2029) {
+          year.financingInflow = Math.min(financialSettings.carPledgeAmount, financialSettings.carCost);
+          cash += year.financingInflow;
+          pledge += year.financingInflow;
+          year.financingOutflow = Math.min(pledge, Math.max(0, cash));
+          pledge -= year.financingOutflow;
+          cash -= year.financingOutflow;
+        } else if (pledge > 0 && cash > 0) {
+          year.financingOutflow = Math.min(pledge, cash);
+          pledge -= year.financingOutflow;
+          cash -= year.financingOutflow;
+        }
+
+        year.cash = cash;
+        year.pledge = pledge;
+        year.debt = year.bankDebt + pledge;
+        year.assets = Math.round(baselineAssets[index] + cash - baselineCash[index]);
+        year.inflowLabel = `+${formatFinancialAmount(year.inflow)}萬`;
+        year.outflowLabel = `-${formatFinancialAmount(year.outflow)}萬`;
       });
+
+      return years;
+    }
+
+    function renderCashflowSVG() {
+      const svg = document.getElementById("cashflow-svg");
+      const years = getCashflowProjection();
 
       const colCenters = [110, 300, 490, 680, 865];
       const baselineY = 235;
       const mapAssetY = (val) => 98 - ((val - 6500) / 2300) * 60;
-      const mapMidY = (val) => 235 - (Math.min(val, 700) / 700) * 90;
-      const mapInH = (val) => Math.max(18, (val / 1600) * 105);
-      const mapOutH = (val) => Math.max(18, (val / 2350) * 115);
+      const mapMidY = (val) => 235 - (Math.max(-200, Math.min(val, 700)) / 700) * 90;
+      const maxInflow = Math.max(1600, ...years.map(year => year.inflow));
+      const maxOutflow = Math.max(2350, ...years.map(year => year.outflow));
+      const mapInH = val => val > 0 ? Math.max(18, (val / maxInflow) * 105) : 0;
+      const mapOutH = val => val > 0 ? Math.max(18, (val / maxOutflow) * 115) : 0;
+      const renderStack = (items, x, width, total, totalHeight, direction) => {
+        let offset = 0;
+        return items.map(item => {
+          const height = totalHeight * item.value / total;
+          const y = direction === "up"
+            ? baselineY - offset - height
+            : baselineY + offset;
+          offset += height;
+          const amountLabel = height >= 16
+            ? `<text x="${x + width / 2}" y="${y + height / 2 + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">${formatFinancialAmount(item.value)}</text>`
+            : "";
+          return `
+            <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="1" fill="${item.color}" opacity="0.92" stroke="#0A0D18" stroke-width="0.6">
+              <title>${item.label}: ${formatFinancialAmount(item.value)} 萬元</title>
+            </rect>
+            ${amountLabel}
+          `;
+        }).join("");
+      };
 
       let gridHtml = "";
       years.forEach((d, idx) => {
         const x = colCenters[idx];
         gridHtml += `
-          <rect x="${x - 82}" y="12" width="164" height="366" rx="14" fill="#111627" stroke="rgba(255,255,255,0.06)" />
-          <text x="${x}" y="352" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800">${d.yr}</text>
-          <text x="${x}" y="369" text-anchor="middle" fill="#94A3B8" font-size="10">${d.sub}</text>
+          <rect x="${x - 82}" y="12" width="164" height="562" rx="14" fill="#111627" stroke="rgba(255,255,255,0.06)" />
+          <text x="${x}" y="392" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800">${d.yr}</text>
+          <text x="${x}" y="411" text-anchor="middle" fill="#94A3B8" font-size="10">${d.sub}</text>
         `;
       });
 
@@ -2401,9 +2942,9 @@
         const outH = mapOutH(d.outflow);
 
         gridHtml += `
-          <rect x="${x - 42}" y="${baselineY - inH}" width="36" height="${inH}" rx="6" fill="#10B981" opacity="0.88" />
+          ${renderStack(d.inflowItems, x - 42, 36, d.inflow, inH, "up")}
           <text x="${x - 24}" y="${baselineY - inH - 6}" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700">${d.inflowLabel}</text>
-          <rect x="${x + 6}" y="${baselineY}" width="36" height="${outH}" rx="6" fill="#F43F5E" opacity="0.88" />
+          ${renderStack(d.outflowItems, x + 6, 36, d.outflow, outH, "down")}
           <text x="${x + 24}" y="${baselineY + outH + 13}" text-anchor="middle" fill="#FDA4AF" font-size="10" font-weight="700">${d.outflowLabel}</text>
         `;
       });
@@ -2427,12 +2968,57 @@
         gridHtml += `
           <circle cx="${x}" cy="${ay}" r="5" fill="#818CF8" stroke="#0A0D18" stroke-width="2" />
           <rect x="${x - 36}" y="${ay - 24}" width="72" height="17" rx="5" fill="#312E81" stroke="#818CF8" stroke-width="0.8" />
-          <text x="${x}" y="${ay - 12}" text-anchor="middle" fill="#E0E7FF" font-size="10" font-weight="800">${d.assets.toLocaleString()}萬</text>
+          <text x="${x}" y="${ay - 12}" text-anchor="middle" fill="#E0E7FF" font-size="10" font-weight="800">${formatFinancialAmount(d.assets)}萬</text>
           <circle cx="${x}" cy="${cy}" r="4.5" fill="#38BDF8" stroke="#0A0D18" stroke-width="1.5" />
-          <text x="${x - 34}" y="${cy - 8}" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="700">現金${Math.round(d.cash)}萬</text>
+          <text x="${x - 34}" y="${cy - 8}" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="700">現金${formatFinancialAmount(d.cash)}萬</text>
           <circle cx="${x}" cy="${dy}" r="4.5" fill="#FBBF24" stroke="#0A0D18" stroke-width="1.5" />
-          <text x="${x + 36}" y="${dy - 8}" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">${d.debt === 0 ? "無負債0萬" : "負債" + d.debt + "萬"}</text>
+          <text x="${x + 36}" y="${dy - 8}" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">${d.debt < 0.05 ? "無負債0萬" : "負債" + formatFinancialAmount(d.debt) + "萬"}</text>
         `;
+      });
+
+      const compactLabels = {
+        "主動收入": "主動收入",
+        "股債配息": "股債配息",
+        "ACN 分批變現": "ACN 變現",
+        "遺產淨變現": "遺產淨額",
+        "退休年度現金流入": "退休流入",
+        "家庭常態支出（含貸款月付）": "常態支出（含貸款）",
+        "家庭常態支出（不含貸款）": "常態支出",
+        "綜所稅": "綜所稅",
+        "健保等扣款": "健保等",
+        "金陵路翻修": "翻修",
+        "A16 購地": "A16 購地",
+        "銀行貸款提前結清": "貸款結清",
+        "購車": "購車",
+        "銀行貸款月付": "貸款月付",
+        "退休生活支出": "退休支出"
+      };
+      const renderDetailRow = (item, x, y, sign) => `
+        <rect x="${x - 70}" y="${y - 6}" width="6" height="6" rx="1" fill="${item.color}" />
+        <text x="${x - 60}" y="${y}" fill="#CBD5E1" font-size="9">${compactLabels[item.label] || item.label}</text>
+        <text x="${x + 70}" y="${y}" text-anchor="end" fill="#F8FAFC" font-size="9" font-weight="700">${sign}${formatFinancialAmount(item.value)}</text>
+      `;
+      years.forEach((d, idx) => {
+        const x = colCenters[idx];
+        let y = 430;
+        gridHtml += `<text x="${x - 70}" y="${y}" fill="#6EE7B7" font-size="9" font-weight="800">收入細項</text>`;
+        y += 12;
+        d.inflowItems.forEach(item => {
+          gridHtml += renderDetailRow(item, x, y, "+");
+          y += 11;
+        });
+        y += 3;
+        gridHtml += `<text x="${x - 70}" y="${y}" fill="#FDA4AF" font-size="9" font-weight="800">支出細項</text>`;
+        y += 12;
+        d.outflowItems.forEach(item => {
+          gridHtml += renderDetailRow(item, x, y, "-");
+          y += 11;
+        });
+        if (d.financingInflow || d.financingOutflow) {
+          y += 2;
+          const fundingText = `週轉 +${formatFinancialAmount(d.financingInflow || 0)}／還款 -${formatFinancialAmount(d.financingOutflow || 0)}`;
+          gridHtml += `<text x="${x - 70}" y="${y}" fill="#94A3B8" font-size="8">${fundingText}萬</text>`;
+        }
       });
 
       svg.innerHTML = gridHtml;
@@ -2441,8 +3027,9 @@
     // =========================================================================
     // 4. MODULE 2C: RETIREMENT LONGEVITY CALCULATOR (2031–2081)
     // =========================================================================
-    function setAiIncome(val) {
+    function setAiIncome(val, persist = true) {
       calcAiIncome = val;
+      financialSettings.aiAnnualIncome = val;
       document.getElementById("calc-ai-label").textContent = `${val} 萬 / 年`;
       document.querySelectorAll(".ai-btn").forEach(btn => {
         if (Number(btn.dataset.val) === val) {
@@ -2451,13 +3038,19 @@
           btn.className = "ai-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-pink-500 transition";
         }
       });
+      if (persist) {
+        renderFinancialSettingsForm();
+        saveFinancialSettings();
+      }
       computeRetirementLongevity();
+      updateBizSimulator();
     }
 
-    function setRealRate(rate) {
+    function setRealRate(rate, persist = true) {
       calcRealRate = rate;
       const labels = { 0.025: "2.5% 保守", 0.035: "3.5% 基準", 0.045: "4.5% 樂觀" };
-      document.getElementById("calc-rate-label").textContent = labels[rate];
+      document.getElementById("calc-rate-label").textContent = labels[rate] || `${(rate * 100).toFixed(1)}% 自訂`;
+      financialSettings.realReturnPercent = rate * 100;
       document.querySelectorAll(".rate-btn").forEach(btn => {
         if (Number(btn.dataset.val) === rate) {
           btn.className = "rate-btn py-2.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-600/30 text-emerald-200 transition";
@@ -2465,7 +3058,12 @@
           btn.className = "rate-btn py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 hover:border-emerald-500 transition";
         }
       });
+      if (persist) {
+        renderFinancialSettingsForm();
+        saveFinancialSettings();
+      }
       computeRetirementLongevity();
+      updateBizSimulator();
     }
 
     function setSpendMode(mode) {
@@ -2479,30 +3077,30 @@
         }
       });
       computeRetirementLongevity();
+      renderPathSummaryCards();
+      renderCashflowSVG();
+      updateBizSimulator();
     }
 
     function calculateRetirementProjection(aiIncome, realRate, spendMode) {
-      let balance = 5575;
+      let balance = financialSettings.retirementAssets2031;
       let assetAt65 = 0;
       let depletedAge = null;
 
       for (let age = 60; age <= 110; age++) {
-        let spend = 274.5;
-        if (spendMode === "smile") {
-          if (age >= 85) spend = 205.0;
-          else if (age >= 75) spend = 235.0;
-          else spend = 274.5;
-        } else if (spendMode === "basic") {
-          spend = 180.0;
-        }
+        const spend = getRetirementSpend(age, spendMode);
 
         const aiIn = (age >= 60 && age <= 69) ? aiIncome : 0;
         let capOut = 0;
         let pensionIn = 0;
-        if (age === 61) capOut = 650;
-        if (age === 62) capOut = 660 + 500;
-        if (age === 63) capOut = 660;
-        if (age === 64) pensionIn = 200;
+        if (age === 61) capOut = financialSettings.buildPayment2032;
+        if (age === 62) capOut = financialSettings.buildPayment2033 + financialSettings.sonGift;
+        if (age === 63) {
+          capOut = financialSettings.buildPayment2034
+            + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds
+            - financialSettings.oldHomeSaleProceeds;
+        }
+        if (age === 64) pensionIn = financialSettings.spouseRetirementPayout;
 
         balance = balance * (1 + realRate) + aiIn + pensionIn - spend - capOut;
 
@@ -2523,7 +3121,7 @@
       const { assetAt65, depletedAge, balanceAt110 } = projection;
 
       document.getElementById("res-asset-2035").textContent = `約 ${assetAt65.toLocaleString()} 萬元`;
-      document.getElementById("res-networth-2035").textContent = `逾 ${(assetAt65 + 5120).toLocaleString()} 萬元`;
+      document.getElementById("res-networth-2035").textContent = `逾 ${(assetAt65 + financialSettings.retirementHomeValue).toLocaleString()} 萬元`;
 
       const yearsEl = document.getElementById("res-years");
       const ageEl = document.getElementById("res-age");
@@ -2573,18 +3171,23 @@
       const bootcamps = Number(document.getElementById("sim-bootcamps").value);
       const passive = Number(document.getElementById("sim-passive").value);
 
-      const revProjects = projects * 22;
-      const revRetainers = retainers * 24;
-      const revBootcamps = bootcamps * 18;
+      const revProjects = projects * financialSettings.businessProjectPrice;
+      const revRetainers = retainers * financialSettings.businessRetainerAnnual;
+      const revBootcamps = bootcamps * financialSettings.businessBootcampPrice;
       const revPassive = passive;
 
+      document.querySelector('label[for="sim-projects"]').textContent = `1. 企業 AI 治理建置案（基準 ${formatFinancialAmount(financialSettings.businessProjectPrice)} 萬/案 • 均攤 2.5 hr/週）`;
+      document.querySelector('label[for="sim-retainers"]').textContent = `2. AI 治理與 SLA 維運月約客戶（${formatFinancialAmount(financialSettings.businessRetainerAnnual / 12)} 萬/月＝${formatFinancialAmount(financialSettings.businessRetainerAnnual)} 萬/年 • 1.5 hr/週）`;
+      document.querySelector('label[for="sim-bootcamps"]').textContent = `3. 外商跨國溝通 AI 實戰營（基準 ${formatFinancialAmount(financialSettings.businessBootcampPrice)} 萬/梯 • 均攤 1.5 hr/週）`;
       document.getElementById("sim-projects-val").textContent = `${projects} 案 / 年（${revProjects} 萬）`;
       document.getElementById("sim-retainers-val").textContent = `${retainers} 家客戶（${revRetainers} 萬）`;
       document.getElementById("sim-bootcamps-val").textContent = `${bootcamps} 梯 / 年（${revBootcamps} 萬）`;
       document.getElementById("sim-passive-val").textContent = `${revPassive} 萬 / 年`;
 
       const gross = revProjects + revRetainers + revBootcamps + revPassive;
-      const estimatedOperatingCosts = gross > 0 ? (5 + gross * 0.08) : 0;
+      const estimatedOperatingCosts = gross > 0
+        ? financialSettings.businessFixedOperatingCost + gross * financialSettings.businessVariableCostPercent / 100
+        : 0;
       const operatingNetBeforeTax = Math.max(0, gross - estimatedOperatingCosts);
       const weeklyHours = gross === 0
         ? 0
@@ -2620,13 +3223,13 @@
 
       const longTitle = document.getElementById("biz-longevity");
       const longDesc = document.getElementById("biz-longevity-desc");
-      const projection = calculateRetirementProjection(operatingNetBeforeTax, 0.035, "smile");
+      const projection = calculateRetirementProjection(operatingNetBeforeTax, calcRealRate, calcSpendMode);
       if (projection.depletedAge === null) {
         longTitle.textContent = "依退休模型推估：資產可支撐超過 110 歲";
-        longDesc.textContent = `同一退休模型採每年 ${operatingNetBeforeTax.toFixed(1)} 萬元公司營運淨額（未扣所得稅）、3.5% 實質報酬及微笑曲線支出；110 歲仍約有 ${Math.round(projection.balanceAt110).toLocaleString()} 萬元流動資產。`;
+        longDesc.textContent = `同一退休模型採每年 ${operatingNetBeforeTax.toFixed(1)} 萬元公司營運淨額（未扣所得稅）、${(calcRealRate * 100).toFixed(1)}% 實質報酬及目前支出模式；110 歲仍約有 ${Math.round(projection.balanceAt110).toLocaleString()} 萬元流動資產。`;
       } else {
         longTitle.textContent = `依退休模型推估：流動資產約支撐至 ${projection.depletedAge} 歲`;
-        longDesc.textContent = `同一退休模型採每年 ${operatingNetBeforeTax.toFixed(1)} 萬元公司營運淨額（未扣所得稅）、3.5% 實質報酬及微笑曲線支出；不含自住房產價值。`;
+        longDesc.textContent = `同一退休模型採每年 ${operatingNetBeforeTax.toFixed(1)} 萬元公司營運淨額（未扣所得稅）、${(calcRealRate * 100).toFixed(1)}% 實質報酬及目前支出模式；不含自住房產價值。`;
       }
     }
 
@@ -2666,24 +3269,24 @@
       const container = document.getElementById("view-year-multi");
       container.innerHTML = `
         <div class="pb-6 border-b border-white/10">
-          <span class="px-3 py-1 rounded-full text-xs font-bold amdocs-gradient-bg text-white">${data.badge}</span>
-          <h3 class="text-xl sm:text-2xl font-black text-white mt-3">${data.title}</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold amdocs-gradient-bg text-white">${renderFinancialTemplate(data.badge)}</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white mt-3">${renderFinancialTemplate(data.title)}</h3>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
           ${data.kpis.map(k => `
             <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
-              <div class="text-xs text-slate-400">${k.label}</div>
-              <div class="text-xl font-black text-white mt-1">${k.val}</div>
-              <div class="text-xs text-pink-300 mt-1">${k.sub}</div>
+              <div class="text-xs text-slate-400">${renderFinancialTemplate(k.label)}</div>
+              <div class="text-xl font-black text-white mt-1">${renderFinancialTemplate(k.val)}</div>
+              <div class="text-xs text-pink-300 mt-1">${renderFinancialTemplate(k.sub)}</div>
             </div>
           `).join("")}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           ${data.sections.map(sec => `
             <div class="p-5 rounded-2xl bg-[#111627] border border-white/10">
-              <h4 class="font-extrabold text-amber-300 text-sm mb-3">${sec.head}</h4>
+              <h4 class="font-extrabold text-amber-300 text-sm mb-3">${renderFinancialTemplate(sec.head)}</h4>
               <ul class="space-y-2.5 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
-                ${sec.items.map(item => `<li>${item}</li>`).join("")}
+                ${sec.items.map(item => `<li>${renderFinancialTemplate(item)}</li>`).join("")}
               </ul>
             </div>
           `).join("")}
@@ -2918,6 +3521,9 @@ ${doneList}
 
     // Initialize Application on Load
     window.addEventListener("DOMContentLoaded", () => {
+      loadFinancialSettings();
+      setAiIncome(calcAiIncome, false);
+      setRealRate(calcRealRate, false);
       setDebtPath("A");
       computeRetirementLongevity();
       updateBizSimulator();
