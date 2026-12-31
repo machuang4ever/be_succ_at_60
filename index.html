@@ -272,8 +272,11 @@
       background: rgba(255, 255, 255, 0.06);
       border-color: rgba(244, 114, 182, 0.35);
     }
-    /* Back-to-top Floating Button */
+    /* Back-to-top Floating Button (stacked cleanly above What-If FAB) */
     #back-to-top-btn {
+      right: 20px;
+      bottom: 80px;
+      z-index: 45;
       opacity: 0;
       pointer-events: none;
       transform: translateY(12px) scale(0.92);
@@ -281,7 +284,8 @@
     }
     @media (max-width: 1023px) {
       #back-to-top-btn {
-        bottom: calc(74px + env(safe-area-inset-bottom));
+        right: 14px;
+        bottom: calc(126px + env(safe-area-inset-bottom));
       }
     }
     #back-to-top-btn.is-visible {
@@ -469,6 +473,60 @@
       footer [class*="justify-between"] {
         text-align: center;
       }
+    }
+
+    /* Path Choice Builder Controls */
+    .path-choice-card {
+      background: #0A0D18;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .path-choice-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #171E36;
+      color: #CBD5E1;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .path-choice-btn:hover {
+      border-color: rgba(244, 114, 182, 0.55);
+      color: #FFFFFF;
+    }
+    .path-choice-btn.is-active {
+      background: var(--amdocs-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -6px rgba(230, 0, 126, 0.65);
+    }
+    .path-choice-btn.is-active-soft {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #E0F2FE;
+    }
+    .path-choice-select {
+      background: #171E36;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      outline: none;
+    }
+    .path-choice-select:focus {
+      border-color: #EC4899;
+    }
+    .path-choice-select:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* What-If Scenario Chatbot FAB & Drawer */
@@ -800,7 +858,7 @@
   </div>
 
   <!-- Floating Back-to-Top Button with Circular Scroll Progress Ring -->
-  <button id="back-to-top-btn" type="button" onclick="navigateToSection('#top', event)" aria-label="回到頂部" class="fixed right-4 bottom-[76px] lg:right-6 lg:bottom-6 z-30 w-11 h-11 rounded-full bg-[#111627]/90 backdrop-blur-md border border-white/15 hover:border-pink-500/60 shadow-xl flex items-center justify-center text-slate-200 hover:text-white">
+  <button id="back-to-top-btn" type="button" onclick="navigateToSection('#top', event)" aria-label="回到頂部" class="fixed w-11 h-11 rounded-full bg-[#111627]/90 backdrop-blur-md border border-white/15 hover:border-pink-500/60 shadow-xl flex items-center justify-center text-slate-200 hover:text-white">
     <svg class="absolute inset-0 w-11 h-11 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
       <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
       <circle id="btt-progress-circle" cx="22" cy="22" r="19" fill="none" stroke="url(#amdocsLogoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38" />
@@ -1006,34 +1064,6 @@
           </p>
         </div>
       </div>
-
-      <!-- Nadal Happiness North Star & Customized Action Matrix -->
-      <div id="nadal-guardrails" data-nav-anchor class="mt-12 bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-wider uppercase mb-2">
-                <span>HAPPINESS NORTH STAR // 納達爾「健康野心」心法實踐</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-black text-white">
-                「真正的榮耀是快樂，而非贏得冠軍」— 你的四大客製化快樂行動護欄
-              </h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-3xl">
-                專為 55→60 歲高資產 Service Lead 設計：把重心從職場 KPI 與數字焦慮，平順切換為<strong>可控的節奏、純粹的過程與深度陪伴</strong>。可勾選已落地執行的快樂護欄：
-              </p>
-            </div>
-            <div class="px-4 py-2.5 rounded-2xl bg-[#171E36] border border-white/10 text-xs shrink-0">
-              <span class="text-slate-400">快樂護欄啟動進度：</span>
-              <strong id="nadal-progress-text" class="ml-1 text-amber-300 font-mono text-sm">0 / 4</strong>
-            </div>
-          </div>
-
-          <div id="nadal-habits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-            <!-- Populated dynamically by renderNadalHabits() -->
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1158,27 +1188,179 @@
         </div>
       </div>
 
-      <!-- Part B: Interactive Path A vs Path B Switcher & 2027–2031 Visual SVG Chart -->
+      <!-- Part B: Interactive Path Choice Builder & 2027–2031 Visual SVG Chart -->
       <div id="cashflow-simulator" data-nav-anchor class="bg-[#111627] rounded-3xl p-6 sm:p-8 border border-white/10 mb-12">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider amdocs-gradient-bg text-white">Interactive 5-Year Trajectory</span>
-              <h3 class="text-xl sm:text-2xl font-black text-white">2027–2031 未來五年現金流、總資產與負債清零圖</h3>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider amdocs-gradient-bg text-white">Interactive Path Builder</span>
+              <h3 class="text-xl sm:text-2xl font-black text-white">人生路徑選擇題組合器與 2027–2031 財務模擬</h3>
             </div>
             <p class="mt-1 text-xs sm:text-sm text-slate-400">
-              切換比較兩種債務調度路徑；流入、支出與貸款依「數字設定」頁的假設即時重算。
+              自由勾選 A16 購地自建、金陵路售屋／裝修、退休年度與生活水準等條件，即時重算五年現金流、負債與長期退休保障。
             </p>
           </div>
 
-          <!-- Path Switcher Toggle -->
-          <div class="inline-flex p-1.5 rounded-2xl bg-[#0A0D18] border border-white/15 shrink-0">
-            <button id="btn-path-a" onclick="setDebtPath('A')" class="px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg">
-              路徑 A：基準方案（2028結清貸款）
-            </button>
-            <button id="btn-path-b" onclick="setDebtPath('B')" class="px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white">
-              路徑 B：利差優化（續留<span data-financial-value="loanAnnualRatePercent">2.4</span>%貸款）
-            </button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="applyPathPreset('baseline')" class="px-3 py-2 rounded-xl bg-[#0A0D18] hover:bg-[#171E36] border border-white/15 text-xs font-bold text-slate-200 transition">🎯 預設藍圖</button>
+            <button type="button" onclick="applyPathPreset('noA16')" class="px-3 py-2 rounded-xl bg-[#0A0D18] hover:bg-[#171E36] border border-emerald-500/35 text-xs font-bold text-emerald-300 transition">📈 不買A16續住</button>
+            <button type="button" onclick="applyPathPreset('earlyRetire')" class="px-3 py-2 rounded-xl bg-[#0A0D18] hover:bg-[#171E36] border border-amber-500/35 text-xs font-bold text-amber-300 transition">🌅 提前1年退休</button>
+            <button type="button" onclick="resetPathChoices()" class="px-3 py-2 rounded-xl bg-[#171E36] hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-300 transition">↺ 重置</button>
+          </div>
+        </div>
+
+        <!-- Choice-Based Path Builder Grid -->
+        <div id="path-choice-builder" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 my-6">
+          <!-- Q1: A16 Buy or Not + Year -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-pink-300">1. 是否買 A16？</span>
+              <span class="text-[10.5px] font-mono text-slate-400">地 <span data-financial-value="landCost">1,800</span>萬</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-choice-group="buyA16" data-choice-val="buy_build" onclick="updatePathChoice('buyA16', 'buy_build')" class="path-choice-btn is-active">買地＋自建</button>
+              <button type="button" data-choice-group="buyA16" data-choice-val="buy_hold" onclick="updatePathChoice('buyA16', 'buy_hold')" class="path-choice-btn">買地不自建</button>
+              <button type="button" data-choice-group="buyA16" data-choice-val="no" onclick="updatePathChoice('buyA16', 'no')" class="path-choice-btn">不買 A16</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+              <label for="choice-a16-year" class="text-[11px] text-slate-400">哪一年買地？</label>
+              <select id="choice-a16-year" onchange="updatePathChoice('a16BuyYear', Number(this.value))" class="path-choice-select">
+                <option value="2027">2027 年</option>
+                <option value="2028" selected>2028 年（預設）</option>
+                <option value="2029">2029 年</option>
+                <option value="2030">2030 年</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Q2: Sell Old Home or Not + Year -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-300">2. 是否賣金陵路的房？</span>
+              <span class="text-[10.5px] font-mono text-slate-400">估 <span data-financial-value="oldHomeSaleProceeds">1,350</span>萬</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-choice-group="sellOldHome" data-choice-val="sell" onclick="updatePathChoice('sellOldHome', 'sell')" class="path-choice-btn is-active">賣出金陵路</button>
+              <button type="button" data-choice-group="sellOldHome" data-choice-val="keep" onclick="updatePathChoice('sellOldHome', 'keep')" class="path-choice-btn">保留不賣</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+              <label for="choice-sell-year" class="text-[11px] text-slate-400">哪一年賣房？</label>
+              <select id="choice-sell-year" onchange="updatePathChoice('oldHomeSellYear', Number(this.value))" class="path-choice-select">
+                <option value="2028">2028 年</option>
+                <option value="2029">2029 年</option>
+                <option value="2030">2030 年</option>
+                <option value="2031">2031 年</option>
+                <option value="2034" selected>2034 年（預設）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Q3: Renovation Year -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-sky-300">3. 金陵路裝修年度</span>
+              <span class="text-[10.5px] font-mono text-slate-400">預算 <span data-financial-value="renovationCost">250</span>萬</span>
+            </div>
+            <p id="choice-renovate-hint" class="text-[11px] text-slate-400 leading-snug">不賣或延後賣出時，選擇翻修年度或不裝修：</p>
+            <div class="flex items-center justify-between gap-2 pt-1 mt-auto border-t border-white/5">
+              <label for="choice-renovate-year" class="text-[11px] text-slate-400">裝修時點</label>
+              <select id="choice-renovate-year" onchange="updatePathChoice('renovateYear', this.value)" class="path-choice-select">
+                <option value="2027" selected>2027 年裝修（預設）</option>
+                <option value="2028">2028 年裝修</option>
+                <option value="2029">2029 年裝修</option>
+                <option value="2030">2030 年裝修</option>
+                <option value="none">不裝修（省 250 萬）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Q4: Retirement Year -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-emerald-300">4. 退休年度</span>
+              <span id="choice-retire-age-badge" class="text-[10.5px] font-mono text-emerald-300">滿 60 歲</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-choice-group="retireYear" data-choice-val="2029" onclick="updatePathChoice('retireYear', 2029)" class="path-choice-btn">2029 (58)</button>
+              <button type="button" data-choice-group="retireYear" data-choice-val="2030" onclick="updatePathChoice('retireYear', 2030)" class="path-choice-btn">2030 (59)</button>
+              <button type="button" data-choice-group="retireYear" data-choice-val="2031" onclick="updatePathChoice('retireYear', 2031)" class="path-choice-btn is-active">2031 (60)</button>
+              <button type="button" data-choice-group="retireYear" data-choice-val="2032" onclick="updatePathChoice('retireYear', 2032)" class="path-choice-btn">2032 (61)</button>
+              <button type="button" data-choice-group="retireYear" data-choice-val="2033" onclick="updatePathChoice('retireYear', 2033)" class="path-choice-btn">2033 (62)</button>
+            </div>
+          </div>
+
+          <!-- Q5: Retirement Living Standard (High/Medium/Low) -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-violet-300">5. 退休生活水準</span>
+              <span class="text-[10.5px] text-slate-400">連動下方模擬器</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-choice-group="spendMode" data-choice-val="luxury" onclick="updatePathChoice('spendMode', 'luxury')" class="path-choice-btn">高（豪華）</button>
+              <button type="button" data-choice-group="spendMode" data-choice-val="smile" onclick="updatePathChoice('spendMode', 'smile')" class="path-choice-btn is-active">中（微笑）</button>
+              <button type="button" data-choice-group="spendMode" data-choice-val="basic" onclick="updatePathChoice('spendMode', 'basic')" class="path-choice-btn">低（簡約）</button>
+            </div>
+            <div id="choice-spend-desc" class="text-[10.5px] text-slate-400 pt-1 border-t border-white/5">
+              60歲 <span data-financial-value="retirementSpendLuxury">274.5</span>萬 → 75歲 <span data-financial-value="retirementSpendAfter75">235</span>萬 → 85歲 <span data-financial-value="retirementSpendAfter85">205</span>萬
+            </div>
+          </div>
+
+          <!-- Q6: Car Purchase Plan -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-cyan-300">6. 購車計畫</span>
+              <span class="text-[10.5px] font-mono text-slate-400">預算 <span data-financial-value="carCost">200</span>萬</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-choice-group="carYear" data-choice-val="2028" onclick="updatePathChoice('carYear', '2028')" class="path-choice-btn">2028 買車</button>
+              <button type="button" data-choice-group="carYear" data-choice-val="2029" onclick="updatePathChoice('carYear', '2029')" class="path-choice-btn is-active">2029 買車</button>
+              <button type="button" data-choice-group="carYear" data-choice-val="2030" onclick="updatePathChoice('carYear', '2030')" class="path-choice-btn">2030 買車</button>
+              <button type="button" data-choice-group="carYear" data-choice-val="none" onclick="updatePathChoice('carYear', 'none')" class="path-choice-btn">不買新車</button>
+            </div>
+          </div>
+
+          <!-- Q7: Bank Loan & Inheritance -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-orange-300">7. 貸款與遺產假設</span>
+              <span class="text-[10.5px] font-mono text-slate-400">貸 <span data-financial-value="loanAnnualRatePercent">2.4</span>%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-choice-group="loanStrategy" data-choice-val="payoff_2028" onclick="updatePathChoice('loanStrategy', 'payoff_2028')" class="path-choice-btn is-active">2028 結清</button>
+              <button type="button" data-choice-group="loanStrategy" data-choice-val="keep_loan" onclick="updatePathChoice('loanStrategy', 'keep_loan')" class="path-choice-btn">續還至期滿</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+              <span class="text-[11px] text-slate-400">遺產 <span data-financial-value="inheritanceNet">800</span>萬</span>
+              <div class="flex gap-1">
+                <button type="button" data-choice-group="includeInheritance" data-choice-val="yes" onclick="updatePathChoice('includeInheritance', 'yes')" class="path-choice-btn is-active-soft py-1 px-2 text-[10.5px]">如期到位</button>
+                <button type="button" data-choice-group="includeInheritance" data-choice-val="no" onclick="updatePathChoice('includeInheritance', 'no')" class="path-choice-btn py-1 px-2 text-[10.5px]">暫不計入</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q8: AI Business & Son Gift -->
+          <div class="path-choice-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-teal-300">8. AI 補位與康康贊助</span>
+              <span class="text-[10.5px] font-mono text-slate-400">贊助 <span data-financial-value="sonGift">500</span>萬</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label for="choice-ai-mode" class="text-[11px] text-slate-400">AI 收入</label>
+              <select id="choice-ai-mode" onchange="updatePathChoice('aiIncomeMode', this.value)" class="path-choice-select">
+                <option value="setting" selected>依設定值</option>
+                <option value="0">0 萬（不做）</option>
+                <option value="60">60 萬 / 年</option>
+                <option value="100">100 萬 / 年</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+              <span class="text-[11px] text-slate-400">康康贊助</span>
+              <div class="flex gap-1">
+                <button type="button" data-choice-group="sonGiftMode" data-choice-val="full" onclick="updatePathChoice('sonGiftMode', 'full')" class="path-choice-btn is-active-soft py-1 px-2 text-[10.5px]">全額</button>
+                <button type="button" data-choice-group="sonGiftMode" data-choice-val="half" onclick="updatePathChoice('sonGiftMode', 'half')" class="path-choice-btn py-1 px-2 text-[10.5px]">減半</button>
+                <button type="button" data-choice-group="sonGiftMode" data-choice-val="none" onclick="updatePathChoice('sonGiftMode', 'none')" class="path-choice-btn py-1 px-2 text-[10.5px]">不贊助</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1191,6 +1373,7 @@
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>股債配息</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>ACN 變現</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500"></span>遺產</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>售屋回收</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>退休年度流入</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>常態支出</div>
           <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>綜所稅</div>
@@ -1218,10 +1401,10 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <span class="text-xs font-extrabold tracking-widest uppercase text-pink-400">INTERACTIVE LONGEVITY ENGINE</span>
-            <h3 class="text-xl sm:text-2xl font-black text-white mt-1">
-              2031–2081 退休保障年限動態試算器（情境 A：90坪寬敞自建定版）
+            <h3 id="longevity-title" class="text-xl sm:text-2xl font-black text-white mt-1">
+              2031–2081 退休保障年限動態試算器（依上方路徑組合即時連動）
             </h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            <p id="longevity-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
               已計入：2034 完工 90坪自建淨撥付 <strong class="text-white"><span data-financial-value="retirementBuildNetCost">1,970</span>萬</strong>（扣售金陵路 <span data-financial-value="oldHomeSaleProceeds">1,350</span>萬）、康康贊助 <strong class="text-white"><span data-financial-value="sonGift">500</span>萬</strong>，以及夫妻一次請領退休金 <strong class="text-white"><span data-financial-value="totalCouplePension">500</span>萬</strong> 全額再投入股債市領息。
             </p>
           </div>
@@ -1285,12 +1468,12 @@
               <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
                 <div class="text-xs text-slate-400">2035（65歲）剩餘生息資產</div>
                 <div id="res-asset-2035" class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">約 3,132 萬元</div>
-                <div class="text-[11px] text-slate-400 mt-1">已扣 90坪自建與 <span data-financial-value="sonGift">500</span>萬贊助</div>
+                <div id="res-asset-2035-sub" class="text-[11px] text-slate-400 mt-1">已扣 90坪自建與 <span data-financial-value="sonGift">500</span>萬贊助</div>
               </div>
               <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
-                <div class="text-xs text-slate-400">2035 總淨值（含90坪新居）</div>
+                <div class="text-xs text-slate-400">2035 總淨值（含持有房產）</div>
                 <div id="res-networth-2035" class="text-xl sm:text-2xl font-black text-white font-mono mt-1">逾 8,252 萬元</div>
-                <div class="text-[11px] text-slate-400 mt-1">零房貸透天約 <span data-financial-value="retirementHomeValue">5,120</span> 萬+</div>
+                <div id="res-networth-2035-sub" class="text-[11px] text-slate-400 mt-1">零房貸透天約 <span data-financial-value="retirementHomeValue">5,120</span> 萬+</div>
               </div>
             </div>
 
@@ -2292,11 +2475,6 @@
                 <textarea id="log-decision" rows="2" placeholder="提出 1–2 個需要與 Gemini 共同腦力激盪的問題..." class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-white/15 text-white focus:outline-none focus:border-pink-500"></textarea>
               </div>
 
-              <div>
-                <label class="block text-amber-300 font-semibold mb-1">7. 納達爾快樂脈搏（1–10 分與本月最純粹的快樂片刻）</label>
-                <input id="log-happiness" type="text" placeholder="例：9分｜與珮珮武嶺晨騎拍到雲海、週工時守在10hr內" class="w-full px-3 py-2 rounded-xl bg-[#0A0D18] border border-amber-400/30 text-white focus:outline-none focus:border-amber-400" />
-              </div>
-
               <div class="pt-2 flex flex-col sm:flex-row gap-2">
                 <button type="button" onclick="saveAndCopyMonthlyReport()" class="flex-1 py-3 px-4 rounded-xl amdocs-gradient-bg text-white font-bold text-xs sm:text-sm shadow-lg shadow-pink-600/25 hover:opacity-95 transition flex items-center justify-center gap-2">
                   <span>📋 生成本月對齊報告（複製給 Gemini 追蹤）</span>
@@ -2844,7 +3022,7 @@
     const STORAGE_KEY_TASKS = "amdocs_life_os_tasks_v1";
     const STORAGE_KEY_CUSTOM = "amdocs_life_os_custom_v1";
     const STORAGE_KEY_LOGS = "amdocs_life_os_logs_v1";
-    const STORAGE_KEY_NADAL = "amdocs_life_os_nadal_v1";
+    const STORAGE_KEY_PATH_CHOICES = "amdocs_life_os_path_choices_v1";
     const FINANCIAL_SETTINGS_KEY = "amdocs_life_os_financial_settings_v1";
     const FINANCIAL_SETTINGS_UPDATED_KEY = "amdocs_life_os_financial_settings_updated_at_v1";
     const FINANCIAL_SETTINGS_SYNC_USER_KEY = "amdocs_life_os_financial_settings_user_v1";
@@ -2898,12 +3076,27 @@
 
     let completedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY_TASKS) || "{}");
     let customTasksByMonth = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM) || "{}");
-    let nadalChecks = JSON.parse(localStorage.getItem(STORAGE_KEY_NADAL) || "{}");
     let currentMonth = 1;
     let currentPlanYear = "2027";
     let currentCatFilter = "全部";
     let currentDebtPath = "A";
     let financialSettings = { ...DEFAULT_FINANCIAL_SETTINGS };
+
+    const DEFAULT_PATH_CHOICES = {
+      buyA16: "buy_build",       // "buy_build" | "buy_hold" | "no"
+      a16BuyYear: 2028,          // 2027 | 2028 | 2029 | 2030
+      sellOldHome: "sell",       // "sell" | "keep"
+      oldHomeSellYear: 2034,     // 2028 | 2029 | 2030 | 2031 | 2034
+      renovateYear: "2027",      // "2027" | "2028" | "2029" | "2030" | "none"
+      retireYear: 2031,          // 2029 | 2030 | 2031 | 2032 | 2033
+      spendMode: "smile",        // "luxury" | "smile" | "basic"
+      carYear: "2029",           // "2028" | "2029" | "2030" | "none"
+      loanStrategy: "payoff_2028", // "payoff_2028" | "keep_loan"
+      includeInheritance: "yes", // "yes" | "no"
+      aiIncomeMode: "setting",   // "setting" | "0" | "60" | "100"
+      sonGiftMode: "full"        // "full" | "half" | "none"
+    };
+    let pathChoices = { ...DEFAULT_PATH_CHOICES };
 
     // Retirement Calculator State
     let calcAiIncome = 80;
@@ -2959,7 +3152,7 @@
       const totalNetWorth2026 = immediateNetWorth2026 + s.inheritanceNet;
       const buildGrossCost = s.buildPayment2032 + s.buildPayment2033 + s.buildPayment2034 + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds;
       const buildNetCost = getRetirementBuildNetCost();
-      const proj = calculateRetirementProjection(calcAiIncome, calcRealRate, calcSpendMode);
+      const proj = calculateRetirementProjection(calcAiIncome, calcRealRate, calcSpendMode, DEFAULT_PATH_CHOICES);
       const pathA = simulateCashflowForSettings(s, "A", calcSpendMode);
       const pathB = simulateCashflowForSettings(s, "B", calcSpendMode);
       const pathA2028PledgeRaw = pathA.years[1].pledge;
@@ -3569,12 +3762,12 @@
       renderFinancialSettingsForm();
       setAiIncome(financialSettings.aiAnnualIncome, false);
       setRealRate(financialSettings.realReturnPercent / 100, false);
+      renderPathChoiceControls();
       renderFinancialCopy();
       renderPathSummaryCards();
       renderCashflowSVG();
       computeRetirementLongevity();
       updateBizSimulator();
-      renderNadalHabits();
       renderActiveMonthTasks();
       if (currentPlanYear !== "2027") {
         renderMultiYearView(currentPlanYear);
@@ -3616,264 +3809,354 @@
       showToast("已恢復目前預設財務數字");
     }
 
-    const nadalHabits = [
-      {
-        id: "nadal-1",
-        tag: "健康野心・拒絕執念",
-        domain: "AI 一人公司 × 財務淨值",
-        title: "設定「工時天花板」與「每月只看盤 1 次」",
-        action: "AI 一人公司嚴守每週 8–12 小時紅線，一旦超時就漲價或拒接；資產已居全台 PR 95–97，平日不盯盤、不比較報酬，僅在每月 30 分鐘治理日對齊一次淨值。",
-        metric: "驗證指標：週工時 ≤ 12 hr、零恐慌賣台股"
-      },
-      {
-        id: "nadal-2",
-        tag: "坦然接納歲月・專注過程",
-        domain: "公路車 × 肌力資本",
-        title: "把「破均速 PR」轉為「75 歲仍能優雅騎車拍照」",
-        action: "每週公路車騎行以 Zone 2 有氧與光影取景為主，不跟年輕時期的功率較勁；每週 2 次私人教練重訓視為「未來 20 年出國旅遊通行證」，2027/1–2 月完成首購核保解除後顧之憂。",
-        metric: "驗證指標：每週重訓 2 次、每次騎乘帶回 1 張滿意作品"
-      },
-      {
-        id: "nadal-3",
-        tag: "榮耀在快樂與愛・而非頭銜",
-        domain: "去職銜 × 珮珮與康康",
-        title: "落實「無工作通知假期」與「有界線的父愛」",
-        action: "2027 起每年 3 次出國＋6 次國旅全面關閉工作通知，專注擔任珮珮的專屬攝影師；對康康的 {{sonGift}} 萬成家贊助採「一次到位、不干預人生選擇」，把能量留給成年後的輕鬆友誼。",
-        metric: "驗證指標：全年 9 次旅行 100% 專注陪伴"
-      },
-      {
-        id: "nadal-4",
-        tag: "超越勝負的意義回饋",
-        domain: "3-2-5 的 20% 興趣型公益",
-        title: "用單車、攝影與 AI 創造不為名利的純粹快樂",
-        action: "自 2028 年起先體驗 1 次「視障協力車前座領騎」或「桃園濕地攝影紀錄志工」，讓退休後每週 4–6 小時的興趣型公益成為去職銜後最穩定的成就感與快樂來源。",
-        metric: "驗證指標：2028 完成首次志工體驗、建立非職場同好圈"
-      }
-    ];
-
-    function renderNadalHabits() {
-      const grid = document.getElementById("nadal-habits-grid");
-      const progressText = document.getElementById("nadal-progress-text");
-      if (!grid || !progressText) return;
-
-      const doneCount = nadalHabits.filter(h => nadalChecks[h.id]).length;
-      progressText.textContent = `${doneCount} / ${nadalHabits.length}`;
-
-      grid.innerHTML = nadalHabits.map((h, idx) => {
-        const checked = !!nadalChecks[h.id];
-        return `
-          <div onclick="toggleNadalHabit('${h.id}')" class="cursor-pointer p-5 rounded-2xl border transition-all flex flex-col justify-between ${checked ? 'bg-emerald-950/35 border-emerald-500/50' : 'bg-[#171E36] border-white/10 hover:border-pink-500/50'}">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-lg text-xs font-black flex items-center justify-center ${checked ? 'bg-emerald-500 text-white' : 'amdocs-gradient-bg text-white'}">${checked ? '✓' : '0' + (idx + 1)}</span>
-                  <span class="text-[11px] font-bold text-amber-300">${h.tag}</span>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">${h.domain}</span>
-              </div>
-              <h4 class="text-sm sm:text-base font-extrabold ${checked ? 'text-emerald-300' : 'text-white'}">${renderFinancialTemplate(h.title)}</h4>
-              <p class="mt-2 text-xs text-slate-300 leading-relaxed">${renderFinancialTemplate(h.action)}</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-              <span class="text-pink-300 font-semibold">${h.metric}</span>
-              <span class="${checked ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${checked ? '已納入日常護欄' : '點擊標記執行'}</span>
-            </div>
-          </div>
-        `;
-      }).join("");
+    // =========================================================================
+    // 3. MODULE 2A: INTERACTIVE PATH CHOICE BUILDER & 2027–2031 SVG CHART
+    // =========================================================================
+    function getEffectivePathAiIncome(choices = pathChoices) {
+      if (choices.aiIncomeMode === "setting") return calcAiIncome;
+      const num = Number(choices.aiIncomeMode);
+      return Number.isFinite(num) ? num : calcAiIncome;
     }
 
-    function toggleNadalHabit(id) {
-      if (nadalChecks[id]) {
-        delete nadalChecks[id];
-      } else {
-        nadalChecks[id] = true;
-      }
-      localStorage.setItem(STORAGE_KEY_NADAL, JSON.stringify(nadalChecks));
-      renderNadalHabits();
-      showToast(nadalChecks[id] ? "已將此快樂護欄納入日常實踐！" : "已取消標記");
+    function getEffectivePathSonGift(choices = pathChoices) {
+      if (choices.sonGiftMode === "none") return 0;
+      if (choices.sonGiftMode === "half") return financialSettings.sonGift / 2;
+      return financialSettings.sonGift;
     }
 
-    // =========================================================================
-    // 3. MODULE 2A: PATH A vs PATH B & INTERACTIVE SVG CHART
-    // =========================================================================
-    function setDebtPath(path) {
-      currentDebtPath = path;
-      const btnA = document.getElementById("btn-path-a");
-      const btnB = document.getElementById("btn-path-b");
-      if (!btnA || !btnB) return;
+    function getPathPropertySummary(choices = pathChoices) {
+      const s = financialSettings;
+      const keepOld = choices.sellOldHome === "keep";
+      if (choices.buyA16 === "buy_build") {
+        if (keepOld) {
+          return {
+            value: Math.round(s.retirementHomeValue + s.oldHomeSaleProceeds),
+            label: "A16 90坪電梯透天＋保留金陵路透天"
+          };
+        }
+        return {
+          value: Math.round(s.retirementHomeValue),
+          label: "A16 90坪電梯透天（零房貸）"
+        };
+      }
+      if (choices.buyA16 === "buy_hold") {
+        if (keepOld) {
+          return {
+            value: Math.round(s.oldHomeSaleProceeds + s.landCost),
+            label: "金陵路透天＋A16 45坪建地（不自建）"
+          };
+        }
+        return {
+          value: Math.round(s.landCost),
+          label: "A16 45坪建地（售金陵路、未自建）"
+        };
+      }
+      if (keepOld) {
+        return {
+          value: Math.round(s.oldHomeSaleProceeds),
+          label: "續住金陵路 75坪透天（不買 A16）"
+        };
+      }
+      return {
+        value: 0,
+        label: "未持自住房（售金陵路且不買 A16）"
+      };
+    }
 
-      if (path === "A") {
-        btnA.className = "px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg";
-        btnB.className = "px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white";
-      } else {
-        btnB.className = "px-4 py-2 rounded-xl text-xs font-bold transition amdocs-gradient-bg text-white shadow-lg";
-        btnA.className = "px-4 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-white";
+    function loadPathChoices() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PATH_CHOICES) || "null");
+        if (saved && typeof saved === "object") {
+          pathChoices = { ...DEFAULT_PATH_CHOICES, ...saved };
+        }
+      } catch (e) {
+        pathChoices = { ...DEFAULT_PATH_CHOICES };
+      }
+      currentDebtPath = pathChoices.loanStrategy === "keep_loan" ? "B" : "A";
+      calcSpendMode = pathChoices.spendMode || "smile";
+      renderPathChoiceControls();
+    }
+
+    function savePathChoices() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PATH_CHOICES, JSON.stringify(pathChoices));
+      } catch (e) {}
+    }
+
+    function renderPathChoiceControls() {
+      const softGroups = new Set(["includeInheritance", "sonGiftMode"]);
+      document.querySelectorAll("[data-choice-group]").forEach(btn => {
+        const group = btn.dataset.choiceGroup;
+        const val = btn.dataset.choiceVal;
+        const isSelected = String(pathChoices[group]) === String(val);
+        btn.classList.remove("is-active", "is-active-soft");
+        if (isSelected) {
+          btn.classList.add(softGroups.has(group) ? "is-active-soft" : "is-active");
+        }
+      });
+
+      const a16Select = document.getElementById("choice-a16-year");
+      if (a16Select) {
+        a16Select.value = String(pathChoices.a16BuyYear);
+        a16Select.disabled = pathChoices.buyA16 === "no";
       }
 
+      const sellSelect = document.getElementById("choice-sell-year");
+      if (sellSelect) {
+        sellSelect.value = String(pathChoices.oldHomeSellYear);
+        sellSelect.disabled = pathChoices.sellOldHome === "keep";
+      }
+
+      const renoSelect = document.getElementById("choice-renovate-year");
+      if (renoSelect) {
+        renoSelect.value = String(pathChoices.renovateYear);
+        const noneOpt = renoSelect.querySelector('option[value="none"]');
+        if (noneOpt) noneOpt.textContent = `不裝修（省 ${formatFinancialAmount(financialSettings.renovationCost)} 萬）`;
+      }
+
+      const renoHint = document.getElementById("choice-renovate-hint");
+      if (renoHint) {
+        renoHint.textContent = pathChoices.sellOldHome === "keep"
+          ? "選擇保留金陵路不賣，請決定預計裝修年度或不裝修："
+          : `預計 ${pathChoices.oldHomeSellYear} 年售出金陵路，可選擇過渡裝修年度或不裝修：`;
+      }
+
+      const aiSelect = document.getElementById("choice-ai-mode");
+      if (aiSelect) {
+        aiSelect.value = String(pathChoices.aiIncomeMode);
+        const settingOpt = aiSelect.querySelector('option[value="setting"]');
+        if (settingOpt) settingOpt.textContent = `依設定（${formatFinancialAmount(calcAiIncome)} 萬）`;
+      }
+
+      const retireBadge = document.getElementById("choice-retire-age-badge");
+      if (retireBadge) {
+        retireBadge.textContent = `滿 ${pathChoices.retireYear - 1971} 歲退休`;
+      }
+
+      const spendDesc = document.getElementById("choice-spend-desc");
+      if (spendDesc) {
+        if (pathChoices.spendMode === "luxury") {
+          spendDesc.textContent = `高水準：每年 ${formatFinancialAmount(financialSettings.retirementSpendLuxury)} 萬（全程豪華不縮減）`;
+        } else if (pathChoices.spendMode === "basic") {
+          spendDesc.textContent = `低水準：每年 ${formatFinancialAmount(financialSettings.retirementSpendBasic)} 萬（穩健簡約底線）`;
+        } else {
+          spendDesc.textContent = `中水準：60歲 ${formatFinancialAmount(financialSettings.retirementSpendLuxury)}萬 → 75歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter75)}萬 → 85歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter85)}萬`;
+        }
+      }
+    }
+
+    function updatePathChoice(key, value) {
+      pathChoices[key] = value;
+
+      if (key === "loanStrategy") {
+        currentDebtPath = value === "keep_loan" ? "B" : "A";
+      }
+      if (key === "spendMode") {
+        calcSpendMode = value;
+        document.querySelectorAll(".spend-btn").forEach(btn => {
+          const isSelected = btn.dataset.val === value;
+          btn.className = isSelected
+            ? "spend-btn p-2.5 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-200 text-left transition"
+            : "spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition";
+        });
+      }
+
+      savePathChoices();
+      renderPathChoiceControls();
       renderFinancialCopy();
       renderPathSummaryCards();
       renderCashflowSVG();
+      computeRetirementLongevity();
+      updateBizSimulator();
+    }
+
+    function applyPathPreset(presetName) {
+      if (presetName === "baseline") {
+        pathChoices = { ...DEFAULT_PATH_CHOICES };
+        showToast("已套用：預設 90 坪自建藍圖");
+      } else if (presetName === "noA16") {
+        pathChoices = {
+          ...DEFAULT_PATH_CHOICES,
+          buyA16: "no",
+          sellOldHome: "keep",
+          renovateYear: "2027"
+        };
+        showToast("已套用：不買 A16、保留金陵路翻修續住");
+      } else if (presetName === "earlyRetire") {
+        pathChoices = {
+          ...DEFAULT_PATH_CHOICES,
+          retireYear: 2030
+        };
+        showToast("已套用：提前 1 年於 2030（59 歲）退休");
+      }
+      currentDebtPath = pathChoices.loanStrategy === "keep_loan" ? "B" : "A";
+      calcSpendMode = pathChoices.spendMode;
+      savePathChoices();
+      setSpendMode(calcSpendMode);
+    }
+
+    function resetPathChoices() {
+      applyPathPreset("baseline");
+    }
+
+    function setDebtPath(path) {
+      updatePathChoice("loanStrategy", path === "B" ? "keep_loan" : "payoff_2028");
     }
 
     function renderPathSummaryCards() {
       const container = document.getElementById("path-summary-cards");
+      if (!container) return;
       const years = getCashflowProjection();
-      if (currentDebtPath === "A") {
-        container.innerHTML = `
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
-            <div class="text-xs text-slate-400">2028 年遺產淨額分配</div>
-            <div class="text-base font-extrabold text-white mt-1">貸款結清 ${formatFinancialAmount(getLoanBalanceAtMonth(getLoanSchedule(), 24))} 萬，餘額優先投入購地</div>
-            <div class="text-xs text-pink-300 mt-1">遺產假設 ${formatFinancialAmount(financialSettings.inheritanceNet)} 萬；按實際攤還條件估算結清金額</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
-            <div class="text-xs text-slate-400">年度資金缺口週轉</div>
-            <div class="text-base font-extrabold text-amber-300 mt-1">最大年末質押餘額 ${formatFinancialAmount(Math.max(...years.map(year => year.pledge)))} 萬</div>
-            <div class="text-xs text-slate-400 mt-1">依現金流缺口借入，後續年度有餘額時優先償還</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
-            <div class="text-xs text-slate-400">2030 年底情境估算</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">剩餘質押 ${formatFinancialAmount(years[3].pledge)} 萬</div>
-            <div class="text-xs text-slate-300 mt-1">現金結餘約 ${formatFinancialAmount(years[3].cash)} 萬</div>
-          </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
-            <div class="text-xs text-slate-400">2028 年遺產與購地</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">遺產淨額 ${formatFinancialAmount(financialSettings.inheritanceNet)} 萬；購地預算 ${formatFinancialAmount(financialSettings.landCost)} 萬</div>
-            <div class="text-xs text-pink-300 mt-1">原貸款依設定利率與月付金額持續攤還</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
-            <div class="text-xs text-slate-400">2029 購車短期質押週轉</div>
-            <div class="text-base font-extrabold text-amber-300 mt-1">設定週轉上限 ${formatFinancialAmount(financialSettings.carPledgeAmount)} 萬</div>
-            <div class="text-xs text-slate-400 mt-1">購車預算 ${formatFinancialAmount(financialSettings.carCost)} 萬；年底現金約 ${formatFinancialAmount(years[2].cash)} 萬</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
-            <div class="text-xs text-slate-400">2031 年底負債與現金</div>
-            <div class="text-base font-extrabold text-emerald-400 mt-1">原貸款餘額 ${formatFinancialAmount(years[4].bankDebt)} 萬</div>
-            <div class="text-xs text-slate-300 mt-1">現金結餘約 ${formatFinancialAmount(years[4].cash)} 萬</div>
-          </div>
-        `;
-      }
+      const effectiveAi = getEffectivePathAiIncome();
+      const proj = calculateRetirementProjection(effectiveAi, calcRealRate, pathChoices.spendMode, pathChoices);
+      const prop = getPathPropertySummary(pathChoices);
+
+      const a16Desc = pathChoices.buyA16 === "buy_build"
+        ? `${pathChoices.a16BuyYear}買A16＋自建`
+        : pathChoices.buyA16 === "buy_hold"
+          ? `${pathChoices.a16BuyYear}買A16不自建`
+          : "不買A16";
+      const oldHomeDesc = pathChoices.sellOldHome === "sell"
+        ? `${pathChoices.oldHomeSellYear}賣金陵路`
+        : "保留金陵路";
+      const renoDesc = pathChoices.renovateYear === "none" ? "不裝修" : `${pathChoices.renovateYear}裝修`;
+      const spendLabel = pathChoices.spendMode === "luxury" ? "高（豪華）" : pathChoices.spendMode === "basic" ? "低（簡約）" : "中（微笑）";
+      const maxPledge = Math.max(...years.map(y => y.pledge));
+      const end2030 = years[3];
+      const ageText = proj.depletedAge === null
+        ? "50 年以上（超過 110 歲）"
+        : `支撐至 ${proj.depletedAge} 歲（${Math.max(0, proj.depletedAge - (pathChoices.retireYear - 1971))} 年）`;
+
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-[#171E36] border border-pink-500/30">
+          <div class="text-xs text-slate-400">目前選擇路徑組合</div>
+          <div class="text-sm sm:text-base font-extrabold text-white mt-1">${a16Desc} ・ ${oldHomeDesc} ・ ${renoDesc}</div>
+          <div class="text-xs text-pink-300 mt-1">${pathChoices.retireYear} 年（${pathChoices.retireYear - 1971} 歲）退休｜水準：${spendLabel}｜AI ${formatFinancialAmount(effectiveAi)} 萬/年</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#171E36] border border-white/10">
+          <div class="text-xs text-slate-400">2027–2031 現金流與債務檢核</div>
+          <div class="text-sm sm:text-base font-extrabold text-amber-300 mt-1">最大年末質押 ${formatFinancialAmount(maxPledge)} 萬｜2030底負債 ${formatFinancialAmount(end2030.debt)} 萬</div>
+          <div class="text-xs text-slate-300 mt-1">2030 年底現金結餘約 ${formatFinancialAmount(end2030.cash)} 萬；2031 底現金 ${formatFinancialAmount(years[4].cash)} 萬</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#171E36] border border-emerald-500/30">
+          <div class="text-xs text-slate-400">長期退休保障（即時重算）</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-400 mt-1">${ageText}</div>
+          <div class="text-xs text-slate-300 mt-1">2035 流動資產約 ${proj.assetAt65.toLocaleString()} 萬｜總淨值逾 ${(proj.assetAt65 + prop.value).toLocaleString()} 萬</div>
+        </div>
+      `;
     }
 
-    function getCashflowProjection() {
+    function simulateCashflowSeries(choices) {
       const loanSchedule = getLoanSchedule();
-      const retirementSpend = getRetirementSpend(60, calcSpendMode);
-      const annualIncomeItems = () => [
-        { label: "主動收入", value: financialSettings.annualActiveIncome, color: "#10B981" },
-        { label: "股債配息", value: financialSettings.annualDividendIncome, color: "#06B6D4" }
-      ];
-      const annualExpenseItems = (spendLabel, spend, extraItems = []) => [
-        { label: spendLabel, value: spend, color: "#F43F5E" },
-        { label: "綜所稅", value: financialSettings.annualIncomeTax, color: "#F97316" },
-        { label: "健保等扣款", value: financialSettings.annualPayrollHealthCost, color: "#FB923C" },
-        ...extraItems
-      ];
+      const s = financialSettings;
+      const effectiveAi = getEffectivePathAiIncome(choices);
+      const isPayoff2028 = choices.loanStrategy === "payoff_2028";
       const finishItems = items => items.filter(item => item.value > 0);
-      const years = [
-        {
-          year: 2027,
-          yr: "2027 (56歲)",
-          sub: "金陵路翻修 • 年度收入",
-          inflowItems: finishItems([
-            ...annualIncomeItems(),
-            { label: "ACN 分批變現", value: financialSettings.annualAcnSale, color: "#4ADE80" }
-          ]),
-          outflowItems: finishItems(annualExpenseItems("家庭常態支出（含貸款月付）", financialSettings.annualSpendWithLoan, [
-            { label: "金陵路翻修", value: financialSettings.renovationCost, color: "#EC4899" }
-          ])),
-          bankDebt: getLoanBalanceAtMonth(loanSchedule, 12)
-        },
-        {
-          year: 2028,
-          yr: "2028 (57歲)",
-          sub: currentDebtPath === "A" ? "遺產 • 貸款結清 • 購地" : "遺產 • 購地 • 貸款續還",
-          inflowItems: finishItems([
-            ...annualIncomeItems(),
-            { label: "ACN 分批變現", value: financialSettings.annualAcnSale, color: "#4ADE80" },
-            { label: "遺產淨變現", value: financialSettings.inheritanceNet, color: "#8B5CF6" }
-          ]),
-          outflowItems: finishItems(annualExpenseItems("家庭常態支出（含貸款月付）", financialSettings.annualSpendWithLoan, [
-            { label: "A16 購地", value: financialSettings.landCost, color: "#E11D48" },
-            ...(currentDebtPath === "A"
-              ? [{ label: "銀行貸款提前結清", value: getLoanBalanceAtMonth(loanSchedule, 24), color: "#D946EF" }]
-              : [])
-          ])),
-          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 24)
-        },
-        {
-          year: 2029,
-          yr: "2029 (58歲)",
-          sub: currentDebtPath === "A" ? "購車 • 優先償還質押" : "購車 • 短期質押週轉",
-          inflowItems: finishItems(annualIncomeItems()),
-          outflowItems: finishItems(annualExpenseItems("家庭常態支出（不含貸款）", financialSettings.annualSpendWithoutLoan, [
-            { label: "購車", value: financialSettings.carCost, color: "#EC4899" },
-            ...(currentDebtPath === "B"
-              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 24, 36), color: "#A855F7" }]
-              : [])
-          ])),
-          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 36)
-        },
-        {
-          year: 2030,
-          yr: "2030 (59歲)",
-          sub: currentDebtPath === "A" ? "持續償還質押" : "原貸款按月攤還",
-          inflowItems: finishItems(annualIncomeItems()),
-          outflowItems: finishItems(annualExpenseItems("家庭常態支出（不含貸款）", financialSettings.annualSpendWithoutLoan, [
-            ...(currentDebtPath === "B"
-              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 36, 48), color: "#A855F7" }]
-              : [])
-          ])),
-          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 48)
-        },
-        {
-          year: 2031,
-          yr: "2031 (60歲退休)",
-          sub: "退休年度 • 估算現金流入",
-          inflowItems: finishItems([
-            { label: "退休年度現金流入", value: financialSettings.retirementCashInflow2031, color: "#2DD4BF" }
-          ]),
-          outflowItems: finishItems([
-            { label: "退休生活支出", value: retirementSpend, color: "#F43F5E" },
-            ...(currentDebtPath === "B"
-              ? [{ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, 48, 56), color: "#A855F7" }]
-              : [])
-          ]),
-          bankDebt: currentDebtPath === "A" ? 0 : getLoanBalanceAtMonth(loanSchedule, 56)
-        }
-      ];
-      const baselineAssets = [7025, 7500, 7775, 8265, 8575];
-      const baselineCash = currentDebtPath === "A"
-        ? [631.1, 0, 0, 244.3, 544.3]
-        : [631.1, 12.2, 43.7, 275.2, 539.8];
-      let cash = financialSettings.cashAt2026;
-      let pledge = 0;
+      const monthEnds = [12, 24, 36, 48, 56];
 
-      years.forEach((year, index) => {
+      const years = [2027, 2028, 2029, 2030, 2031].map((yrNum, idx) => {
+        const age = yrNum - 1971;
+        const isRetired = yrNum >= choices.retireYear;
+        const tags = [];
+        const inflowItems = [];
+        const outflowItems = [];
+
+        if (!isRetired) {
+          inflowItems.push(
+            { label: "主動收入", value: s.annualActiveIncome, color: "#10B981" },
+            { label: "股債配息", value: s.annualDividendIncome, color: "#06B6D4" }
+          );
+          if (yrNum === 2027 || yrNum === 2028) {
+            inflowItems.push({ label: "ACN 分批變現", value: s.annualAcnSale, color: "#4ADE80" });
+          }
+        } else if (yrNum === 2031 && choices.retireYear === 2031) {
+          inflowItems.push({ label: "退休年度現金流入", value: s.retirementCashInflow2031, color: "#2DD4BF" });
+          tags.push("退休年度");
+        } else {
+          inflowItems.push({ label: "股債配息", value: s.annualDividendIncome, color: "#06B6D4" });
+          if (effectiveAi > 0) inflowItems.push({ label: "AI 公司淨收入", value: effectiveAi, color: "#2DD4BF" });
+          if (yrNum === 2031) inflowItems.push({ label: "本人退休金請領", value: 300, color: "#4ADE80" });
+          tags.push(yrNum === choices.retireYear ? "提前退休" : "退休期間");
+        }
+
+        if (yrNum === 2028 && choices.includeInheritance === "yes") {
+          inflowItems.push({ label: "遺產淨變現", value: s.inheritanceNet, color: "#8B5CF6" });
+          tags.push("遺產");
+        }
+
+        if (choices.sellOldHome === "sell" && choices.oldHomeSellYear === yrNum) {
+          inflowItems.push({ label: "出售金陵路", value: s.oldHomeSaleProceeds, color: "#FBBF24" });
+          tags.push("售金陵路");
+        }
+
+        // Base living outflows
+        if (!isRetired) {
+          const isLoanIncludedYear = yrNum === 2027 || yrNum === 2028;
+          outflowItems.push(
+            {
+              label: isLoanIncludedYear ? "家庭常態支出（含貸款月付）" : "家庭常態支出（不含貸款）",
+              value: isLoanIncludedYear ? s.annualSpendWithLoan : s.annualSpendWithoutLoan,
+              color: "#F43F5E"
+            },
+            { label: "綜所稅", value: s.annualIncomeTax, color: "#F97316" },
+            { label: "健保等扣款", value: s.annualPayrollHealthCost, color: "#FB923C" }
+          );
+          if (!isLoanIncludedYear && !isPayoff2028) {
+            const startM = monthEnds[idx - 1];
+            const endM = monthEnds[idx];
+            outflowItems.push({ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, startM, endM), color: "#A855F7" });
+          }
+        } else {
+          outflowItems.push({ label: "退休生活支出", value: getRetirementSpend(age, choices.spendMode), color: "#F43F5E" });
+          if (yrNum >= 2029 && !isPayoff2028) {
+            const startM = monthEnds[idx - 1];
+            const endM = monthEnds[idx];
+            outflowItems.push({ label: "銀行貸款月付", value: getLoanPaymentsBetween(loanSchedule, startM, endM), color: "#A855F7" });
+          }
+        }
+
+        // One-time capital events by chosen year
+        if (choices.renovateYear === String(yrNum)) {
+          outflowItems.push({ label: "金陵路翻修", value: s.renovationCost, color: "#EC4899" });
+          tags.push("裝修");
+        }
+        if (choices.buyA16 !== "no" && choices.a16BuyYear === yrNum) {
+          outflowItems.push({ label: "A16 購地", value: s.landCost, color: "#E11D48" });
+          tags.push("買A16");
+        }
+        if (choices.carYear === String(yrNum)) {
+          outflowItems.push({ label: "購車", value: s.carCost, color: "#EC4899" });
+          tags.push("購車");
+        }
+        if (yrNum === 2028 && isPayoff2028) {
+          outflowItems.push({ label: "銀行貸款提前結清", value: getLoanBalanceAtMonth(loanSchedule, 24), color: "#D946EF" });
+          tags.push("結清貸款");
+        }
+
+        const bankDebt = (yrNum >= 2028 && isPayoff2028) ? 0 : getLoanBalanceAtMonth(loanSchedule, monthEnds[idx]);
+        const retireTag = yrNum === choices.retireYear ? "退休" : "";
+        return {
+          year: yrNum,
+          yr: `${yrNum} (${age}歲${retireTag})`,
+          sub: tags.length > 0 ? tags.slice(0, 3).join(" • ") : (isRetired ? "退休生活支出" : "常態收支累積"),
+          inflowItems: finishItems(inflowItems),
+          outflowItems: finishItems(outflowItems),
+          bankDebt
+        };
+      });
+
+      let cash = s.cashAt2026;
+      let pledge = 0;
+      years.forEach(year => {
         year.inflow = year.inflowItems.reduce((total, item) => total + item.value, 0);
         year.outflow = year.outflowItems.reduce((total, item) => total + item.value, 0);
         cash += year.inflow - year.outflow;
 
-        if (currentDebtPath === "A") {
-          if (cash < 0) {
-            year.financingInflow = -cash;
-            pledge += -cash;
-            cash = 0;
-          } else if (pledge > 0) {
-            year.financingOutflow = Math.min(pledge, cash);
-            pledge -= year.financingOutflow;
-            cash -= year.financingOutflow;
-          }
-        } else if (year.year === 2029) {
-          year.financingInflow = Math.min(financialSettings.carPledgeAmount, financialSettings.carCost);
-          cash += year.financingInflow;
-          pledge += year.financingInflow;
-          year.financingOutflow = Math.min(pledge, Math.max(0, cash));
-          pledge -= year.financingOutflow;
-          cash -= year.financingOutflow;
-        } else if (pledge > 0 && cash > 0) {
+        if (cash < 0) {
+          year.financingInflow = -cash;
+          pledge += -cash;
+          cash = 0;
+        } else if (pledge > 0) {
           year.financingOutflow = Math.min(pledge, cash);
           pledge -= year.financingOutflow;
           cash -= year.financingOutflow;
@@ -3882,7 +4165,6 @@
         year.cash = cash;
         year.pledge = pledge;
         year.debt = year.bankDebt + pledge;
-        year.assets = Math.round(baselineAssets[index] + cash - baselineCash[index]);
         year.inflowLabel = `+${formatFinancialAmount(year.inflow)}萬`;
         year.outflowLabel = `-${formatFinancialAmount(year.outflow)}萬`;
       });
@@ -3890,14 +4172,40 @@
       return years;
     }
 
+    function getCashflowProjection(overrideChoices = null) {
+      const choices = overrideChoices || pathChoices;
+      const years = simulateCashflowSeries(choices);
+      const baseYears = simulateCashflowSeries(DEFAULT_PATH_CHOICES);
+      const baselineAssets = [7025, 7500, 7775, 8265, 8575];
+      const s = financialSettings;
+
+      years.forEach((year, idx) => {
+        const baseY = baseYears[idx];
+        const netLiqDelta = (year.cash - year.debt) - (baseY.cash - baseY.debt);
+        const scenA16Held = (choices.buyA16 !== "no" && year.year >= choices.a16BuyYear) ? s.landCost : 0;
+        const baseA16Held = year.year >= 2028 ? s.landCost : 0;
+        const scenOldHeld = (choices.sellOldHome === "sell" && year.year >= choices.oldHomeSellYear) ? 0 : s.oldHomeSaleProceeds;
+        const baseOldHeld = s.oldHomeSaleProceeds;
+        const propertyDelta = (scenA16Held - baseA16Held) + (scenOldHeld - baseOldHeld);
+        year.assets = Math.round(baselineAssets[idx] + netLiqDelta + propertyDelta);
+      });
+
+      return years;
+    }
+
     function renderCashflowSVG() {
       const svg = document.getElementById("cashflow-svg");
+      if (!svg) return;
       const years = getCashflowProjection();
 
       const colCenters = [110, 300, 490, 680, 865];
       const baselineY = 235;
-      const mapAssetY = (val) => 98 - ((val - 6500) / 2300) * 60;
-      const mapMidY = (val) => 235 - (Math.max(-200, Math.min(val, 700)) / 700) * 90;
+      const minAsset = Math.min(6500, ...years.map(y => y.assets));
+      const maxAsset = Math.max(8800, ...years.map(y => y.assets));
+      const assetSpan = Math.max(1000, maxAsset - minAsset);
+      const mapAssetY = (val) => 98 - ((val - minAsset) / assetSpan) * 58;
+      const maxMid = Math.max(700, ...years.map(y => Math.max(y.cash, y.debt)));
+      const mapMidY = (val) => 235 - (Math.max(0, Math.min(val, maxMid)) / maxMid) * 90;
       const maxInflow = Math.max(1600, ...years.map(year => year.inflow));
       const maxOutflow = Math.max(2350, ...years.map(year => year.outflow));
       const mapInH = val => val > 0 ? Math.max(18, (val / maxInflow) * 105) : 0;
@@ -3979,6 +4287,9 @@
         "股債配息": "股債配息",
         "ACN 分批變現": "ACN 變現",
         "遺產淨變現": "遺產淨額",
+        "出售金陵路": "售金陵路",
+        "AI 公司淨收入": "AI 淨收入",
+        "本人退休金請領": "本人退休金",
         "退休年度現金流入": "退休流入",
         "家庭常態支出（含貸款月付）": "常態支出（含貸款）",
         "家庭常態支出（不含貸款）": "常態支出",
@@ -4037,10 +4348,15 @@
         }
       });
       if (persist) {
+        pathChoices.aiIncomeMode = "setting";
+        savePathChoices();
         renderFinancialSettingsForm();
         saveFinancialSettings();
       }
+      renderPathChoiceControls();
       renderFinancialCopy();
+      renderPathSummaryCards();
+      renderCashflowSVG();
       computeRetirementLongevity();
       updateBizSimulator();
     }
@@ -4061,13 +4377,18 @@
         renderFinancialSettingsForm();
         saveFinancialSettings();
       }
+      renderPathChoiceControls();
       renderFinancialCopy();
+      renderPathSummaryCards();
+      renderCashflowSVG();
       computeRetirementLongevity();
       updateBizSimulator();
     }
 
     function setSpendMode(mode) {
       calcSpendMode = mode;
+      pathChoices.spendMode = mode;
+      savePathChoices();
       document.querySelectorAll(".spend-btn").forEach(btn => {
         const isSelected = btn.dataset.val === mode;
         if (isSelected) {
@@ -4076,6 +4397,7 @@
           btn.className = "spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition";
         }
       });
+      renderPathChoiceControls();
       computeRetirementLongevity();
       renderFinancialCopy();
       renderPathSummaryCards();
@@ -4083,27 +4405,66 @@
       updateBizSimulator();
     }
 
-    function calculateRetirementProjection(aiIncome, realRate, spendMode) {
-      let balance = financialSettings.retirementAssets2031;
+    function calculateRetirementProjection(aiIncome, realRate, spendMode, choices = pathChoices) {
+      const s = financialSettings;
+      const retireAge = choices.retireYear - 1971;
+      const retireDelta = retireAge - 60;
+
+      // Non-retirement pre-2031 cash/debt difference vs default choices (zero double-counting)
+      const basePre = simulateCashflowSeries(DEFAULT_PATH_CHOICES)[3];
+      const scenPre = simulateCashflowSeries({ ...choices, retireYear: 2031 })[3];
+      const pre2031Delta = (scenPre.cash - scenPre.debt) - (basePre.cash - basePre.debt);
+
+      const workingNetSaving = s.annualActiveIncome + s.annualDividendIncome
+        - s.annualIncomeTax - s.annualPayrollHealthCost - s.annualSpendWithoutLoan;
+      const userPensionAt60 = Math.min(300, s.retirementAssets2031);
+      const baseExPension2031 = Math.max(0, s.retirementAssets2031 - userPensionAt60 + pre2031Delta);
+
+      const startAge = Math.min(60, retireAge);
+      let balance = baseExPension2031;
+      if (retireDelta < 0) {
+        for (let i = 0; i < -retireDelta; i++) {
+          balance = Math.max(0, (balance - workingNetSaving) / (1 + realRate));
+        }
+      } else {
+        balance = baseExPension2031 + userPensionAt60;
+      }
+
+      const willBuild = choices.buyA16 === "buy_build";
+      const grossBuild2034 = s.buildPayment2034 + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds;
+      const sonGift = getEffectivePathSonGift(choices);
+
       let assetAt65 = 0;
       let depletedAge = null;
 
-      for (let age = 60; age <= 110; age++) {
-        const spend = getRetirementSpend(age, spendMode);
+      for (let age = startAge; age <= 110; age++) {
+        if (retireDelta < 0 && age === 60) {
+          balance += userPensionAt60;
+        }
+        // If old home sold in 2031 (age 60), proceeds arrive in 2031
+        if (age === 60 && choices.sellOldHome === "sell" && choices.oldHomeSellYear === 2031) {
+          balance += s.oldHomeSaleProceeds;
+        }
 
-        const aiIn = (age >= 60 && age <= 69) ? aiIncome : 0;
+        const isRetired = age >= retireAge;
+        const spend = isRetired ? getRetirementSpend(age, spendMode) : 0;
+        const aiIn = (isRetired && age <= 69) ? aiIncome : 0;
+        const workSurplus = !isRetired ? workingNetSaving : 0;
+
         let capOut = 0;
         let pensionIn = 0;
-        if (age === 61) capOut = financialSettings.buildPayment2032;
-        if (age === 62) capOut = financialSettings.buildPayment2033 + financialSettings.sonGift;
-        if (age === 63) {
-          capOut = financialSettings.buildPayment2034
-            + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds
-            - financialSettings.oldHomeSaleProceeds;
+        if (willBuild) {
+          if (age === 61) capOut += s.buildPayment2032;
+          if (age === 62) capOut += s.buildPayment2033;
+          if (age === 63) capOut += grossBuild2034;
         }
-        if (age === 64) pensionIn = financialSettings.spouseRetirementPayout;
+        if (age === 62) capOut += sonGift;
+        if (age === 63 && choices.sellOldHome === "sell" && choices.oldHomeSellYear === 2034) {
+          pensionIn += s.oldHomeSaleProceeds;
+        }
+        if (age === 64) pensionIn += s.spouseRetirementPayout;
 
-        balance = balance * (1 + realRate) + aiIn + pensionIn - spend - capOut;
+        balance = balance * (1 + realRate) + aiIn + workSurplus + pensionIn - spend - capOut;
 
         if (age === 64) {
           assetAt65 = Math.max(0, Math.round(balance));
@@ -4118,11 +4479,45 @@
     }
 
     function computeRetirementLongevity() {
-      const projection = calculateRetirementProjection(calcAiIncome, calcRealRate, calcSpendMode);
+      const effectiveAi = getEffectivePathAiIncome();
+      const projection = calculateRetirementProjection(effectiveAi, calcRealRate, pathChoices.spendMode, pathChoices);
       const { assetAt65, depletedAge, balanceAt110 } = projection;
+      const prop = getPathPropertySummary(pathChoices);
+      const retireAge = pathChoices.retireYear - 1971;
+      const sonGift = getEffectivePathSonGift(pathChoices);
 
       document.getElementById("res-asset-2035").textContent = `約 ${assetAt65.toLocaleString()} 萬元`;
-      document.getElementById("res-networth-2035").textContent = `逾 ${(assetAt65 + financialSettings.retirementHomeValue).toLocaleString()} 萬元`;
+      document.getElementById("res-networth-2035").textContent = `逾 ${(assetAt65 + prop.value).toLocaleString()} 萬元`;
+
+      const assetSub = document.getElementById("res-asset-2035-sub");
+      if (assetSub) {
+        const buildText = pathChoices.buyA16 === "buy_build" ? "含自建" : "免自建";
+        assetSub.textContent = `${buildText}・康康贊助 ${formatFinancialAmount(sonGift)} 萬`;
+      }
+      const nwSub = document.getElementById("res-networth-2035-sub");
+      if (nwSub) {
+        nwSub.textContent = prop.value > 0
+          ? `${prop.label}約 ${prop.value.toLocaleString()} 萬`
+          : prop.label;
+      }
+
+      const titleEl = document.getElementById("longevity-title");
+      if (titleEl) {
+        titleEl.textContent = `${pathChoices.retireYear}–2081 退休保障年限動態試算器（${retireAge} 歲退休・連動上方選擇題）`;
+      }
+      const subEl = document.getElementById("longevity-subtitle");
+      if (subEl) {
+        const a16Text = pathChoices.buyA16 === "buy_build"
+          ? `${pathChoices.a16BuyYear} 買 A16＋90坪自建`
+          : pathChoices.buyA16 === "buy_hold"
+            ? `${pathChoices.a16BuyYear} 買 A16（暫不自建）`
+            : "不買 A16";
+        const oldText = pathChoices.sellOldHome === "sell"
+          ? `${pathChoices.oldHomeSellYear} 售金陵路（+${formatFinancialAmount(financialSettings.oldHomeSaleProceeds)}萬）`
+          : "保留金陵路不賣";
+        const renoText = pathChoices.renovateYear === "none" ? "不裝修" : `${pathChoices.renovateYear} 裝修`;
+        subEl.textContent = `目前組合：${a16Text}、${oldText}、${renoText}、康康贊助 ${formatFinancialAmount(sonGift)} 萬、夫妻一次請領退休金 ${formatFinancialAmount(300 + financialSettings.spouseRetirementPayout)} 萬再投入。`;
+      }
 
       const yearsEl = document.getElementById("res-years");
       const ageEl = document.getElementById("res-age");
@@ -4131,12 +4526,12 @@
       if (depletedAge === null) {
         yearsEl.textContent = "50 年以上";
         ageEl.textContent = "（保障超過 110 歲）";
-        noteEl.textContent = `在此參數組合下，流動生息資產至 110 歲仍保有約 ${Math.round(balanceAt110).toLocaleString()} 萬元，同時持有零房貸 A16 90坪電梯透天。`;
+        noteEl.textContent = `在此路徑組合下，流動生息資產至 110 歲仍保有約 ${Math.round(balanceAt110).toLocaleString()} 萬元；另計持有房產：${prop.label}。`;
       } else {
-        const yrs = depletedAge - 60;
+        const yrs = Math.max(0, depletedAge - retireAge);
         yearsEl.textContent = `${yrs} 年`;
         ageEl.textContent = `（保障至 ${depletedAge} 歲）`;
-        noteEl.textContent = `模型中的流動生息資產於 ${depletedAge} 歲耗盡（AI 年淨營運收入假設 ${calcAiIncome} 萬、未扣所得稅；實質報酬 ${(calcRealRate * 100).toFixed(1)}%）；不含持有的零房貸 A16 90坪電梯透天。`;
+        noteEl.textContent = `模型中的流動生息資產於 ${depletedAge} 歲耗盡（${pathChoices.retireYear} 年 ${retireAge} 歲退休；AI 年淨收入 ${formatFinancialAmount(effectiveAi)} 萬、實質報酬 ${(calcRealRate * 100).toFixed(1)}%）；不含持有房產：${prop.label}。`;
       }
     }
 
@@ -4479,7 +4874,6 @@
       if (saved.gym) document.getElementById("log-gym").value = saved.gym;
       if (saved.ai) document.getElementById("log-ai").value = saved.ai;
       if (saved.decision) document.getElementById("log-decision").value = saved.decision;
-      if (saved.happiness) document.getElementById("log-happiness").value = saved.happiness;
     }
 
     function saveAndCopyMonthlyReport() {
@@ -4491,8 +4885,7 @@
         bike: document.getElementById("log-bike").value.trim() || "依計畫推進",
         gym: document.getElementById("log-gym").value.trim() || "依計畫推進",
         ai: document.getElementById("log-ai").value.trim() || "依計畫推進",
-        decision: document.getElementById("log-decision").value.trim() || "無特別調整，依定版藍圖推進",
-        happiness: document.getElementById("log-happiness").value.trim() || "維持健康野心與慢活節奏"
+        decision: document.getElementById("log-decision").value.trim() || "無特別調整，依定版藍圖推進"
       };
       localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(data));
 
@@ -4506,8 +4899,7 @@
 4. 旅遊與 Claude Code 動態：${data.ai}
 5. 本月行動清單完成項目（${tasks.filter(t => completedTasks[t.id]).length}/${tasks.length}）：
 ${doneList}
-6. 本月最想調整或討論的決策點：${data.decision}
-7. 納達爾快樂脈搏檢核：${data.happiness}`;
+6. 本月最想調整或討論的決策點：${data.decision}`;
 
       const textarea = document.createElement("textarea");
       textarea.value = report;
@@ -4528,12 +4920,9 @@ ${doneList}
       localStorage.removeItem(STORAGE_KEY_TASKS);
       localStorage.removeItem(STORAGE_KEY_CUSTOM);
       localStorage.removeItem(STORAGE_KEY_LOGS);
-      localStorage.removeItem(STORAGE_KEY_NADAL);
       completedTasks = {};
       customTasksByMonth = {};
-      nadalChecks = {};
       document.querySelectorAll("#view-year-2027 input[type='text'], #view-year-2027 textarea").forEach(el => el.value = "");
-      renderNadalHabits();
       renderMonthGrid();
       renderActiveMonthTasks();
       showToast("已重置所有本地勾選與紀錄");
@@ -4570,8 +4959,7 @@ ${doneList}
 
       // Group 2: Smart Deep Jumps (Auto-switches Tabs / Tools)
       { group: "直達工具與子分頁", icon: "🤖", title: "What-If 財務情境分析助手", desc: "對話式模擬提前退休、不買青埔改投 0050、股災與藍圖問答", keywords: "chatbot ai 助手 what-if 情境 提前退休 青埔 0050 試算 對話", target: "#module-2", action: () => openWhatIfChat() },
-      { group: "直達工具與子分頁", icon: "💛", title: "納達爾四大快樂行動護欄", desc: "工時天花板、Zone 2 騎行、無工作通知假期", keywords: "nadal 納達爾 快樂 護欄 公路車 攝影", target: "#nadal-guardrails" },
-      { group: "直達工具與子分頁", icon: "📊", title: "2027–2031 五年現金流路徑 A/B 圖", desc: "比較 2028 結清貸款 vs 續留 {{loanAnnualRatePercent}}% 低利貸款", keywords: "現金流 路徑 a b 質押 遺產 acn", target: "#cashflow-simulator" },
+      { group: "直達工具與子分頁", icon: "📊", title: "人生路徑選擇題組合器與五年現金流", desc: "自由組合 A16 購地、金陵路售屋／裝修、退休年度與生活水準即時模擬", keywords: "現金流 路徑 選擇題 組合 a16 金陵路 裝修 退休 生活水準 質押 遺產 acn", target: "#cashflow-simulator" },
       { group: "直達工具與子分頁", icon: "🧮", title: "2031–2081 退休保障年限試算器", desc: "動態調整 AI 補位收入、實質報酬與消費曲線", keywords: "退休 試算 模擬器 微笑曲線 餘命", target: "#longevity-engine" },
       { group: "直達工具與子分頁", icon: "🏗️", title: "A16 90 坪四層電梯透天空間規劃", desc: "自動切換至分頁 3A｜1F 單車房～4F 創作戰情室", keywords: "a16 90坪 自建 金陵路 翻修 電梯 透天 3a", target: "#module-3", action: () => switchM3Tab("m3-tab-1"), toast: "已切換至「雙房演進與 A16 90坪自建」" },
       { group: "直達工具與子分頁", icon: "🚙", title: "{{carCost}} 萬新車與雙興趣載運策略", desc: "自動切換至分頁 3B｜平放雙公路車與資金節奏", keywords: "購車 新車 單車 載運 3b", target: "#module-3", action: () => switchM3Tab("m3-tab-2"), toast: "已切換至「新車與單車載運」" },
@@ -4859,7 +5247,7 @@ ${doneList}
     // Strict website-content scope guardrail
     const WHATIF_GREETING_REGEX = /^(你好|您好|哈囉|嗨|hi|hello|hey|安安|早安|午安|晚安|你可以做什麼|你能做什麼|你能幫什麼|怎麼用|使用說明|help|\?|？)[！!？?。.\s]*$/i;
     const WHATIF_HARD_OFF_TOPIC_REGEX = /(天氣|氣溫|下雨|颱風|地震預報|空氣品質|政治|選舉|總統|立委|政黨|川普|拜登|賴清德|食譜|做菜|煮什麼|晚餐吃|午餐吃|早餐吃|餐廳推薦|美食推薦|咖啡廳推薦|電影推薦|影評|韓劇|日劇|動漫|小說|八卦|明星|藝人|星座|運勢|塔羅|算命|紫微|風水|笑話|講故事|寫詩|寫歌|歌詞|寫程式|寫\s*python|寫\s*java|寫\s*sql|幫我寫code|寫網頁|debug|翻譯成|英文怎麼說|日文怎麼說|感冒|發燒|頭痛|吃什麼藥|看哪一科|nba|mlb|中職|歐冠|世界盃|比分|大樂透|威力彩|彩券|明牌|比特幣|以太幣|加密貨幣|虛擬貨幣|\bbtc\b|\beth\b|台積電股價|輝達股價|明天會漲|漲停|跌停|機票比價|訂飯店|日本自由行攻略)/i;
-    const WHATIF_SITE_DOMAIN_REGEX = /(人生開掛|60\+|藍圖|本網站|網站|模組|珮珮|康康|納達爾|amdocs|claude\s*code|退休|提早|提前|延後|晚退|早退|餘命|撐到|耗盡|支撐|壽命|長壽|晚年|預立醫療|\bacp\b|\bad\b|安養信託|信託|財務|資產|淨資產|現金流|現金|存款|負債|無負債|貸款|房貸|質押|週轉|路徑\s*[ab]|配息|股息|息收|綜所稅|所得稅|稅|健保|支出|花費|預算|生活費|旅遊|出國|國旅|微笑曲線|豪華|簡約|通膨|報酬|利率|年化|複利|儲蓄|省錢|缺口|0050|\betf\b|台股|股債|股市|投資|股災|崩盤|回檔|大跌|腰斬|熊市|\bacn\b|變現|賣股|退休金|勞保|勞退|一次請領|青埔|a16|橫山|建地|買地|購地|土地|地價|自建|蓋房|建房|透天|電梯|90\s*坪|75\s*坪|金陵路|舊屋|舊房|老家|翻修|裝潢|賣房|售屋|房產|買車|購車|新車|單車|公路車|充電樁|雙房|遺產|贊助|贈與|成家|保單|保險|核保|健檢|醫療|失能|重疾|健康|健身|教練|zone\s*2|騎行|騎車|攝影|\bai\b|一人公司|建置案|月約|實戰營|顧問|工時|慢活|3-2-5|商機|定價|2027|2028|2029|2030|2031|2032|2033|2034|2035|清單|任務|進度|月報|對齊報告|設定|supabase|同步|模擬器|試算|what-?if|情境|假設|基準|原本)/i;
+    const WHATIF_SITE_DOMAIN_REGEX = /(人生開掛|60\+|藍圖|本網站|網站|模組|珮珮|康康|amdocs|claude\s*code|退休|提早|提前|延後|晚退|早退|餘命|撐到|耗盡|支撐|壽命|長壽|晚年|預立醫療|\bacp\b|\bad\b|安養信託|信託|財務|資產|淨資產|現金流|現金|存款|負債|無負債|貸款|房貸|質押|週轉|路徑\s*[ab]|配息|股息|息收|綜所稅|所得稅|稅|健保|支出|花費|預算|生活費|旅遊|出國|國旅|微笑曲線|豪華|簡約|通膨|報酬|利率|年化|複利|儲蓄|省錢|缺口|0050|\betf\b|台股|股債|股市|投資|股災|崩盤|回檔|大跌|腰斬|熊市|\bacn\b|變現|賣股|退休金|勞保|勞退|一次請領|青埔|a16|橫山|建地|買地|購地|土地|地價|自建|蓋房|建房|透天|電梯|90\s*坪|75\s*坪|金陵路|舊屋|舊房|老家|翻修|裝潢|賣房|售屋|房產|買車|購車|新車|單車|公路車|充電樁|雙房|遺產|贊助|贈與|成家|保單|保險|核保|健檢|醫療|失能|重疾|健康|健身|教練|zone\s*2|騎行|騎車|攝影|\bai\b|一人公司|建置案|月約|實戰營|顧問|工時|慢活|3-2-5|商機|定價|2027|2028|2029|2030|2031|2032|2033|2034|2035|清單|任務|進度|月報|對齊報告|設定|supabase|同步|模擬器|試算|what-?if|情境|假設|基準|原本)/i;
     const WHATIF_FOLLOWUP_TWEAK_REGEX = /^((那|如果|若是|假如|改|換|再|加上|同時|把|試試|改成|換成|改用|算)?.*(\d+(?:\.\d+)?|[一二兩两三四五六七八九十半])\s*(%|％|萬|年|歲)|(再加|同時|加上|改用|換成|改成).*(保守|樂觀|基準|簡約|豪華|微笑|路徑))/i;
 
     function checkWhatIfScope(rawText) {
@@ -5651,21 +6039,6 @@ ${doneList}
         `;
       }
 
-      if (/(納達爾|護欄|快樂|騎車|騎行|公路車|工時紅線|慢活)/.test(q)) {
-        return `
-          <div class="space-y-2">
-            <div class="font-bold text-amber-300">💛 納達爾四大快樂行動護欄</div>
-            <ul class="list-disc pl-4 space-y-1 text-xs">
-              <li><strong>工時天花板</strong>：AI 一人公司嚴守每週 8–12 小時上限，不犧牲生活品質。</li>
-              <li><strong>Zone 2 有氧騎行與肌力</strong>：維持心肺與體能，支撐退休後 30 年以上高品質移動力。</li>
-              <li><strong>無工作通知假期</strong>：落實每年 3 次出國＋6 次國旅的純粹慢活體驗。</li>
-              <li><strong>雙興趣空間配置</strong>：新車可平放雙公路車，A16 透天 1F 單車房＋4F 攝影創作戰情室。</li>
-            </ul>
-            <button type="button" onclick="closeWhatIfChat(); navigateToSection('#nadal-guardrails')" class="whatif-chip text-amber-300 border-amber-500/30">💛 查看快樂護欄</button>
-          </div>
-        `;
-      }
-
       if (/(保單|保險|核保|健檢|醫療|失能|重疾|健康防線)/.test(q)) {
         return `
           <div class="space-y-2">
@@ -5929,12 +6302,10 @@ ${doneList}
     // Initialize Application on Load
     window.addEventListener("DOMContentLoaded", () => {
       loadFinancialSettings();
+      loadPathChoices();
       setAiIncome(calcAiIncome, false);
       setRealRate(calcRealRate, false);
-      setDebtPath("A");
-      computeRetirementLongevity();
-      updateBizSimulator();
-      renderNadalHabits();
+      setSpendMode(pathChoices.spendMode);
       renderMonthGrid();
       renderActiveMonthTasks();
       loadLogs();
