@@ -471,6 +471,151 @@
       }
     }
 
+    /* What-If Scenario Chatbot FAB & Drawer */
+    .whatif-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 46;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 9999px;
+      background: var(--amdocs-grad);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 14px 34px -8px rgba(230, 0, 126, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .whatif-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 40px -8px rgba(230, 0, 126, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.28) inset;
+    }
+    .whatif-fab.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+    }
+    .whatif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 54;
+      background: rgba(5, 7, 15, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .whatif-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .whatif-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 55;
+      width: 440px;
+      max-width: calc(100vw - 32px);
+      height: min(680px, calc(100vh - 96px));
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px;
+      background: #0F1528;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(230, 0, 126, 0.18);
+      overflow: hidden;
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .whatif-drawer.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .whatif-messages {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .whatif-msg-user {
+      align-self: flex-end;
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 18px 18px 4px 18px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.28) 0%, rgba(230, 0, 126, 0.32) 55%, rgba(110, 44, 242, 0.36) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      color: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .whatif-msg-bot {
+      align-self: flex-start;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 18px 18px 18px 4px;
+      background: #171E36;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      font-size: 13px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .whatif-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: rgba(10, 13, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: left;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .whatif-chip:hover {
+      border-color: rgba(244, 114, 182, 0.55);
+      background: rgba(230, 0, 126, 0.14);
+      color: #FFFFFF;
+    }
+    @media (max-width: 1023px) {
+      .whatif-fab {
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 639px) {
+      .whatif-drawer {
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        height: calc(100dvh - max(12px, env(safe-area-inset-top)));
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -2384,6 +2529,57 @@
     </div>
   </section>
 
+  <!-- WHAT-IF SCENARIO CHATBOT LAUNCHER & DRAWER -->
+  <button type="button" id="whatif-fab" onclick="openWhatIfChat()" aria-label="開啟 What-If 財務情境分析助手" class="whatif-fab">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <path d="M8 10h8"/>
+      <path d="M8 14h5"/>
+    </svg>
+    <span>What-If 試算助手</span>
+  </button>
+
+  <div id="whatif-backdrop" class="whatif-backdrop" onclick="closeWhatIfChat()" aria-hidden="true"></div>
+
+  <aside id="whatif-drawer" role="dialog" aria-modal="true" aria-labelledby="whatif-title" class="whatif-drawer">
+    <!-- Chat Header -->
+    <div class="flex items-center justify-between gap-2 px-4 py-3.5 bg-[#0A0D18] border-b border-white/10 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl amdocs-gradient-bg flex items-center justify-center text-white text-sm font-black shrink-0 shadow-md shadow-pink-600/25">AI</span>
+        <div class="min-w-0">
+          <h2 id="whatif-title" class="text-sm font-extrabold text-white truncate">What-If 情境分析助手</h2>
+          <p class="text-[10.5px] text-slate-400 truncate">僅限本網站藍圖與財務試算 • 即時連動數字設定</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="resetWhatIfChat()" title="清空對話與假設" class="px-2.5 py-1.5 rounded-lg bg-[#171E36] hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-300 hover:text-white transition">重置</button>
+        <button type="button" onclick="closeWhatIfChat()" aria-label="關閉 What-If 助手" class="w-8 h-8 rounded-lg bg-[#171E36] hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
+      </div>
+    </div>
+
+    <!-- Active Follow-Up Context Banner -->
+    <div id="whatif-context-bar" class="hidden px-3.5 py-2 bg-pink-500/10 border-b border-pink-500/25 flex items-center justify-between gap-2 text-[11px] shrink-0">
+      <span id="whatif-context-text" class="text-pink-200 font-semibold truncate"></span>
+      <button type="button" onclick="clearWhatIfContext()" class="text-[10.5px] text-slate-300 hover:text-white underline shrink-0">清除疊加假設</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="whatif-messages" class="whatif-messages" aria-live="polite"></div>
+
+    <!-- Chat Input Form -->
+    <form id="whatif-form" onsubmit="submitWhatIfForm(event)" class="p-3 bg-[#0A0D18] border-t border-white/10 shrink-0">
+      <div class="flex items-center gap-2">
+        <label for="whatif-input" class="sr-only">輸入 What-If 財務假設或本網站問題</label>
+        <input id="whatif-input" type="text" autocomplete="off" placeholder="例：提前一年退休會怎樣？或不買青埔改投0050？" class="flex-1 min-w-0 rounded-xl bg-[#171E36] border border-white/15 focus:border-pink-500 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl amdocs-gradient-bg text-xs font-extrabold text-white shadow hover:opacity-95 active:scale-95 transition shrink-0">分析</button>
+      </div>
+      <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-500 px-1">
+        <span>🛡️ 嚴格限定本網站主題，非相關提問將自動婉拒</span>
+        <span class="hidden sm:inline font-mono">Enter 送出</span>
+      </div>
+    </form>
+  </aside>
+
   <!-- FOOTER -->
   <footer class="bg-[#0A0D18] border-t border-white/10 pt-10 pb-28 lg:pb-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -4266,6 +4462,7 @@ ${doneList}
       { group: "主要章節", icon: "🎛️", title: "數字設定與跨裝置雲端同步", desc: "自訂財務參數情境與 Supabase 跨電腦／手機同步", keywords: "module-6 數字設定 參數 情境 supabase 同步 雲端", target: "#module-6" },
 
       // Group 2: Smart Deep Jumps (Auto-switches Tabs / Tools)
+      { group: "直達工具與子分頁", icon: "🤖", title: "What-If 財務情境分析助手", desc: "對話式模擬提前退休、不買青埔改投 0050、股災與藍圖問答", keywords: "chatbot ai 助手 what-if 情境 提前退休 青埔 0050 試算 對話", target: "#module-2", action: () => openWhatIfChat() },
       { group: "直達工具與子分頁", icon: "💛", title: "納達爾四大快樂行動護欄", desc: "工時天花板、Zone 2 騎行、無工作通知假期", keywords: "nadal 納達爾 快樂 護欄 公路車 攝影", target: "#nadal-guardrails" },
       { group: "直達工具與子分頁", icon: "📊", title: "2027–2031 五年現金流路徑 A/B 圖", desc: "比較 2028 結清貸款 vs 續留 2.4% 低利貸款", keywords: "現金流 路徑 a b 質押 遺產 800萬 acn", target: "#cashflow-simulator" },
       { group: "直達工具與子分頁", icon: "🧮", title: "2031–2081 退休保障年限試算器", desc: "動態調整 AI 補位收入、實質報酬與消費曲線", keywords: "退休 試算 模擬器 微笑曲線 餘命 92歲", target: "#longevity-engine" },
@@ -4504,6 +4701,1060 @@ ${doneList}
       }, 40);
     }
 
+    // =========================================================================
+    // 8. WHAT-IF SCENARIO ANALYSIS CHATBOT (STRICTLY WEBSITE-SCOPED)
+    // =========================================================================
+    let whatIfOpen = false;
+    let activeWhatIfPatch = null;
+
+    const WHATIF_PRESETS = [
+      "如果我提前一年退休，對財務的影響是什麼？",
+      "如果不買青埔的地，而是投資 0050 會如何？",
+      "如果 AI 一人公司收入為 0，資產能撐到幾歲？",
+      "如果 2031 退休遇到股災跌 25% 會怎樣？",
+      "如果沒有拿到 800 萬遺產，現金流撐得住嗎？",
+      "路徑 A（2028 結清貸款）與路徑 B 差多少？"
+    ];
+
+    function escapeWhatIfHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseChineseOrArabicNumber(raw) {
+      if (raw === undefined || raw === null) return NaN;
+      const cleaned = String(raw).replace(/,/g, "").trim();
+      if (/^\d+(?:\.\d+)?$/.test(cleaned)) return Number(cleaned);
+      if (cleaned === "半") return 0.5;
+      const digitMap = { "零": 0, "〇": 0, "一": 1, "二": 2, "兩": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
+      if (Object.prototype.hasOwnProperty.call(digitMap, cleaned)) return digitMap[cleaned];
+      if (cleaned === "十") return 10;
+      const tenMatch = cleaned.match(/^([一二兩两三四五六七八九])?十([一二兩两三四五六七八九])?$/);
+      if (tenMatch) {
+        const tens = tenMatch[1] ? digitMap[tenMatch[1]] : 1;
+        const ones = tenMatch[2] ? digitMap[tenMatch[2]] : 0;
+        return tens * 10 + ones;
+      }
+      const halfMatch = cleaned.match(/^([一二兩两三四五六七八九\d]+)年?半$/);
+      if (halfMatch) {
+        const base = parseChineseOrArabicNumber(halfMatch[1]);
+        return Number.isFinite(base) ? base + 0.5 : NaN;
+      }
+      return NaN;
+    }
+
+    // Strict website-content scope guardrail
+    const WHATIF_GREETING_REGEX = /^(你好|您好|哈囉|嗨|hi|hello|hey|安安|早安|午安|晚安|你可以做什麼|你能做什麼|你能幫什麼|怎麼用|使用說明|help|\?|？)[！!？?。.\s]*$/i;
+    const WHATIF_HARD_OFF_TOPIC_REGEX = /(天氣|氣溫|下雨|颱風|地震預報|空氣品質|政治|選舉|總統|立委|政黨|川普|拜登|賴清德|食譜|做菜|煮什麼|晚餐吃|午餐吃|早餐吃|餐廳推薦|美食推薦|咖啡廳推薦|電影推薦|影評|韓劇|日劇|動漫|小說|八卦|明星|藝人|星座|運勢|塔羅|算命|紫微|風水|笑話|講故事|寫詩|寫歌|歌詞|寫程式|寫\s*python|寫\s*java|寫\s*sql|幫我寫code|寫網頁|debug|翻譯成|英文怎麼說|日文怎麼說|感冒|發燒|頭痛|吃什麼藥|看哪一科|nba|mlb|中職|歐冠|世界盃|比分|大樂透|威力彩|彩券|明牌|比特幣|以太幣|加密貨幣|虛擬貨幣|\bbtc\b|\beth\b|台積電股價|輝達股價|明天會漲|漲停|跌停|機票比價|訂飯店|日本自由行攻略)/i;
+    const WHATIF_SITE_DOMAIN_REGEX = /(人生開掛|60\+|藍圖|本網站|網站|模組|珮珮|康康|納達爾|amdocs|claude\s*code|退休|提早|提前|延後|晚退|早退|餘命|撐到|耗盡|支撐|壽命|長壽|晚年|預立醫療|\bacp\b|\bad\b|安養信託|信託|財務|資產|淨資產|現金流|現金|存款|負債|無負債|貸款|房貸|質押|週轉|路徑\s*[ab]|配息|股息|息收|綜所稅|所得稅|稅|健保|支出|花費|預算|生活費|旅遊|出國|國旅|微笑曲線|豪華|簡約|通膨|報酬|利率|年化|複利|儲蓄|省錢|缺口|0050|\betf\b|台股|股債|股市|投資|股災|崩盤|回檔|大跌|腰斬|熊市|\bacn\b|變現|賣股|退休金|勞保|勞退|一次請領|青埔|a16|橫山|建地|買地|購地|土地|地價|自建|蓋房|建房|透天|電梯|90\s*坪|75\s*坪|金陵路|舊屋|舊房|老家|翻修|裝潢|賣房|售屋|房產|買車|購車|新車|單車|公路車|充電樁|雙房|遺產|贊助|贈與|成家|保單|保險|核保|健檢|醫療|失能|重疾|健康|健身|教練|zone\s*2|騎行|騎車|攝影|\bai\b|一人公司|建置案|月約|實戰營|顧問|工時|慢活|3-2-5|商機|定價|2027|2028|2029|2030|2031|2032|2033|2034|2035|清單|任務|進度|月報|對齊報告|設定|supabase|同步|模擬器|試算|what-?if|情境|假設|基準|原本)/i;
+    const WHATIF_FOLLOWUP_TWEAK_REGEX = /^((那|如果|若是|假如|改|換|再|加上|同時|把|試試|改成|換成|改用|算)?.*(\d+(?:\.\d+)?|[一二兩两三四五六七八九十半])\s*(%|％|萬|年|歲)|(再加|同時|加上|改用|換成|改成).*(保守|樂觀|基準|簡約|豪華|微笑|路徑))/i;
+
+    function checkWhatIfScope(rawText) {
+      const q = rawText.trim();
+      if (!q) return "empty";
+      if (WHATIF_GREETING_REGEX.test(q)) return "greeting";
+      if (WHATIF_HARD_OFF_TOPIC_REGEX.test(q)) return "off_topic";
+      if (WHATIF_SITE_DOMAIN_REGEX.test(q)) return "in_scope";
+      if (activeWhatIfPatch && WHATIF_FOLLOWUP_TWEAK_REGEX.test(q)) return "in_scope";
+      return "off_topic";
+    }
+
+    function simulateCashflowForSettings(simSettings, simDebtPath, simSpendMode, options = {}) {
+      const monthlyRate = simSettings.loanAnnualRatePercent / 1200;
+      let loanBal = simSettings.originalLoanPrincipal;
+      const loanSchedule = [{ balance: loanBal, payment: 0 }];
+      for (let m = 1; m <= simSettings.loanMonthsRemaining; m++) {
+        const due = loanBal * (1 + monthlyRate);
+        const payment = Math.min(simSettings.loanMonthlyPayment, due);
+        loanBal = Math.max(0, due - payment);
+        loanSchedule.push({ balance: loanBal, payment });
+      }
+      const getBal = m => loanSchedule[Math.min(Math.max(0, m), loanSchedule.length - 1)].balance;
+      const getPay = (s, e) => loanSchedule.slice(s + 1, Math.min(e, loanSchedule.length - 1) + 1).reduce((t, x) => t + x.payment, 0);
+
+      const landOut2028 = options.skipLand ? 0 : simSettings.landCost;
+      const retireYear = 2031 + (options.retireDeltaYears || 0);
+      const retirementSpend = getRetirementSpend(60, simSpendMode);
+
+      const annualWorkIn = simSettings.annualActiveIncome + simSettings.annualDividendIncome;
+      const annualTaxHealth = simSettings.annualIncomeTax + simSettings.annualPayrollHealthCost;
+
+      const yearConfigs = [
+        {
+          year: 2027,
+          inflow: annualWorkIn + simSettings.annualAcnSale,
+          outflow: simSettings.annualSpendWithLoan + annualTaxHealth + simSettings.renovationCost,
+          bankDebt: getBal(12)
+        },
+        {
+          year: 2028,
+          inflow: annualWorkIn + simSettings.annualAcnSale + simSettings.inheritanceNet,
+          outflow: simSettings.annualSpendWithLoan + annualTaxHealth + landOut2028 + (simDebtPath === "A" ? getBal(24) : 0),
+          bankDebt: simDebtPath === "A" ? 0 : getBal(24)
+        },
+        {
+          year: 2029,
+          inflow: retireYear <= 2029 ? (options.aiIncome || 0) : annualWorkIn,
+          outflow: (retireYear <= 2029 ? retirementSpend : simSettings.annualSpendWithoutLoan + annualTaxHealth)
+            + simSettings.carCost
+            + (simDebtPath === "B" ? getPay(24, 36) : 0),
+          bankDebt: simDebtPath === "A" ? 0 : getBal(36)
+        },
+        {
+          year: 2030,
+          inflow: retireYear <= 2030 ? (options.aiIncome || 0) : annualWorkIn,
+          outflow: (retireYear <= 2030 ? retirementSpend : simSettings.annualSpendWithoutLoan + annualTaxHealth)
+            + (simDebtPath === "B" ? getPay(36, 48) : 0),
+          bankDebt: simDebtPath === "A" ? 0 : getBal(48)
+        },
+        {
+          year: 2031,
+          inflow: retireYear > 2031 ? annualWorkIn : simSettings.retirementCashInflow2031,
+          outflow: (retireYear > 2031 ? simSettings.annualSpendWithoutLoan + annualTaxHealth : retirementSpend)
+            + (simDebtPath === "B" ? getPay(48, 56) : 0),
+          bankDebt: simDebtPath === "A" ? 0 : getBal(56)
+        }
+      ];
+
+      let cash = simSettings.cashAt2026;
+      let pledge = 0;
+      let peakPledge = 0;
+      let debtFreeYear = null;
+
+      yearConfigs.forEach(y => {
+        cash += y.inflow - y.outflow;
+        if (simDebtPath === "A") {
+          if (cash < 0) {
+            pledge += -cash;
+            cash = 0;
+          } else if (pledge > 0) {
+            const repay = Math.min(pledge, cash);
+            pledge -= repay;
+            cash -= repay;
+          }
+        } else if (y.year === 2029) {
+          const draw = Math.min(simSettings.carPledgeAmount, simSettings.carCost);
+          cash += draw;
+          pledge += draw;
+          const repay = Math.min(pledge, Math.max(0, cash));
+          pledge -= repay;
+          cash -= repay;
+          if (cash < 0) {
+            pledge += -cash;
+            cash = 0;
+          }
+        } else {
+          if (cash < 0) {
+            pledge += -cash;
+            cash = 0;
+          } else if (pledge > 0) {
+            const repay = Math.min(pledge, cash);
+            pledge -= repay;
+            cash -= repay;
+          }
+        }
+        peakPledge = Math.max(peakPledge, pledge);
+        y.cash = cash;
+        y.pledge = pledge;
+        y.debt = y.bankDebt + pledge;
+        if (debtFreeYear === null && y.debt < 0.05) debtFreeYear = y.year;
+      });
+
+      return {
+        years: yearConfigs,
+        peakPledge: Math.round(peakPledge),
+        debtFreeYear: debtFreeYear || (yearConfigs[4].debt < 0.05 ? 2031 : null),
+        end2030Cash: yearConfigs[3].cash,
+        end2030Debt: yearConfigs[3].debt
+      };
+    }
+
+    function simulateSingleRetirementRun(patch = {}) {
+      const base = financialSettings;
+      const simSettings = { ...base };
+      if (patch.inheritanceOverride !== undefined) simSettings.inheritanceNet = patch.inheritanceOverride;
+      if (patch.sonGiftOverride !== undefined) simSettings.sonGift = patch.sonGiftOverride;
+      if (patch.carCostOverride !== undefined) simSettings.carCost = patch.carCostOverride;
+      if (patch.renovationCostOverride !== undefined) simSettings.renovationCost = patch.renovationCostOverride;
+      if (patch.landCostOverride !== undefined && !patch.skipLand) simSettings.landCost = patch.landCostOverride;
+      if (patch.oldHomeSaleOverride !== undefined) simSettings.oldHomeSaleProceeds = patch.oldHomeSaleOverride;
+
+      const simDebtPath = patch.debtPathOverride || currentDebtPath;
+      const simSpendMode = patch.spendModeOverride || calcSpendMode;
+      const simAiIncome = patch.aiIncomeOverride !== undefined ? patch.aiIncomeOverride : calcAiIncome;
+      const simRealRate = patch.realRateOverride !== undefined ? patch.realRateOverride : calcRealRate;
+      const retireDeltaYears = Math.max(-5, Math.min(5, Math.round(patch.retireDeltaYears || 0)));
+      const retireAge = 60 + retireDeltaYears;
+      const retireYear = 2031 + retireDeltaYears;
+      const spendDelta = patch.spendDelta || 0;
+      const skipLand = !!patch.skipLand;
+      const skipBuild = !!(patch.skipBuild || patch.skipLand);
+      const invest0050 = !!patch.invest0050;
+      const invest0050Rate = patch.invest0050Rate !== undefined ? patch.invest0050Rate : 0.055;
+      const crashPercent = patch.crashPercent || 0;
+
+      // Build cost adjustments
+      const defaultGrossBuild = simSettings.buildPayment2032 + simSettings.buildPayment2033 + simSettings.buildPayment2034 + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds;
+      let buildExtra = patch.buildCostDelta || 0;
+      if (patch.buildGrossOverride !== undefined) {
+        buildExtra = patch.buildGrossOverride - defaultGrossBuild;
+      }
+
+      // Pre-retirement cashflow check (2027-2031)
+      const cashflow = simulateCashflowForSettings(simSettings, simDebtPath, simSpendMode, {
+        skipLand,
+        retireDeltaYears,
+        aiIncome: simAiIncome
+      });
+
+      // Pre-retirement non-land cash deltas vs baseline (inheritance, car, renovation, land cost change)
+      const preRetireCashDelta =
+        (simSettings.inheritanceNet - base.inheritanceNet)
+        - (simSettings.carCost - base.carCost)
+        - (simSettings.renovationCost - base.renovationCost)
+        - (!skipLand ? (simSettings.landCost - base.landCost) : 0);
+
+      // Working annual net surplus (excluding loan, used when shifting retirement year)
+      const workingNetSaving =
+        simSettings.annualActiveIncome
+        + simSettings.annualDividendIncome
+        - simSettings.annualIncomeTax
+        - simSettings.annualPayrollHealthCost
+        - simSettings.annualSpendWithoutLoan;
+
+      // Separate statutory age-60 user lump-sum pension (300萬) embedded in retirementAssets2031
+      const userPensionAt60 = Math.min(300, simSettings.retirementAssets2031);
+      const baseExPension2031 = Math.max(0, simSettings.retirementAssets2031 - userPensionAt60 + preRetireCashDelta);
+
+      // Starting portfolio at age 60 (or earlier if retiring early)
+      let startAge = Math.min(60, retireAge);
+      let baseBalance = baseExPension2031;
+      if (retireDeltaYears < 0) {
+        const earlyYears = -retireDeltaYears;
+        for (let i = 0; i < earlyYears; i++) {
+          baseBalance = Math.max(0, (baseBalance - workingNetSaving) / (1 + simRealRate));
+        }
+      } else {
+        baseBalance = baseExPension2031 + userPensionAt60;
+      }
+
+      // Optional 0050 sleeve when skipping A16/青埔 land in 2028
+      let etfBalance = 0;
+      if (skipLand) {
+        const yearsFrom2028ToStart = Math.max(0, (1971 + startAge) - 2028);
+        const etfRateBeforeStart = invest0050 ? invest0050Rate : simRealRate;
+        etfBalance = simSettings.landCost * Math.pow(1 + etfRateBeforeStart, yearsFrom2028ToStart);
+      }
+
+      // Record starting retirement assets (at retireAge, or at age 60 if retiring at/after 60)
+      let assetsAtRetire = Math.round(baseBalance + etfBalance);
+      let assetsAt2031 = retireDeltaYears === 0 ? assetsAtRetire : null;
+      let assetAt65 = 0;
+      let depletedAge = null;
+      let appliedCrash = false;
+
+      const etfActiveRate = invest0050 ? invest0050Rate : simRealRate;
+
+      for (let age = startAge; age <= 110; age++) {
+        // User's statutory age-60 lump-sum pension (300萬) enters at age 60 if retired early
+        if (retireDeltaYears < 0 && age === 60) {
+          baseBalance += userPensionAt60;
+        }
+
+        // Apply market crash shock at retirement year
+        if (crashPercent > 0 && !appliedCrash && age === retireAge) {
+          const factor = Math.max(0, 1 - crashPercent / 100);
+          baseBalance *= factor;
+          etfBalance *= factor;
+          appliedCrash = true;
+        }
+
+        if (age === retireAge) {
+          assetsAtRetire = Math.round(baseBalance + etfBalance);
+        }
+        if (age === 60) {
+          assetsAt2031 = Math.round(baseBalance + etfBalance);
+        }
+
+        const isRetired = age >= retireAge;
+        const spend = isRetired
+          ? Math.max(0, getRetirementSpend(age, simSpendMode) + spendDelta)
+          : 0;
+        const aiIn = (isRetired && age <= 69) ? simAiIncome : 0;
+        const workSurplus = !isRetired ? workingNetSaving : 0;
+
+        let capOut = 0;
+        let pensionIn = 0;
+        if (!skipBuild) {
+          if (age === 61) capOut += simSettings.buildPayment2032 + buildExtra / 3;
+          if (age === 62) capOut += simSettings.buildPayment2033 + buildExtra / 3;
+          if (age === 63) {
+            capOut += simSettings.buildPayment2034
+              + buildExtra / 3
+              + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds
+              - simSettings.oldHomeSaleProceeds;
+          }
+        }
+        if (age === 62) capOut += simSettings.sonGift;
+        if (age === 64) pensionIn += simSettings.spouseRetirementPayout;
+
+        baseBalance = baseBalance * (1 + simRealRate) + aiIn + workSurplus + pensionIn - spend - capOut;
+        if (etfBalance > 0) {
+          etfBalance = etfBalance * (1 + etfActiveRate);
+        }
+
+        // Rebalance from 0050 sleeve if main liquid pool runs negative
+        if (baseBalance < 0 && etfBalance > 0) {
+          const transfer = Math.min(etfBalance, -baseBalance);
+          etfBalance -= transfer;
+          baseBalance += transfer;
+        }
+
+        const totalLiquid = baseBalance + etfBalance;
+        if (age === 64) {
+          assetAt65 = Math.max(0, Math.round(totalLiquid));
+        }
+        if (totalLiquid <= 0 && depletedAge === null) {
+          depletedAge = age;
+          break;
+        }
+      }
+
+      // Property value at age 65 (2035)
+      let homeValueAt65 = simSettings.retirementHomeValue;
+      let homeLabel = "A16 90坪電梯透天（零房貸）";
+      if (skipLand) {
+        homeValueAt65 = simSettings.oldHomeSaleProceeds;
+        homeLabel = "金陵路 75坪翻修透天（續住、無電梯）";
+      } else if (skipBuild) {
+        homeValueAt65 = simSettings.oldHomeSaleProceeds + simSettings.landCost;
+        homeLabel = "金陵路 75坪透天＋A16 45坪建地";
+      }
+
+      return {
+        retireAge,
+        retireYear,
+        simDebtPath,
+        simSpendMode,
+        simAiIncome,
+        simRealRate,
+        skipLand,
+        skipBuild,
+        invest0050,
+        invest0050Rate,
+        crashPercent,
+        assetsAtRetire,
+        assetsAt2031: assetsAt2031 !== null ? assetsAt2031 : assetsAtRetire,
+        assetAt65,
+        homeValueAt65: Math.round(homeValueAt65),
+        homeLabel,
+        netWorthAt65: Math.round(assetAt65 + homeValueAt65),
+        depletedAge,
+        balanceAt110: Math.max(0, Math.round(baseBalance + etfBalance)),
+        cashflow
+      };
+    }
+
+    function solveMitigationLevers(patch, targetDepletedAge) {
+      const target = targetDepletedAge === null ? 111 : targetDepletedAge;
+      const getAge = res => res.depletedAge === null ? 111 : res.depletedAge;
+
+      // Binary search needed AI income (0 to 400 萬/年)
+      let aiLow = 0, aiHigh = 400, neededAi = null;
+      if (getAge(simulateSingleRetirementRun({ ...patch, aiIncomeOverride: aiHigh })) >= target) {
+        for (let i = 0; i < 18; i++) {
+          const mid = (aiLow + aiHigh) / 2;
+          const res = simulateSingleRetirementRun({ ...patch, aiIncomeOverride: mid });
+          if (getAge(res) >= target) aiHigh = mid;
+          else aiLow = mid;
+        }
+        neededAi = Math.ceil(aiHigh);
+      }
+
+      // Binary search needed annual spend reduction (0 to 150 萬/年)
+      let spLow = 0, spHigh = 150, neededSpendCut = null;
+      const baseSpendDelta = patch.spendDelta || 0;
+      if (getAge(simulateSingleRetirementRun({ ...patch, spendDelta: baseSpendDelta - spHigh })) >= target) {
+        for (let i = 0; i < 18; i++) {
+          const mid = (spLow + spHigh) / 2;
+          const res = simulateSingleRetirementRun({ ...patch, spendDelta: baseSpendDelta - mid });
+          if (getAge(res) >= target) spHigh = mid;
+          else spLow = mid;
+        }
+        neededSpendCut = Math.ceil(spHigh);
+      }
+
+      return { neededAi, neededSpendCut };
+    }
+
+    function parseWhatIfPatch(rawText) {
+      const text = rawText.trim();
+      const isAdditive = activeWhatIfPatch && /^(那|再|同時|加上|而且|並|並且|如果改|改成|換成|改用|試試看|那如果|那改|如果再)/.test(text);
+      const patch = isAdditive ? { ...activeWhatIfPatch } : {};
+      let matchedAny = false;
+
+      // 1. Retirement age / year shift
+      const earlyMatch = text.match(/(?:提前|提早|早)\s*([一二兩两三四五\d]+(?:\.\d+)?)\s*年.*(?:退休|退)?/);
+      if (earlyMatch && /退休|退|提前|提早/.test(text)) {
+        const yrs = parseChineseOrArabicNumber(earlyMatch[1]);
+        if (Number.isFinite(yrs) && yrs > 0) {
+          patch.retireDeltaYears = -Math.round(yrs);
+          matchedAny = true;
+        }
+      }
+      const lateMatch = text.match(/(?:延後|晚|延遲|多工作|多做)\s*([一二兩两三四五\d]+(?:\.\d+)?)\s*年.*(?:退休|退)?/);
+      if (lateMatch && /退休|退|延後|多工作|多做/.test(text)) {
+        const yrs = parseChineseOrArabicNumber(lateMatch[1]);
+        if (Number.isFinite(yrs) && yrs > 0) {
+          patch.retireDeltaYears = Math.round(yrs);
+          matchedAny = true;
+        }
+      }
+      const ageRetireMatch = text.match(/(5[5-9]|6[0-5])\s*歲(?:就|才)?退休/);
+      if (ageRetireMatch) {
+        patch.retireDeltaYears = Number(ageRetireMatch[1]) - 60;
+        matchedAny = true;
+      }
+      const yearRetireMatch = text.match(/(202[7-9]|203[0-5])\s*年?(?:就|才)?退休/);
+      if (yearRetireMatch) {
+        patch.retireDeltaYears = Number(yearRetireMatch[1]) - 2031;
+        matchedAny = true;
+      }
+
+      // 2. Skip A16 / 青埔 land or self-build, and/or invest in 0050
+      if (/(?:不買|放棄買|取消買|不要買|不購|放棄購|取消購|不買進|放棄).*?(?:青埔|a16|建地|土地|地)/i.test(text)
+        || /(?:青埔|a16|建地|土地).*?(?:不買|放棄|取消)/i.test(text)) {
+        patch.skipLand = true;
+        patch.skipBuild = true;
+        matchedAny = true;
+      }
+      if (/(?:不自建|不蓋房|不蓋透天|取消自建|放棄自建|不建房|續住金陵路|不換房|不搬家)/.test(text)) {
+        patch.skipBuild = true;
+        matchedAny = true;
+      }
+      if (/(?:0050|etf|大盤|指數投資|改投股市|投資股市)/i.test(text) && /(?:投資|改投|投入|改買|買|放進|存|轉投|換成|報酬|年化)/.test(text)) {
+        patch.invest0050 = true;
+        matchedAny = true;
+      }
+
+      // 3. Return rate / inflation / 0050 rate
+      const inflationMatch = text.match(/通膨.*?(?:多|增加|上升|提高|變高|加)\s*(\d+(?:\.\d+)?)\s*[%％]/);
+      if (inflationMatch) {
+        const pct = Number(inflationMatch[1]);
+        if (Number.isFinite(pct) && pct > 0 && pct <= 10) {
+          patch.realRateOverride = Math.max(0, +(calcRealRate - pct / 100).toFixed(4));
+          matchedAny = true;
+        }
+      } else {
+        const rateMatch = text.match(/(?:0050|etf|報酬率?|年化|實質報酬|複利|改|算|設為|降到|降為|拉到|提高到|變成|改為|改成)[^\d%％]{0,8}(\d+(?:\.\d+)?)\s*[%％]/i);
+        if (rateMatch && !/(?:跌|崩|回檔|股災|腰斬)/.test(text.slice(Math.max(0, rateMatch.index - 8), rateMatch.index + rateMatch[0].length))) {
+          const pct = Number(rateMatch[1]);
+          if (Number.isFinite(pct) && pct >= 0 && pct <= 15) {
+            if (patch.invest0050 || /0050|etf/i.test(text)) {
+              patch.invest0050 = true;
+              patch.invest0050Rate = pct / 100;
+            } else {
+              patch.realRateOverride = pct / 100;
+            }
+            matchedAny = true;
+          }
+        }
+      }
+
+      // 4. Market crash / sequence of returns shock
+      if (/(?:股災|崩盤|回檔|大跌|腰斬|熊市|市場下跌)/.test(text)) {
+        const crashNum = text.match(/(?:跌|回檔|崩|下跌|蒸發)\s*(\d+(?:\.\d+)?)\s*[%％]/);
+        if (/腰斬/.test(text)) patch.crashPercent = 50;
+        else if (crashNum) patch.crashPercent = Math.min(80, Math.max(5, Number(crashNum[1])));
+        else patch.crashPercent = 25;
+        matchedAny = true;
+      }
+
+      // 5. AI one-person business income
+      if (/(?:沒有|沒做|不做|放棄|取消|歸零|失敗|做不起來|掛零).*(?:ai|一人公司|副業|補位)/i.test(text)
+        || /(?:ai|一人公司|副業).*?(?:為\s*0|是\s*0|只有\s*0|變\s*0|歸零|沒有|無收入|掛零)/i.test(text)) {
+        patch.aiIncomeOverride = 0;
+        matchedAny = true;
+      } else {
+        const aiNumMatch = text.match(/(?:ai|一人公司|副業|補位)[^\d]{0,12}(\d+(?:\.\d+)?)\s*萬/i);
+        if (aiNumMatch) {
+          patch.aiIncomeOverride = Number(aiNumMatch[1]);
+          matchedAny = true;
+        }
+      }
+
+      // 6. Retirement spend mode or spend delta
+      if (/(?:簡約模式|簡約|基本生活|180\s*萬模式)/.test(text)) {
+        patch.spendModeOverride = "basic";
+        matchedAny = true;
+      } else if (/(?:全程豪華|豪華不遞減|一直豪華|不遞減)/.test(text)) {
+        patch.spendModeOverride = "luxury";
+        matchedAny = true;
+      } else if (/微笑曲線/.test(text)) {
+        patch.spendModeOverride = "smile";
+        matchedAny = true;
+      }
+      const spendUpMatch = text.match(/(?:多花|支出多|支出增加|每年多|花費多|增加支出|增加花費)\s*(\d+(?:\.\d+)?)\s*萬/);
+      if (spendUpMatch) {
+        patch.spendDelta = (patch.spendDelta || 0) + Number(spendUpMatch[1]);
+        matchedAny = true;
+      }
+      const spendDownMatch = text.match(/(?:少花|省下|支出少|支出減少|每年省|花費少|減少支出|降低支出)\s*(\d+(?:\.\d+)?)\s*萬/);
+      if (spendDownMatch) {
+        patch.spendDelta = (patch.spendDelta || 0) - Number(spendDownMatch[1]);
+        matchedAny = true;
+      }
+
+      // 7. Inheritance
+      if (/(?:沒有|沒拿到|拿不到|取消|歸零|無).*遺產|遺產.*(?:為\s*0|是\s*0|變\s*0|歸零|沒有|沒拿到)/.test(text)) {
+        patch.inheritanceOverride = 0;
+        matchedAny = true;
+      } else {
+        const inhMatch = text.match(/遺產[^\d]{0,10}(\d+(?:\.\d+)?)\s*萬/);
+        if (inhMatch) {
+          patch.inheritanceOverride = Number(inhMatch[1]);
+          matchedAny = true;
+        }
+      }
+
+      // 8. Son gift (康康贊助)
+      if (/(?:不贊助|沒贊助|取消贊助|不給).*(?:康康|兒子)|(?:康康|兒子).*?(?:贊助|贈與).*?(?:0|零|取消)/.test(text)) {
+        patch.sonGiftOverride = 0;
+        matchedAny = true;
+      } else {
+        const sonMatch = text.match(/(?:康康|兒子|成家贊助)[^\d]{0,10}(\d+(?:\.\d+)?)\s*萬/);
+        if (sonMatch) {
+          patch.sonGiftOverride = Number(sonMatch[1]);
+          matchedAny = true;
+        }
+      }
+
+      // 9. Car purchase
+      if (/(?:不買車|不買新車|取消購車|不換車|不買200萬)/.test(text)) {
+        patch.carCostOverride = 0;
+        matchedAny = true;
+      } else {
+        const carMatch = text.match(/(?:買車|購車|新車)[^\d]{0,10}(\d+(?:\.\d+)?)\s*萬/);
+        if (carMatch) {
+          patch.carCostOverride = Number(carMatch[1]);
+          matchedAny = true;
+        }
+      }
+
+      // 10. Renovation
+      if (/(?:不翻修|取消翻修|不裝潢)/.test(text)) {
+        patch.renovationCostOverride = 0;
+        matchedAny = true;
+      } else {
+        const renoMatch = text.match(/(?:翻修|裝潢)[^\d]{0,10}(\d+(?:\.\d+)?)\s*萬/);
+        if (renoMatch) {
+          patch.renovationCostOverride = Number(renoMatch[1]);
+          matchedAny = true;
+        }
+      }
+
+      // 11. Land cost / Build cost / Old home sale changes
+      if (!patch.skipLand) {
+        const landNumMatch = text.match(/(?:買地|購地|地價|青埔|a16)[^\d]{0,12}(\d+(?:\.\d+)?)\s*萬/i);
+        if (landNumMatch && Number(landNumMatch[1]) >= 500) {
+          patch.landCostOverride = Number(landNumMatch[1]);
+          matchedAny = true;
+        }
+      }
+      if (!patch.skipBuild) {
+        const buildExtraMatch = text.match(/(?:自建|蓋房|營建)[^\d]{0,10}(?:超支|暴增|多花|增加|貴|漲)\s*(\d+(?:\.\d+)?)\s*萬/);
+        const buildSaveMatch = text.match(/(?:自建|蓋房|營建)[^\d]{0,10}(?:省|降|減少|壓低)\s*(\d+(?:\.\d+)?)\s*萬/);
+        const buildTotalMatch = text.match(/(?:自建|蓋房|營建)[^\d]{0,10}(?:變|改為|改成|漲到|預算|總價|要|變成)\s*(\d+(?:\.\d+)?)\s*萬/);
+        if (buildExtraMatch) {
+          patch.buildCostDelta = (patch.buildCostDelta || 0) + Number(buildExtraMatch[1]);
+          matchedAny = true;
+        } else if (buildSaveMatch) {
+          patch.buildCostDelta = (patch.buildCostDelta || 0) - Number(buildSaveMatch[1]);
+          matchedAny = true;
+        } else if (buildTotalMatch && Number(buildTotalMatch[1]) >= 1000) {
+          patch.buildGrossOverride = Number(buildTotalMatch[1]);
+          matchedAny = true;
+        }
+      }
+      const oldSaleMatch = text.match(/(?:金陵路|舊屋|舊房|賣房|售屋)[^\d]{0,10}(\d+(?:\.\d+)?)\s*萬/);
+      if (oldSaleMatch && Number(oldSaleMatch[1]) >= 500) {
+        patch.oldHomeSaleOverride = Number(oldSaleMatch[1]);
+        matchedAny = true;
+      }
+
+      // 12. Debt path A vs B
+      if (/(?:路徑\s*b|不提前結清|貸款續還|續留貸款|路徑\s*a.*路徑\s*b|路徑\s*b.*路徑\s*a)/i.test(text)) {
+        patch.debtPathOverride = currentDebtPath === "A" ? "B" : "A";
+        patch.compareDebtPaths = true;
+        matchedAny = true;
+      } else if (/路徑\s*a/i.test(text) && /(?:改|換|切|假設|如果)/.test(text)) {
+        patch.debtPathOverride = "A";
+        matchedAny = true;
+      }
+
+      // Special case: user asked to invest in 0050 without skipping land (e.g. "把退休資產改投 0050")
+      if (patch.invest0050 && !patch.skipLand && patch.realRateOverride === undefined) {
+        patch.realRateOverride = patch.invest0050Rate !== undefined ? patch.invest0050Rate : 0.055;
+      }
+
+      return matchedAny ? patch : null;
+    }
+
+    function describeWhatIfPatch(patch) {
+      const tags = [];
+      if (patch.retireDeltaYears) {
+        const age = 60 + patch.retireDeltaYears;
+        const yr = 2031 + patch.retireDeltaYears;
+        tags.push(patch.retireDeltaYears < 0
+          ? `提前 ${-patch.retireDeltaYears} 年退休（${yr} 年／${age} 歲）`
+          : `延後 ${patch.retireDeltaYears} 年退休（${yr} 年／${age} 歲）`);
+      }
+      if (patch.skipLand) {
+        tags.push(patch.invest0050
+          ? `不買青埔 A16 建地（改投 0050 實質 ${( (patch.invest0050Rate ?? 0.055) * 100 ).toFixed(1)}%）`
+          : "不買青埔 A16 建地（續住金陵路）");
+      } else if (patch.skipBuild) {
+        tags.push("取消 A16 自建（保留土地、續住金陵路）");
+      } else if (patch.invest0050) {
+        tags.push(`退休資產改投 0050（實質 ${( (patch.invest0050Rate ?? 0.055) * 100 ).toFixed(1)}%）`);
+      }
+      if (patch.aiIncomeOverride !== undefined) tags.push(`AI 年淨收入 ${formatFinancialAmount(patch.aiIncomeOverride)} 萬`);
+      if (patch.realRateOverride !== undefined && !patch.invest0050) tags.push(`實質報酬 ${(patch.realRateOverride * 100).toFixed(1)}%`);
+      if (patch.crashPercent) tags.push(`退休首年股災 -${patch.crashPercent}%`);
+      if (patch.spendModeOverride) {
+        const modeNames = { basic: "簡約模式", luxury: "全程豪華模式", smile: "微笑曲線" };
+        tags.push(modeNames[patch.spendModeOverride]);
+      }
+      if (patch.spendDelta) tags.push(`年支出 ${patch.spendDelta > 0 ? "+" : ""}${formatFinancialAmount(patch.spendDelta)} 萬`);
+      if (patch.inheritanceOverride !== undefined) tags.push(`遺產淨額 ${formatFinancialAmount(patch.inheritanceOverride)} 萬`);
+      if (patch.sonGiftOverride !== undefined) tags.push(`康康贊助 ${formatFinancialAmount(patch.sonGiftOverride)} 萬`);
+      if (patch.carCostOverride !== undefined) tags.push(`購車預算 ${formatFinancialAmount(patch.carCostOverride)} 萬`);
+      if (patch.renovationCostOverride !== undefined) tags.push(`翻修預算 ${formatFinancialAmount(patch.renovationCostOverride)} 萬`);
+      if (patch.landCostOverride !== undefined && !patch.skipLand) tags.push(`A16 購地 ${formatFinancialAmount(patch.landCostOverride)} 萬`);
+      if (patch.buildCostDelta) tags.push(`自建工程 ${patch.buildCostDelta > 0 ? "+" : ""}${formatFinancialAmount(patch.buildCostDelta)} 萬`);
+      if (patch.buildGrossOverride !== undefined) tags.push(`自建總預算 ${formatFinancialAmount(patch.buildGrossOverride)} 萬`);
+      if (patch.oldHomeSaleOverride !== undefined) tags.push(`金陵路售價 ${formatFinancialAmount(patch.oldHomeSaleOverride)} 萬`);
+      if (patch.debtPathOverride) tags.push(`貸款路徑 ${patch.debtPathOverride}`);
+      return tags;
+    }
+
+    function formatAgeResult(res) {
+      if (res.depletedAge === null) return "110 歲+（永續）";
+      return `${res.depletedAge} 歲（${Math.max(0, res.depletedAge - res.retireAge)} 年）`;
+    }
+
+    function formatDeltaBadge(delta, unit = "萬", higherIsBetter = true) {
+      if (Math.abs(delta) < 0.5) return `<span class="text-slate-400">持平</span>`;
+      const isGood = higherIsBetter ? delta > 0 : delta < 0;
+      const cls = isGood ? "text-emerald-300" : "text-rose-300";
+      const arrow = delta > 0 ? "▲" : "▼";
+      return `<span class="${cls} font-bold">${arrow} ${delta > 0 ? "+" : ""}${Math.round(delta).toLocaleString()} ${unit}</span>`;
+    }
+
+    function buildWhatIfResponseHtml(patch) {
+      const baseRes = simulateSingleRetirementRun({});
+      const scenRes = simulateSingleRetirementRun(patch);
+      const tags = describeWhatIfPatch(patch);
+
+      const d2031 = scenRes.assetsAt2031 - baseRes.assetsAt2031;
+      const d65 = scenRes.assetAt65 - baseRes.assetAt65;
+      const dNW = scenRes.netWorthAt65 - baseRes.netWorthAt65;
+      const baseAgeNum = baseRes.depletedAge === null ? 111 : baseRes.depletedAge;
+      const scenAgeNum = scenRes.depletedAge === null ? 111 : scenRes.depletedAge;
+      const ageDelta = scenAgeNum - baseAgeNum;
+      const ageDeltaHtml = scenRes.depletedAge === null && baseRes.depletedAge !== null
+        ? `<span class="text-emerald-300 font-bold">▲ 躍升至終生不耗盡</span>`
+        : scenRes.depletedAge !== null && baseRes.depletedAge === null
+          ? `<span class="text-rose-300 font-bold">▼ 縮短至 ${scenRes.depletedAge} 歲</span>`
+          : formatDeltaBadge(ageDelta, "年", true);
+
+      // Build scenario-specific analysis bullets
+      const insights = [];
+      if (patch.retireDeltaYears < 0) {
+        const yrs = -patch.retireDeltaYears;
+        insights.push(`提前 <strong>${yrs} 年</strong>（${scenRes.retireYear} 年／${scenRes.retireAge} 歲）退休，會少掉 ${yrs} 年主動工作儲蓄，並提前 ${yrs} 年開始提領生活費；本人 300 萬一次請領退休金仍於法定滿 60 歲（2031 年）到位。`);
+        if (scenRes.cashflow.end2030Debt > 0) {
+          insights.push(`現金流提醒：${scenRes.retireYear} 年起少了主動收入，2030 年底仍有約 <strong>${formatFinancialAmount(scenRes.cashflow.end2030Debt)} 萬</strong> 貸款／質押餘額需由投資部位支應或延後清償。`);
+        }
+      } else if (patch.retireDeltaYears > 0) {
+        insights.push(`延後 <strong>${patch.retireDeltaYears} 年</strong>（${scenRes.retireYear} 年／${scenRes.retireAge} 歲）退休，多累積 ${patch.retireDeltaYears} 年稅後工作盈餘並縮短提領期，顯著強化 65 歲後安全邊際。`);
+      }
+
+      if (patch.skipLand) {
+        const rPct = ((patch.invest0050Rate ?? 0.055) * 100).toFixed(1);
+        insights.push(`2028 年省下的 <strong>${formatFinancialAmount(financialSettings.landCost)} 萬</strong> 購地款投入 ${patch.invest0050 ? `0050（假設實質年化 ${rPct}%，約名目 ${(Number(rPct) + 2).toFixed(1)}% 扣 2% 通膨）` : "原股債生息池"}，且 2032–2034 年免去淨自建支出 <strong>${formatFinancialAmount(getRetirementBuildNetCost())} 萬</strong>，2028 年即免質押週轉。`);
+        insights.push(`<strong>核心取捨（對照 Module 3）：</strong>流動金融資產大幅勝出、資金幾乎終生無虞，但會放棄 A16 90 坪電梯全齡宅與 1F 單車房／4F 創作空間，改續住金陵路 75 坪翻修舊透天（估 ${formatFinancialAmount(financialSettings.oldHomeSaleProceeds)} 萬）；且 0050 屬純台股，波動高於原股債平衡配置。`);
+      } else if (patch.skipBuild) {
+        insights.push(`保留 A16 建地但取消 90 坪自建，省下 2032–2034 淨工程投入 <strong>${formatFinancialAmount(getRetirementBuildNetCost())} 萬</strong>，流動資產顯著增加，但需繼續居住於金陵路舊透天。`);
+      }
+
+      if (patch.crashPercent) {
+        insights.push(`退休首年遭遇 <strong>-${patch.crashPercent}%</strong> 順序報酬風險衝擊，對早期提領傷害最大；可透過預留 2–3 年現金緩衝或暫時切換至簡約支出模式降低殺傷力。`);
+      }
+      if (patch.inheritanceOverride !== undefined) {
+        insights.push(`遺產淨額調整為 <strong>${formatFinancialAmount(patch.inheritanceOverride)} 萬</strong>（基準 ${formatFinancialAmount(financialSettings.inheritanceNet)} 萬），2027–2030 年短期質押峰值變化為 <strong>${baseRes.cashflow.peakPledge.toLocaleString()} 萬 → ${scenRes.cashflow.peakPledge.toLocaleString()} 萬</strong>。`);
+      }
+      if (patch.compareDebtPaths) {
+        const pathA = simulateSingleRetirementRun({ debtPathOverride: "A" });
+        const pathB = simulateSingleRetirementRun({ debtPathOverride: "B" });
+        insights.push(`<strong>路徑 A vs 路徑 B（2027–2031 現金流對照）：</strong>路徑 A（2028 提前結清）質押峰值 <strong>${pathA.cashflow.peakPledge.toLocaleString()} 萬</strong>、2030 年底現金 <strong>${formatFinancialAmount(pathA.cashflow.end2030Cash)} 萬</strong>；路徑 B（續留 2.4% 貸款）質押峰值 <strong>${pathB.cashflow.peakPledge.toLocaleString()} 萬</strong>、2030 年底現金 <strong>${formatFinancialAmount(pathB.cashflow.end2030Cash)} 萬</strong>（剩餘貸款至 2031 繳清）。兩者對 2031 後長期退休資產差異不大，差別主要在 2028–2029 心理無債感與質押額度調度。`);
+      }
+      if (insights.length === 0) {
+        insights.push(`此試算即時套用你目前的 Module 6 數字設定（AI 收入 ${formatFinancialAmount(baseRes.simAiIncome)} 萬、實質報酬 ${(baseRes.simRealRate * 100).toFixed(1)}%）。`);
+      }
+
+      // Optional extra table: 0050 sensitivity OR mitigation levers if longevity dropped
+      let extraBoxHtml = "";
+      if (patch.skipLand && patch.invest0050) {
+        const rLow = simulateSingleRetirementRun({ ...patch, invest0050Rate: 0.04 });
+        const rMid = simulateSingleRetirementRun({ ...patch, invest0050Rate: 0.055 });
+        const rHigh = simulateSingleRetirementRun({ ...patch, invest0050Rate: 0.07 });
+        extraBoxHtml = `
+          <div class="mt-3 rounded-xl bg-[#0A0D18] border border-white/10 p-2.5">
+            <div class="text-[11px] font-bold text-amber-300 mb-1.5">📊 0050 實質年化報酬敏感度（扣 2% 通膨後）</div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] text-center">
+              <div class="rounded-lg bg-[#171E36] p-2">
+                <div class="text-slate-400">保守 4.0%</div>
+                <div class="font-extrabold text-white mt-0.5">65歲 ${rLow.assetAt65.toLocaleString()}萬</div>
+                <div class="text-[10px] text-emerald-300">${formatAgeResult(rLow)}</div>
+              </div>
+              <div class="rounded-lg bg-[#171E36] border border-pink-500/40 p-2">
+                <div class="text-pink-300 font-bold">基準 5.5%</div>
+                <div class="font-extrabold text-white mt-0.5">65歲 ${rMid.assetAt65.toLocaleString()}萬</div>
+                <div class="text-[10px] text-emerald-300">${formatAgeResult(rMid)}</div>
+              </div>
+              <div class="rounded-lg bg-[#171E36] p-2">
+                <div class="text-slate-400">樂觀 7.0%</div>
+                <div class="font-extrabold text-white mt-0.5">65歲 ${rHigh.assetAt65.toLocaleString()}萬</div>
+                <div class="text-[10px] text-emerald-300">${formatAgeResult(rHigh)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (scenAgeNum < baseAgeNum) {
+        const levers = solveMitigationLevers(patch, baseRes.depletedAge);
+        const leverLines = [];
+        if (levers.neededAi !== null && levers.neededAi > scenRes.simAiIncome) {
+          leverLines.push(`將 60–69 歲 AI 年淨收入拉高至約 <strong>${levers.neededAi} 萬/年</strong>（目前 ${formatFinancialAmount(scenRes.simAiIncome)} 萬）`);
+        }
+        if (levers.neededSpendCut !== null && levers.neededSpendCut > 0) {
+          leverLines.push(`將退休年度生活支出微調降低約 <strong>${levers.neededSpendCut} 萬/年</strong>`);
+        }
+        if (leverLines.length > 0) {
+          extraBoxHtml = `
+            <div class="mt-3 rounded-xl bg-amber-500/10 border border-amber-500/30 p-2.5 text-[11.5px] text-amber-100">
+              <div class="font-bold text-amber-300 mb-1">💡 若想維持原本「支撐至 ${formatAgeResult(baseRes)}」的補救槓桿（任選其一）：</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                ${leverLines.map(l => `<li>${l}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }
+      }
+
+      // Smart follow-up chips
+      const followUps = [];
+      if (patch.skipLand && patch.invest0050) {
+        followUps.push("改用 0050 報酬率 4% 保守試算", "那再同時提前一年退休會怎樣？");
+      } else if (patch.retireDeltaYears < 0) {
+        followUps.push("那再把 AI 收入提高到 120 萬呢？", "那同時不買青埔改投 0050 會怎樣？");
+      } else {
+        followUps.push("如果我提前一年退休，對財務的影響是什麼？", "如果不買青埔的地，而是投資 0050 會如何？");
+      }
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-pink-500/20 border border-pink-500/35 text-[10.5px] font-bold text-pink-200">What-If 試算結果</span>
+            ${tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-[#0A0D18] border border-white/15 text-[10.5px] font-semibold text-slate-200">${escapeWhatIfHtml(t)}</span>`).join("")}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-[11.5px]">
+            <div class="rounded-xl bg-[#0A0D18] border border-white/10 p-2.5">
+              <div class="text-[10.5px] text-slate-400">2031（60歲）金融資產</div>
+              <div class="text-sm font-black text-white mt-0.5">${scenRes.assetsAt2031.toLocaleString()} 萬</div>
+              <div class="text-[10.5px] mt-0.5 text-slate-400">基準 ${baseRes.assetsAt2031.toLocaleString()} 萬｜${formatDeltaBadge(d2031)}</div>
+            </div>
+            <div class="rounded-xl bg-[#0A0D18] border border-white/10 p-2.5">
+              <div class="text-[10.5px] text-slate-400">2035（65歲）流動資產</div>
+              <div class="text-sm font-black text-white mt-0.5">${scenRes.assetAt65.toLocaleString()} 萬</div>
+              <div class="text-[10.5px] mt-0.5 text-slate-400">基準 ${baseRes.assetAt65.toLocaleString()} 萬｜${formatDeltaBadge(d65)}</div>
+            </div>
+            <div class="rounded-xl bg-[#0A0D18] border border-white/10 p-2.5">
+              <div class="text-[10.5px] text-slate-400">2035 總淨資產（含房產）</div>
+              <div class="text-sm font-black text-white mt-0.5">${scenRes.netWorthAt65.toLocaleString()} 萬</div>
+              <div class="text-[10.5px] mt-0.5 text-slate-400">基準 ${baseRes.netWorthAt65.toLocaleString()} 萬｜${formatDeltaBadge(dNW)}</div>
+            </div>
+            <div class="rounded-xl bg-[#0A0D18] border border-pink-500/30 p-2.5">
+              <div class="text-[10.5px] text-slate-400">流動資產可支撐年齡</div>
+              <div class="text-sm font-black text-white mt-0.5">${formatAgeResult(scenRes)}</div>
+              <div class="text-[10.5px] mt-0.5 text-slate-400">基準 ${formatAgeResult(baseRes)}｜${ageDeltaHtml}</div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-400 px-0.5">
+            🏠 2035 房產假設：<span class="text-slate-200 font-semibold">${scenRes.homeLabel}</span>（約 ${scenRes.homeValueAt65.toLocaleString()} 萬）｜2027–2030 質押峰值：<span class="text-slate-200 font-semibold">${scenRes.cashflow.peakPledge.toLocaleString()} 萬</span>
+          </div>
+
+          <ul class="space-y-1.5 text-[12px] text-slate-200 leading-relaxed list-disc pl-4">
+            ${insights.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+
+          ${extraBoxHtml}
+
+          <div class="pt-1.5 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+            ${followUps.map(q => `<button type="button" onclick="askWhatIfPreset(this.dataset.q)" data-q="${escapeWhatIfHtml(q)}" class="whatif-chip">↳ ${escapeWhatIfHtml(q)}</button>`).join("")}
+            <button type="button" onclick="closeWhatIfChat(); navigateToSection('#longevity-engine')" class="whatif-chip text-sky-300 border-sky-500/30">🧮 開啟退休模擬器</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerWebsiteQuestionHtml(rawText) {
+      const q = rawText.trim();
+      const baseRes = simulateSingleRetirementRun({});
+
+      if (/(supabase|跨裝置|同步|登入|雲端)/i.test(q)) {
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-sky-300">☁️ 跨電腦／手機雲端同步說明（Module 6）</div>
+            <p>本網站已串接 Supabase，可在 <strong>Module 6「數字設定與情境試算」</strong>登入你的<strong>本專案同步帳號</strong>（非 Supabase 官網後台帳號；首次請點「建立帳號」或在專案 Authentication → Users 新增），登入後會自動雙向同步並每 30 秒檢查更新。</p>
+            <button type="button" onclick="closeWhatIfChat(); navigateToSection('#module-6')" class="whatif-chip text-sky-300 border-sky-500/30">🎛️ 前往數字設定與同步</button>
+          </div>
+        `;
+      }
+
+      if (/(清單|任務|進度|2027|月報|對齊)/.test(q)) {
+        const total = Object.values(default2027Months).reduce((acc, m) => acc + m.tasks.length, 0)
+          + Object.values(customTasksByMonth).reduce((acc, arr) => acc + arr.length, 0);
+        const done = Object.values(completedTasks).filter(Boolean).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-emerald-300">✅ 2027 行動中心與執行進度（Module 5）</div>
+            <p>目前已完成 <strong>${done} / ${total} 項（${pct}%）</strong> 年度行動任務。Module 5 同時包含 2028–2035 多年期藍圖與每月 30 分鐘治理儀表板紀錄器，可一鍵複製月度對齊報告。</p>
+            <button type="button" onclick="closeWhatIfChat(); navigateToSection('#module-5')" class="whatif-chip text-emerald-300 border-emerald-500/30">✅ 前往 2027 行動中心</button>
+          </div>
+        `;
+      }
+
+      if (/(納達爾|護欄|快樂|騎車|騎行|公路車|工時紅線|慢活)/.test(q)) {
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-amber-300">💛 納達爾四大快樂行動護欄</div>
+            <ul class="list-disc pl-4 space-y-1 text-xs">
+              <li><strong>工時天花板</strong>：AI 一人公司嚴守每週 8–12 小時上限，不犧牲生活品質。</li>
+              <li><strong>Zone 2 有氧騎行與肌力</strong>：維持心肺與體能，支撐退休後 30 年以上高品質移動力。</li>
+              <li><strong>無工作通知假期</strong>：落實每年 3 次出國＋6 次國旅的純粹慢活體驗。</li>
+              <li><strong>雙興趣空間配置</strong>：新車可平放雙公路車，A16 透天 1F 單車房＋4F 攝影創作戰情室。</li>
+            </ul>
+            <button type="button" onclick="closeWhatIfChat(); navigateToSection('#nadal-guardrails')" class="whatif-chip text-amber-300 border-amber-500/30">💛 查看快樂護欄</button>
+          </div>
+        `;
+      }
+
+      if (/(保單|保險|核保|健檢|醫療|失能|重疾|健康防線)/.test(q)) {
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-rose-300">🛡️ 零保單首購與健康防線（Module 3C）</div>
+            <p>2027 年 1–2 月是關鍵的<strong>零保單首購核保窗口</strong>（趁健檢報告最佳狀態完成醫療實支實付、重疾／失能基礎防線配置），搭配每週肌力訓練與 Zone 2 騎行，並於 2030 年完成預立醫療決定（ACP／AD）。</p>
+            <button type="button" onclick="closeWhatIfChat(); switchM3Tab('m3-tab-3'); navigateToSection('#module-3')" class="whatif-chip text-rose-300 border-rose-500/30">🛡️ 前往零保單與健康防線</button>
+          </div>
+        `;
+      }
+
+      if (/(ai|一人公司|claude\s*code|定價|商機|3-2-5|實戰營|月約|建置案)/i.test(q)) {
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-pink-300">✨ AI 一人公司與 Claude Code 藍圖（Module 4）</div>
+            <p>目標在 2029 開業、2031 退休後以每週 <strong>8–12 小時</strong> 創造 <strong>${formatFinancialAmount(financialSettings.aiAnnualIncome)} 萬/年</strong> 以上營運淨額（基準定價：建置案 ${formatFinancialAmount(financialSettings.businessProjectPrice)} 萬／案、SLA 月約 ${formatFinancialAmount(financialSettings.businessRetainerAnnual)} 萬／年、實戰營 ${formatFinancialAmount(financialSettings.businessBootcampPrice)} 萬／梯）。</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="askWhatIfPreset('如果 AI 一人公司收入為 0，資產能撐到幾歲？')" class="whatif-chip">↳ 試算 AI 收入歸零</button>
+              <button type="button" onclick="closeWhatIfChat(); navigateToSection('#ai-simulator')" class="whatif-chip text-pink-300 border-pink-500/30">⚙️ 開啟 AI 模擬器</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (/(青埔|a16|90\s*坪|75\s*坪|金陵路|雙房|自建|購車|新車)/i.test(q)) {
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-indigo-300">🏡 雙房演進、A16 90坪自建與購車（Module 3）</div>
+            <ul class="list-disc pl-4 space-y-1 text-xs">
+              <li><strong>2027 金陵路翻修</strong>：${formatFinancialAmount(financialSettings.oldHomeAreaPing)} 坪過渡翻修預算 <strong>${formatFinancialAmount(financialSettings.renovationCost)} 萬</strong>。</li>
+              <li><strong>2028 A16 購地</strong>：青埔橫山站周邊 45 坪建地，預算 <strong>${formatFinancialAmount(financialSettings.landCost)} 萬</strong>（無房貸持有）。</li>
+              <li><strong>2029 購車</strong>：<strong>${formatFinancialAmount(financialSettings.carCost)} 萬</strong>油電／純電休旅，可平放雙公路車。</li>
+              <li><strong>2031–2034 自建閉環</strong>：90 坪四層電梯透天總工程約 <strong>${formatFinancialAmount(financialSettings.buildPayment2032 + financialSettings.buildPayment2033 + financialSettings.buildPayment2034 + DEFAULT_FINANCIAL_SETTINGS.oldHomeSaleProceeds)} 萬</strong>，扣售金陵路 ${formatFinancialAmount(financialSettings.oldHomeSaleProceeds)} 萬後淨撥付 <strong>${formatFinancialAmount(getRetirementBuildNetCost())} 萬</strong>，完工市價估 <strong>${formatFinancialAmount(financialSettings.retirementHomeValue)} 萬</strong>。</li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="askWhatIfPreset('如果不買青埔的地，而是投資 0050 會如何？')" class="whatif-chip">↳ 試算不買青埔改投 0050</button>
+              <button type="button" onclick="closeWhatIfChat(); switchM3Tab('m3-tab-1'); navigateToSection('#module-3')" class="whatif-chip text-indigo-300 border-indigo-500/30">🏡 查看雙房與自建規劃</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Default: Live Financial Blueprint Summary + What-If prompt suggestions
+      return `
+        <div class="space-y-2">
+          <div class="font-bold text-emerald-300">📊 目前藍圖即時基準摘要（連動 Module 6 設定）</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">
+            <li><strong>退休時點</strong>：2031 年（本人 60 歲、珮珮 56 歲同步退休），起始金融生息資產 <strong>${baseRes.assetsAt2031.toLocaleString()} 萬</strong>。</li>
+            <li><strong>年度稅後現金流入（退休前）</strong>：約 <strong>${formatFinancialAmount(getAnnualAfterTaxIncome())} 萬/年</strong>（主動 ${formatFinancialAmount(financialSettings.annualActiveIncome)} 萬＋配息 ${formatFinancialAmount(financialSettings.annualDividendIncome)} 萬－稅費）。</li>
+            <li><strong>2035（65 歲）資產</strong>：扣完 A16 自建淨額 ${formatFinancialAmount(getRetirementBuildNetCost())} 萬與康康贊助 ${formatFinancialAmount(financialSettings.sonGift)} 萬後，流動生息資產約 <strong>${baseRes.assetAt65.toLocaleString()} 萬</strong>、總淨資產約 <strong>${baseRes.netWorthAt65.toLocaleString()} 萬</strong>。</li>
+            <li><strong>流動資產支撐年限</strong>：以 AI 年收 ${formatFinancialAmount(baseRes.simAiIncome)} 萬、實質報酬 ${(baseRes.simRealRate * 100).toFixed(1)}% 估算，可支撐至 <strong>${formatAgeResult(baseRes)}</strong>（不含零房貸自住房）。</li>
+          </ul>
+          <p class="text-[11.5px] text-slate-400">你可以直接問我具體的 <strong>What-If 假設</strong>（例如改變退休年齡、不買青埔改投 0050、調整報酬率／遺產／AI 收入／股災）：</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="askWhatIfPreset('如果我提前一年退休，對財務的影響是什麼？')" class="whatif-chip">↳ 提前一年退休</button>
+            <button type="button" onclick="askWhatIfPreset('如果不買青埔的地，而是投資 0050 會如何？')" class="whatif-chip">↳ 不買青埔改投 0050</button>
+            <button type="button" onclick="askWhatIfPreset('如果 2031 退休遇到股災跌 25% 會怎樣？')" class="whatif-chip">↳ 退休遇股災 -25%</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildOffTopicRefusalHtml() {
+      return `
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-[11px] font-bold text-amber-300">🛡️ 主題範圍限制</div>
+          <p class="text-slate-200">抱歉，這個助手<strong>僅限討論「人生開掛｜60+進化中樞」網站內容與專屬 What-If 財務情境分析</strong>，無法回答與本網站無關的主題。</p>
+          <p class="text-[11.5px] text-slate-400">你可以直接點選或輸入下列站內試算問題：</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${WHATIF_PRESETS.slice(0, 4).map(q => `<button type="button" onclick="askWhatIfPreset(this.dataset.q)" data-q="${escapeWhatIfHtml(q)}" class="whatif-chip">${escapeWhatIfHtml(q)}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildWelcomeMessageHtml() {
+      return `
+        <div class="space-y-2.5">
+          <div class="font-bold text-white">👋 歡迎使用「人生開掛 60+」What-If 情境分析助手</div>
+          <p class="text-xs text-slate-300">我會即時讀取你目前的 <strong>Module 6 數字設定</strong>，為你精算各種「如果……會怎樣」的財務與藍圖影響。所有對話僅限本網站相關內容。</p>
+          <div class="text-[11px] font-semibold text-pink-300">點一下立即試算：</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${WHATIF_PRESETS.map(q => `<button type="button" onclick="askWhatIfPreset(this.dataset.q)" data-q="${escapeWhatIfHtml(q)}" class="whatif-chip">${escapeWhatIfHtml(q)}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateWhatIfContextBar() {
+      const bar = document.getElementById("whatif-context-bar");
+      const textEl = document.getElementById("whatif-context-text");
+      if (!bar || !textEl) return;
+      if (!activeWhatIfPatch || Object.keys(activeWhatIfPatch).length === 0) {
+        bar.classList.add("hidden");
+        return;
+      }
+      const tags = describeWhatIfPatch(activeWhatIfPatch);
+      textEl.textContent = `目前假設：${tags.join(" ＋ ")}`;
+      bar.classList.remove("hidden");
+    }
+
+    function clearWhatIfContext() {
+      activeWhatIfPatch = null;
+      updateWhatIfContextBar();
+      showToast("已清除疊加的 What-If 假設");
+    }
+
+    function appendWhatIfMessage(role, htmlContent) {
+      const list = document.getElementById("whatif-messages");
+      if (!list) return;
+      const item = document.createElement("div");
+      item.className = role === "user" ? "whatif-msg-user" : "whatif-msg-bot";
+      item.innerHTML = htmlContent;
+      list.appendChild(item);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function handleWhatIfQuery(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      appendWhatIfMessage("user", escapeWhatIfHtml(text));
+
+      const scope = checkWhatIfScope(text);
+      if (scope === "greeting") {
+        appendWhatIfMessage("bot", buildWelcomeMessageHtml());
+        return;
+      }
+      if (scope === "off_topic") {
+        appendWhatIfMessage("bot", buildOffTopicRefusalHtml());
+        return;
+      }
+
+      const patch = parseWhatIfPatch(text);
+      if (patch) {
+        activeWhatIfPatch = patch;
+        updateWhatIfContextBar();
+        appendWhatIfMessage("bot", buildWhatIfResponseHtml(patch));
+      } else {
+        appendWhatIfMessage("bot", answerWebsiteQuestionHtml(text));
+      }
+    }
+
+    function submitWhatIfForm(event) {
+      event.preventDefault();
+      const input = document.getElementById("whatif-input");
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleWhatIfQuery(text);
+    }
+
+    function askWhatIfPreset(question) {
+      if (!whatIfOpen) openWhatIfChat();
+      handleWhatIfQuery(question);
+    }
+
+    function openWhatIfChat() {
+      const drawer = document.getElementById("whatif-drawer");
+      const backdrop = document.getElementById("whatif-backdrop");
+      const fab = document.getElementById("whatif-fab");
+      if (!drawer || !backdrop || !fab) return;
+      whatIfOpen = true;
+      drawer.classList.add("is-open");
+      backdrop.classList.add("is-open");
+      fab.classList.add("is-hidden");
+      const list = document.getElementById("whatif-messages");
+      if (list && list.children.length === 0) {
+        appendWhatIfMessage("bot", buildWelcomeMessageHtml());
+      }
+      setTimeout(() => {
+        const input = document.getElementById("whatif-input");
+        if (input && window.innerWidth >= 640) input.focus();
+      }, 120);
+    }
+
+    function closeWhatIfChat() {
+      const drawer = document.getElementById("whatif-drawer");
+      const backdrop = document.getElementById("whatif-backdrop");
+      const fab = document.getElementById("whatif-fab");
+      if (!drawer || !backdrop || !fab) return;
+      whatIfOpen = false;
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      fab.classList.remove("is-hidden");
+    }
+
+    function resetWhatIfChat() {
+      activeWhatIfPatch = null;
+      updateWhatIfContextBar();
+      const list = document.getElementById("whatif-messages");
+      if (list) {
+        list.innerHTML = "";
+        appendWhatIfMessage("bot", buildWelcomeMessageHtml());
+      }
+      showToast("已重置 What-If 試算對話");
+    }
+
     function initNavigationUX() {
       window.addEventListener("scroll", requestScrollSync, { passive: true });
       window.addEventListener("resize", () => positionDesktopIndicator(activeNavSectionId));
@@ -4523,6 +5774,11 @@ ${doneList}
         }
 
         if (!quickJumpOpen) {
+          if (e.key === "Escape" && whatIfOpen) {
+            e.preventDefault();
+            closeWhatIfChat();
+            return;
+          }
           const tag = (document.activeElement && document.activeElement.tagName) || "";
           if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
             e.preventDefault();
