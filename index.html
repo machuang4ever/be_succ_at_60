@@ -94,12 +94,15 @@
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: env(safe-area-inset-top);
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .glass-nav.is-scrolled {
       background: rgba(10, 13, 24, 0.92);
+      padding-top: env(safe-area-inset-top);
       box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+    }
+    .top-release-bar {
+      padding-top: env(safe-area-inset-top);
     }
     /* Desktop Segmented Nav Track & Sliding Pill */
     .nav-pill-track {
@@ -696,6 +699,20 @@
     </div>
   </div>
 
+  <!-- Top Release Version & Timestamp Bar -->
+  <div id="top-release-bar" class="top-release-bar bg-[#070912] border-b border-white/10 text-[11px] text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 rounded bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-[10px]">v2.7.1</span>
+        <span class="text-slate-300 font-medium">改版版次 <strong class="text-white font-mono">v2.7.1</strong></span>
+      </div>
+      <div class="flex items-center gap-1.5 font-mono text-slate-400">
+        <span>發行時間</span>
+        <time datetime="2026-12-31T13:16:00+08:00" class="text-slate-200 font-semibold">2026-12-31 13:16</time>
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky Top Navigation Bar (Clean Single-Row Glass Header) -->
   <header id="site-header" class="sticky top-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1181,8 +1198,8 @@
               <span class="font-mono font-semibold text-white">-<span data-financial-value="annualSpendWithoutLoanFixed1">292.0</span> 萬 → 自由儲蓄 <span class="text-emerald-400">+<span data-financial-value="annualFreeSavingsWithoutLoan">286.1</span> 萬/年</span></span>
             </div>
             <div class="flex justify-between text-slate-400 pt-1">
-              <span>• 退休後（2031起）年度高品質支出中位數：</span>
-              <span class="font-mono text-amber-300"><span data-financial-value="retirementSpendLuxury">274.5</span> 萬/年（所得稅負趨近於 0）</span>
+              <span>• 退休後（2031起）兩人中水準年支出（微笑曲線）：</span>
+              <span class="font-mono text-amber-300"><span data-financial-value="retirementSpendSmile">230</span> 萬/年（高 <span data-financial-value="retirementSpendLuxury">300</span>／低 <span data-financial-value="retirementSpendBasic">160</span> 萬，稅負趨近 0）</span>
             </div>
           </div>
         </div>
@@ -1292,16 +1309,16 @@
           <!-- Q5: Retirement Living Standard (High/Medium/Low) -->
           <div class="path-choice-card">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-violet-300">5. 退休生活水準</span>
-              <span class="text-[10.5px] text-slate-400">連動下方模擬器</span>
+              <span class="text-xs font-extrabold text-violet-300">5. 退休生活水準（兩人）</span>
+              <span class="text-[10.5px] text-slate-400">連動下方明細</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-choice-group="spendMode" data-choice-val="luxury" onclick="updatePathChoice('spendMode', 'luxury')" class="path-choice-btn">高（豪華）</button>
-              <button type="button" data-choice-group="spendMode" data-choice-val="smile" onclick="updatePathChoice('spendMode', 'smile')" class="path-choice-btn is-active">中（微笑）</button>
-              <button type="button" data-choice-group="spendMode" data-choice-val="basic" onclick="updatePathChoice('spendMode', 'basic')" class="path-choice-btn">低（簡約）</button>
+              <button type="button" data-choice-group="spendMode" data-choice-val="luxury" onclick="updatePathChoice('spendMode', 'luxury')" class="path-choice-btn">高 (<span data-financial-value="retirementSpendLuxury">300</span>萬)</button>
+              <button type="button" data-choice-group="spendMode" data-choice-val="smile" onclick="updatePathChoice('spendMode', 'smile')" class="path-choice-btn is-active">中 (<span data-financial-value="retirementSpendSmile">230</span>萬)</button>
+              <button type="button" data-choice-group="spendMode" data-choice-val="basic" onclick="updatePathChoice('spendMode', 'basic')" class="path-choice-btn">低 (<span data-financial-value="retirementSpendBasic">160</span>萬)</button>
             </div>
             <div id="choice-spend-desc" class="text-[10.5px] text-slate-400 pt-1 border-t border-white/5">
-              60歲 <span data-financial-value="retirementSpendLuxury">274.5</span>萬 → 75歲 <span data-financial-value="retirementSpendAfter75">235</span>萬 → 85歲 <span data-financial-value="retirementSpendAfter85">205</span>萬
+              中水準：60歲 <span data-financial-value="retirementSpendSmile">230</span>萬 → 75歲 <span data-financial-value="retirementSpendAfter75">205</span>萬 → 85歲 <span data-financial-value="retirementSpendAfter85">190</span>萬
             </div>
           </div>
 
@@ -1443,20 +1460,20 @@
 
             <div>
               <div class="flex justify-between items-center mb-2">
-                <label class="text-xs sm:text-sm font-bold text-slate-200">3. 退休生活消費曲線模式（2026 實質購買力）</label>
+                <label class="text-xs sm:text-sm font-bold text-slate-200">3. 兩人退休生活消費模式（2026 實質購買力・零房貸）</label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button" onclick="setSpendMode('luxury')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition" data-val="luxury">
-                  <div>全額豪華不縮減</div>
-                  <div class="text-[11px] font-normal opacity-80 mt-0.5">每年 <span data-financial-value="retirementSpendLuxury">274.5</span> 萬（3出國+6國旅）</div>
+                  <div>高｜頂級享樂模式</div>
+                  <div class="text-[11px] font-normal opacity-85 mt-0.5">每年 <span data-financial-value="retirementSpendLuxury">300</span> 萬（約 <span data-financial-value="retirementSpendLuxuryMonthly">25.0</span> 萬/月，全程不縮減）</div>
                 </button>
                 <button type="button" onclick="setSpendMode('smile')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/20 text-amber-200 text-left transition" data-val="smile">
-                  <div>退休微笑曲線（推薦）</div>
-                  <div class="text-[11px] font-normal opacity-80 mt-0.5">75歲後<span data-financial-value="retirementSpendAfter75">235</span>萬 → 85歲後<span data-financial-value="retirementSpendAfter85">205</span>萬</div>
+                  <div>中｜質感慢活・微笑曲線（推薦）</div>
+                  <div class="text-[11px] font-normal opacity-85 mt-0.5">60歲 <span data-financial-value="retirementSpendSmile">230</span>萬 → 75歲 <span data-financial-value="retirementSpendAfter75">205</span>萬 → 85歲 <span data-financial-value="retirementSpendAfter85">190</span>萬</div>
                 </button>
                 <button type="button" onclick="setSpendMode('basic')" class="spend-btn p-2.5 rounded-xl text-xs font-bold border border-white/10 bg-[#171E36] text-slate-300 text-left transition" data-val="basic">
-                  <div>穩健生存底線模式</div>
-                  <div class="text-[11px] font-normal opacity-80 mt-0.5">每年 <span data-financial-value="retirementSpendBasic">180</span> 萬（含完整保健）</div>
+                  <div>低｜簡約樂活安全底線</div>
+                  <div class="text-[11px] font-normal opacity-85 mt-0.5">每年 <span data-financial-value="retirementSpendBasic">160</span> 萬（約 <span data-financial-value="retirementSpendBasicMonthly">13.3</span> 萬/月，含完整保健）</div>
                 </button>
               </div>
             </div>
@@ -1467,12 +1484,12 @@
             <div class="grid grid-cols-2 gap-3">
               <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
                 <div class="text-xs text-slate-400">2035（65歲）剩餘生息資產</div>
-                <div id="res-asset-2035" class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">約 3,132 萬元</div>
+                <div id="res-asset-2035" class="text-xl sm:text-2xl font-black text-emerald-400 font-mono mt-1">約 3,365 萬元</div>
                 <div id="res-asset-2035-sub" class="text-[11px] text-slate-400 mt-1">已扣 90坪自建與 <span data-financial-value="sonGift">500</span>萬贊助</div>
               </div>
               <div class="p-4 rounded-2xl bg-[#111627] border border-white/10">
                 <div class="text-xs text-slate-400">2035 總淨值（含持有房產）</div>
-                <div id="res-networth-2035" class="text-xl sm:text-2xl font-black text-white font-mono mt-1">逾 8,252 萬元</div>
+                <div id="res-networth-2035" class="text-xl sm:text-2xl font-black text-white font-mono mt-1">逾 8,485 萬元</div>
                 <div id="res-networth-2035-sub" class="text-[11px] text-slate-400 mt-1">零房貸透天約 <span data-financial-value="retirementHomeValue">5,120</span> 萬+</div>
               </div>
             </div>
@@ -1480,12 +1497,100 @@
             <div class="p-6 rounded-2xl bg-gradient-to-br from-pink-500/20 via-purple-500/15 to-[#111627] border border-pink-500/40">
               <div class="text-xs font-bold uppercase tracking-wider text-pink-300">流動生息資產可支撐年限</div>
               <div class="mt-2 flex items-baseline flex-wrap gap-2">
-                <span id="res-years" class="text-3xl sm:text-4xl font-black amdocs-gradient-text font-mono">23 年</span>
-                <span id="res-age" class="text-sm sm:text-base font-bold text-amber-300">（保障至 83 歲）</span>
+                <span id="res-years" class="text-3xl sm:text-4xl font-black amdocs-gradient-text font-mono">32 年</span>
+                <span id="res-age" class="text-sm sm:text-base font-bold text-amber-300">（保障至 92 歲）</span>
               </div>
               <p id="res-note" class="mt-3 text-xs text-slate-300 leading-relaxed">
-                模型中的流動生息資產於 83 歲耗盡（AI 年淨營運收入假設 80 萬、未扣所得稅；實質報酬 3.5%）；不含持有的零房貸 A16 90坪電梯透天。
+                模型中的流動生息資產依目前參數即時推算；不含持有的零房貸自住房產。
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Person Retirement Spending Structure & Estimation Methodology -->
+        <div class="mt-8 pt-6 border-t border-white/10 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold tracking-widest uppercase text-amber-300">2-PERSON BUDGET ARCHITECTURE // 兩人年度支出拆解與評估方式</span>
+              <h4 class="text-base sm:text-lg font-black text-white mt-1">三種退休模式每年支出明細（兩人・零房貸・2026 實質購買力）</h4>
+            </div>
+            <span class="text-[11px] text-slate-400">點選上方模式可即時切換；實際試算總額亦可於 Module 6 微調</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl bg-[#111627] border border-white/10">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-white/10 text-slate-300 bg-[#0A0D18]/80">
+                  <th class="py-3 px-4">兩人年度支出項目（單位：萬元）</th>
+                  <th class="py-3 px-4 text-right text-emerald-300">低｜簡約樂活<br><span class="text-[10px] font-normal text-slate-400">安全防守底線</span></th>
+                  <th class="py-3 px-4 text-right text-amber-300 bg-amber-500/5">中｜質感慢活（推薦）<br><span class="text-[10px] font-normal text-amber-200/80">60–74歲活力期基準</span></th>
+                  <th class="py-3 px-4 text-right text-pink-300">高｜頂級享樂<br><span class="text-[10px] font-normal text-slate-400">全程豪華不縮減</span></th>
+                  <th class="py-3 px-4">兩人評估依據</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 text-slate-200">
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">① 基本食衣住行與居住維護</td>
+                  <td class="py-2.5 px-4 text-right font-mono">72 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono bg-amber-500/5 font-bold text-white">90 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono">114 萬</td>
+                  <td class="py-2.5 px-4 text-slate-400">零房貸自住；含兩人三餐外食、水電網路、房屋地價稅與家電修繕（月均 6.0 / 7.5 / 9.5 萬）。</td>
+                </tr>
+                <tr class="bg-white/[0.015]">
+                  <td class="py-2.5 px-4 font-semibold">② 養車與交通移動</td>
+                  <td class="py-2.5 px-4 text-right font-mono">14 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono bg-amber-500/5 font-bold text-white">18 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono">22 萬</td>
+                  <td class="py-2.5 px-4 text-slate-400">油電／充電、定期保養、乙式／丙式車險、牌燃稅與停車過路費。</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">③ 健康資本、保費與自留醫療金</td>
+                  <td class="py-2.5 px-4 text-right font-mono">26 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono bg-amber-500/5 font-bold text-white">36 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono">42 萬</td>
+                  <td class="py-2.5 px-4 text-slate-400">對齊 Module 3C：兩人純保障醫療重疾險＋高階健檢＋自留醫療專戶（中／高含私人健身教練 12 萬/年）。</td>
+                </tr>
+                <tr class="bg-white/[0.015]">
+                  <td class="py-2.5 px-4 font-semibold">④ 旅遊與雙興趣專款（單車＋攝影）</td>
+                  <td class="py-2.5 px-4 text-right font-mono">36 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono bg-amber-500/5 font-bold text-white">68 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono">96 萬</td>
+                  <td class="py-2.5 px-4 text-slate-400">低：1 出國＋4 國旅；中：2–3 出國＋6 國旅；高：3 頂級出國（商務艙／精品旅宿）＋6 國旅＋器材升級。</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-semibold">⑤ 人情交際、公益與彈性預備金</td>
+                  <td class="py-2.5 px-4 text-right font-mono">12 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono bg-amber-500/5 font-bold text-white">18 萬</td>
+                  <td class="py-2.5 px-4 text-right font-mono">26 萬</td>
+                  <td class="py-2.5 px-4 text-slate-400">節慶紅白包、親友聚餐、3C 換新與年度突發雜支緩衝。</td>
+                </tr>
+                <tr class="bg-[#0A0D18] font-extrabold text-white">
+                  <td class="py-3 px-4">目前設定年支出合計（兩人／月均）</td>
+                  <td class="py-3 px-4 text-right font-mono text-emerald-300"><span data-financial-value="retirementSpendBasic">160</span> 萬<div class="text-[10px] font-normal text-slate-400">約 <span data-financial-value="retirementSpendBasicMonthly">13.3</span> 萬/月</div></td>
+                  <td class="py-3 px-4 text-right font-mono text-amber-300 bg-amber-500/10"><span data-financial-value="retirementSpendSmile">230</span> 萬<div class="text-[10px] font-normal text-amber-200/80">約 <span data-financial-value="retirementSpendSmileMonthly">19.2</span> 萬/月</div></td>
+                  <td class="py-3 px-4 text-right font-mono text-pink-300"><span data-financial-value="retirementSpendLuxury">300</span> 萬<div class="text-[10px] font-normal text-slate-400">約 <span data-financial-value="retirementSpendLuxuryMonthly">25.0</span> 萬/月</div></td>
+                  <td class="py-3 px-4 text-[11px] font-normal text-slate-300">中水準於 75 歲自動降為 <strong class="text-amber-300"><span data-financial-value="retirementSpendAfter75">205</span> 萬</strong>、85 歲降為 <strong class="text-amber-300"><span data-financial-value="retirementSpendAfter85">190</span> 萬</strong>（旅遊遞減、醫療增加）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#111627] border border-white/10">
+              <div class="font-extrabold text-emerald-300 mb-1">1. 2026 實質購買力口徑</div>
+              <p class="text-slate-400 leading-relaxed">所有金額以 2026 物價估算，通膨已先自報酬率扣除（採實質報酬），避免重複計入；且零房貸、無孝親費、退休後股利抵減使綜所稅趨近 0。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#111627] border border-white/10">
+              <div class="font-extrabold text-sky-300 mb-1">2. 自下而上分項加總法</div>
+              <p class="text-slate-400 leading-relaxed">捨棄粗略的「退休前薪資 70%」公式（高薪族群退休免高額所得稅與儲蓄，比例法易失真），直接依兩人真實 5 大消費項目加總。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#111627] border border-white/10">
+              <div class="font-extrabold text-amber-300 mb-1">3. 退休消費微笑曲線</div>
+              <p class="text-slate-400 leading-relaxed">中水準依實證分三期：60–74 歲活力期集中旅遊；75–84 歲緩步期長程出國減半、醫療拉高；85 歲+ 旅遊預算轉移為居家照護與醫療準備。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#111627] border border-white/10">
+              <div class="font-extrabold text-pink-300 mb-1">4. 三模式治理分工</div>
+              <p class="text-slate-400 leading-relaxed"><strong>高（300萬）</strong>用來做極限壓力測試；<strong>中（230→190萬）</strong>作為日常主力藍圖；<strong>低（160萬）</strong>則是遇到股災時可立即切換的體面防守底線。</p>
             </div>
           </div>
         </div>
@@ -2650,16 +2755,19 @@
             <label class="block text-xs font-semibold text-slate-300">實質年化報酬率（%）
               <input type="number" min="-100" max="100" step="any" data-financial-setting="realReturnPercent" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
             </label>
-            <label class="block text-xs font-semibold text-slate-300">豪華模式年支出
+            <label class="block text-xs font-semibold text-slate-300">高水準（頂級享樂）兩人年支出
               <input type="number" min="0" step="any" data-financial-setting="retirementSpendLuxury" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
             </label>
-            <label class="block text-xs font-semibold text-slate-300">75 歲後微笑曲線年支出
+            <label class="block text-xs font-semibold text-slate-300">中水準（微笑曲線 60–74 歲）年支出
+              <input type="number" min="0" step="any" data-financial-setting="retirementSpendSmile" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
+            </label>
+            <label class="block text-xs font-semibold text-slate-300">中水準（75–84 歲）年支出
               <input type="number" min="0" step="any" data-financial-setting="retirementSpendAfter75" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
             </label>
-            <label class="block text-xs font-semibold text-slate-300">85 歲後微笑曲線年支出
+            <label class="block text-xs font-semibold text-slate-300">中水準（85 歲後）年支出
               <input type="number" min="0" step="any" data-financial-setting="retirementSpendAfter85" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
             </label>
-            <label class="block text-xs font-semibold text-slate-300">生存底線模式年支出
+            <label class="block text-xs font-semibold text-slate-300">低水準（簡約樂活底線）兩人年支出
               <input type="number" min="0" step="any" data-financial-setting="retirementSpendBasic" class="mt-1.5 w-full rounded-xl bg-[#171E36] border border-white/15 px-3 py-2.5 text-white" />
             </label>
             <label class="block text-xs font-semibold text-slate-300">2032 自建撥付
@@ -2770,9 +2878,9 @@
         <button onclick="resetAllStorage()" class="text-slate-500 hover:text-rose-400 underline transition">重置本地勾選與紀錄</button>
         <span>Synchronized with Notebook: 60歲人生規劃</span>
         <span class="text-slate-500">
-          版本 <strong class="text-slate-300">v2.6.1</strong>
+          版本 <strong class="text-slate-300">v2.7.1</strong>
           <span aria-hidden="true">•</span>
-          發行日期 <time datetime="2026-12-30">2026-12-30</time>
+          發行時間 <time datetime="2026-12-31T13:16:00+08:00">2026-12-31 13:16</time>
         </span>
       </div>
     </div>
@@ -3057,10 +3165,11 @@
       retirementAssets2031: 5575,
       aiAnnualIncome: 80,
       realReturnPercent: 3.5,
-      retirementSpendLuxury: 274.5,
-      retirementSpendAfter75: 235,
-      retirementSpendAfter85: 205,
-      retirementSpendBasic: 180,
+      retirementSpendLuxury: 300,
+      retirementSpendSmile: 230,
+      retirementSpendAfter75: 205,
+      retirementSpendAfter85: 190,
+      retirementSpendBasic: 160,
       buildPayment2032: 650,
       buildPayment2033: 660,
       buildPayment2034: 660,
@@ -3219,9 +3328,13 @@
         aiTargetHigh: formatFinancialAmount(Math.round(s.aiAnnualIncome + 20)),
         realReturnPercent: formatFinancialAmount(s.realReturnPercent),
         retirementSpendLuxury: formatFinancialAmount(s.retirementSpendLuxury),
+        retirementSpendLuxuryMonthly: (s.retirementSpendLuxury / 12).toFixed(1),
+        retirementSpendSmile: formatFinancialAmount(s.retirementSpendSmile),
+        retirementSpendSmileMonthly: (s.retirementSpendSmile / 12).toFixed(1),
         retirementSpendAfter75: formatFinancialAmount(s.retirementSpendAfter75),
         retirementSpendAfter85: formatFinancialAmount(s.retirementSpendAfter85),
         retirementSpendBasic: formatFinancialAmount(s.retirementSpendBasic),
+        retirementSpendBasicMonthly: (s.retirementSpendBasic / 12).toFixed(1),
         buildPayment2032: formatFinancialAmount(s.buildPayment2032),
         buildPayment2033: formatFinancialAmount(s.buildPayment2033),
         buildPayment2034: formatFinancialAmount(s.buildPayment2034),
@@ -3303,9 +3416,10 @@
 
     function getRetirementSpend(age, mode) {
       if (mode === "basic") return financialSettings.retirementSpendBasic;
-      if (mode === "smile" && age >= 85) return financialSettings.retirementSpendAfter85;
-      if (mode === "smile" && age >= 75) return financialSettings.retirementSpendAfter75;
-      return financialSettings.retirementSpendLuxury;
+      if (mode === "luxury") return financialSettings.retirementSpendLuxury;
+      if (age >= 85) return financialSettings.retirementSpendAfter85;
+      if (age >= 75) return financialSettings.retirementSpendAfter75;
+      return financialSettings.retirementSpendSmile;
     }
 
     function isFinancialSyncConfigured() {
@@ -3936,11 +4050,11 @@
       const spendDesc = document.getElementById("choice-spend-desc");
       if (spendDesc) {
         if (pathChoices.spendMode === "luxury") {
-          spendDesc.textContent = `高水準：每年 ${formatFinancialAmount(financialSettings.retirementSpendLuxury)} 萬（全程豪華不縮減）`;
+          spendDesc.textContent = `高水準（頂級享樂）：每年 ${formatFinancialAmount(financialSettings.retirementSpendLuxury)} 萬（約 ${(financialSettings.retirementSpendLuxury / 12).toFixed(1)} 萬/月）`;
         } else if (pathChoices.spendMode === "basic") {
-          spendDesc.textContent = `低水準：每年 ${formatFinancialAmount(financialSettings.retirementSpendBasic)} 萬（穩健簡約底線）`;
+          spendDesc.textContent = `低水準（簡約樂活）：每年 ${formatFinancialAmount(financialSettings.retirementSpendBasic)} 萬（約 ${(financialSettings.retirementSpendBasic / 12).toFixed(1)} 萬/月）`;
         } else {
-          spendDesc.textContent = `中水準：60歲 ${formatFinancialAmount(financialSettings.retirementSpendLuxury)}萬 → 75歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter75)}萬 → 85歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter85)}萬`;
+          spendDesc.textContent = `中水準（質感慢活）：60歲 ${formatFinancialAmount(financialSettings.retirementSpendSmile)}萬 → 75歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter75)}萬 → 85歲 ${formatFinancialAmount(financialSettings.retirementSpendAfter85)}萬`;
         }
       }
     }
@@ -5685,13 +5799,13 @@ ${doneList}
       }
 
       // 6. Retirement spend mode or spend delta
-      if (/(?:簡約模式|簡約|基本生活|180\s*萬模式)/.test(text)) {
+      if (/(?:簡約模式|簡約樂活|簡約|基本生活|低水準|160\s*萬模式|180\s*萬模式)/.test(text)) {
         patch.spendModeOverride = "basic";
         matchedAny = true;
-      } else if (/(?:全程豪華|豪華不遞減|一直豪華|不遞減)/.test(text)) {
+      } else if (/(?:全程豪華|頂級享樂|豪華不遞減|一直豪華|不遞減|高水準|300\s*萬模式)/.test(text)) {
         patch.spendModeOverride = "luxury";
         matchedAny = true;
-      } else if (/微笑曲線/.test(text)) {
+      } else if (/(?:微笑曲線|質感慢活|中水準|230\s*萬模式)/.test(text)) {
         patch.spendModeOverride = "smile";
         matchedAny = true;
       }
@@ -5823,7 +5937,11 @@ ${doneList}
       if (patch.realRateOverride !== undefined && !patch.invest0050) tags.push(`實質報酬 ${(patch.realRateOverride * 100).toFixed(1)}%`);
       if (patch.crashPercent) tags.push(`退休首年股災 -${patch.crashPercent}%`);
       if (patch.spendModeOverride) {
-        const modeNames = { basic: "簡約模式", luxury: "全程豪華模式", smile: "微笑曲線" };
+        const modeNames = {
+          basic: `低｜簡約樂活（${formatFinancialAmount(financialSettings.retirementSpendBasic)} 萬/年）`,
+          luxury: `高｜頂級享樂（${formatFinancialAmount(financialSettings.retirementSpendLuxury)} 萬/年）`,
+          smile: `中｜質感慢活微笑曲線（${formatFinancialAmount(financialSettings.retirementSpendSmile)}→${formatFinancialAmount(financialSettings.retirementSpendAfter75)}→${formatFinancialAmount(financialSettings.retirementSpendAfter85)} 萬）`
+        };
         tags.push(modeNames[patch.spendModeOverride]);
       }
       if (patch.spendDelta) tags.push(`年支出 ${patch.spendDelta > 0 ? "+" : ""}${formatFinancialAmount(patch.spendDelta)} 萬`);
